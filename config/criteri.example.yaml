@@ -1,0 +1,105 @@
+# Criteri di valutazione: esempio
+# Modifica, fai commit, e il ricalcolo parte da solo.
+# Un dato mancante NON scarta l'annuncio: lo segna "da_verificare" (salvo se_mancante: scarta).
+
+versione_schema: 1
+profilo: casa_acquisto
+
+obbligatori:
+  - campo: contratto
+    uguale: vendita
+  - campo: prezzo
+    max: 320000
+  - campo: mq
+    min: 65
+  - campo: locali
+    min: 3
+  - campo: piano
+    non_in: [seminterrato, terra]
+    se_mancante: da_verificare
+  - campo: testo
+    non_contiene: ["nuda proprietà", "asta", "occupato", "rent to buy"]
+
+punteggio:
+  - nome: prezzo_mq_vs_zona
+    tipo: scala
+    campo: prezzo_mq_rel_zona      # 1.0 = mediana della zona
+    da: 1.15
+    a: 0.85
+    peso: 25
+
+  - nome: distanza_lavoro
+    tipo: distanza
+    verso: {lat: 45.4642, lon: 9.1900}   # punto di riferimento (sostituire)
+    modo: bici
+    ottimo_min: 10
+    zero_min: 30
+    peso: 20
+
+  - nome: spazio_esterno
+    tipo: enum
+    campo: esterno
+    valori: {terrazzo: 1.0, balcone_abitabile: 0.8, balcone: 0.5, giardino: 1.0, nessuno: 0}
+    peso: 15
+
+  - nome: classe_energetica
+    tipo: enum
+    campo: classe_energetica
+    valori: {A4: 1, A3: 1, A2: 1, A1: 1, B: 0.85, C: 0.7, D: 0.55, E: 0.35, F: 0.15, G: 0}
+    peso: 10
+
+  - nome: piano_alto_con_ascensore
+    tipo: bool
+    condizione: "piano >= 2 and ascensore"
+    peso: 10
+
+  - nome: spese_condominiali
+    tipo: scala
+    campo: spese_cond_mese
+    da: 250
+    a: 80
+    peso: 10
+
+  - nome: parole_chiave
+    tipo: parole_chiave
+    bonus: {"doppia esposizione": 3, "cantina": 2, "box": 3, "ristrutturato": 3}
+    malus: {"da ristrutturare": -5, "piano rialzato": -3}
+    peso: 10
+
+morbidi:            # valutati dall'LLM solo se punteggio_regole >= soglie.min_per_llm
+  - nome: luminosita
+    domanda: "L'immobile risulta luminoso (esposizione, finestre, piano, affacci)?"
+    range: [-5, 5]
+  - nome: stato_reale
+    domanda: "Lo stato reale sembra coerente con quanto dichiarato? Lavori necessari?"
+    range: [-5, 5]
+  - nome: segnali_allarme
+    domanda: "Ci sono segnali d'allarme o informazioni importanti mancanti (planimetria, spese, APE)?"
+    range: [-15, 0]
+
+soglie:
+  min_per_llm: 40
+  riepilogo: 60
+  indagine: 70        # parte l'agente investigatore (vedi docs/08)
+  notifica: 85        # sul verdetto dell'agente
+
+indagine:
+  segnali_speciali:   # avviano l'indagine anche sotto la soglia
+    ribasso_prezzo_pct: 5
+    ritorno_immobile_scartato: true
+    dato_mancante_su_obbligatorio: true
+  destinazioni:       # per i tempi di percorrenza
+    lavoro: {lat: 45.4642, lon: 9.1900, modi: [bici, mezzi]}
+  max_passi: 12
+  max_minuti: 3
+  max_indagini_ora: 10
+
+notifiche:
+  silenzio_notturno: ["23:00", "07:00"]   # gli annunci top arrivano comunque, senza suono
+  canale: telegram
+
+riepilogo:
+  orario: "07:00"
+  max_annunci: 5
+  includi_ribassi: true
+  promemoria_contatto_giorni: 3
