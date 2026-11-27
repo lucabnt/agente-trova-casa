@@ -1,0 +1,45 @@
+# Agente Casa: istruzioni per Claude Code
+
+Agente che segue la ricerca della casa leggendo le email di avviso dei portali immobiliari.
+La documentazione di progetto è in `docs/`.
+
+## Regole del progetto
+
+1. **Il doc 09 prevale.** Le decisioni in vigore sono in `docs/09-decisioni.md`: dove contraddicono
+   i doc 01-08, vale il doc 09. La struttura delle email è in `docs/10-formato-email-avvisi.md`.
+2. **Nessun dato personale nei file committati.** Mai committare archivi `.mbox`/`.eml` non ripuliti,
+   nomi, indirizzi email, token delle ricerche, link di tracciamento, `utm_*`. Gli esempi di test
+   passano dal sanificatore (`agente-casa sanifica`) e `tests/test_privacy.py` deve restare verde.
+3. **L'LLM non scrive mai campi strutturati.** Prezzi, m², locali, piano, date e tutti i campi dei
+   modelli li producono solo i parser deterministici. Un LLM (o l'agente) può scrivere testo libero
+   (dossier, bozze, note) e proporre correzioni ai parser tramite PR con un nuovo esempio di test.
+4. **Nessun invio di messaggi.** Il codice non invia email, messaggi o richieste di contatto
+   a nessuno. Le bozze si scrivono su file; l'invio lo fa l'utente dai suoi canali (D6).
+5. **`decisioni.yaml` non va mai toccato dal codice.** È dell'utente: si legge, non si scrive.
+
+## Convenzioni dei dati (D4)
+
+- ID canonico `<portale>:<id_annuncio>` (provvisorio per Immobiliare.it: `immobiliare:h-<hash>`).
+- Ogni campo registra la provenienza (`email`, `pagina`, `agente`); i dati mancanti sono `da_verificare`.
+- Prezzi in euro come interi; date in ISO 8601 con fuso orario.
+- Le aste sono `categoria: asta`, con i dati in `asta` (D11).
+
+## Struttura
+
+- `src/agente_casa/model.py`: modelli Pydantic (`AnnuncioGrezzo`, `Immobile`); `schemas/` è generato
+  con `uv run agente-casa schemi` e un test controlla che sia aggiornato.
+- `src/agente_casa/normalizza.py`: normalizzatori dei formati italiani.
+- `src/agente_casa/parsers/`: un modulo per portale, registrato in `parsers/__init__.py`.
+  Per aggiungere un portale: nuovo modulo + `tests/fixtures/<portale>/` con i golden test.
+- `src/agente_casa/sanifica.py`: da mbox/eml a esempi ripuliti.
+- `tests/fixtures/<portale>/*.eml` + `*.expected.json`: golden test.
+
+## Comandi
+
+```powershell
+uv sync
+uv run pytest
+uv run ruff check . ; uv run ruff format --check .
+uv run agente-casa parse <file.mbox|.eml>
+uv run agente-casa copertura <file.mbox>
+```

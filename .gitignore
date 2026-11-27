@@ -8,3 +8,10 @@ campioni/grezzi/
 .env
 *.token.json
 credentials*.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
