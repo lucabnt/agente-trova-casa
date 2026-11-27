@@ -1,0 +1,126 @@
+{
+  "portale": "idealista",
+  "tipo": "preferito_non_attivo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Martegano, 67, Sulmera",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Martegano, 67, Sulmera"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Martegano, 67, Sulmera"
+      },
+      "indirizzo": {
+        "valore": "Via Martegano, 67",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Martegano, 67, Sulmera"
+      },
+      "comune": {
+        "valore": "Sulmera",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Martegano, 67, Sulmera"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 189000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "189.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 3780,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3.780 €/m²"
+      },
+      "mq": {
+        "valore": 50,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 cam. 50 M² 1º piano senza ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "bilocale"
+      },
+      "camere": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 cam. 50 M² 1º piano senza ascensore"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 cam. 50 M² 1º piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 cam. 50 M² 1º piano senza ascensore"
+      },
+      "box": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 cam. 50 M² 1º piano senza ascensore"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:h-130d70d1cb091402",
+      "portale": "idealista",
+      "id_provvisorio": true,
+      "evento": "non_online",
+      "fonte": "preferito",
+      "segnali_asta": [],
+      "tipo_email": "preferito_non_attivo",
+      "ricevuto_il": "2026-07-03T14:32:10+02:00"
+    }
+  ]
+}

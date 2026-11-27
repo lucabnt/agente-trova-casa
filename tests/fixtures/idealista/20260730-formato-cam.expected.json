@@ -1,0 +1,133 @@
+{
+  "portale": "idealista",
+  "tipo": "express_nuovo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via Gramsci s.n.c, Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Gramsci s.n.c, Pradolfo d'Arlo"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Gramsci s.n.c, Pradolfo d'Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via Gramsci s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Gramsci s.n.c, Pradolfo d'Arlo"
+      },
+      "comune": {
+        "valore": "Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Gramsci s.n.c, Pradolfo d'Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 135000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "135.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 1350,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1.350 €/m²"
+      },
+      "mq": {
+        "valore": 100,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 3 cam. 100 m²"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "trilocale"
+      },
+      "camere": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 3 cam. 100 m²"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 3 cam. 100 m²"
+      },
+      "descrizione": {
+        "valore": "In un angolo quieto e caratteristico di Fontevolo, all'interno di una vecchia corte che assicura discrezione e un'aria d'altri tempi, offriamo i...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "In un angolo quieto e caratteristico di Fontevolo, all'interno di una vecchia corte che assicura discrezione e un'aria d'altri tempi, offriamo i..."
+      },
+      "numero_foto": {
+        "valore": 14,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 14 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 14 foto"
+      },
+      "inserzionista": {
+        "valore": "agenzia",
+        "provenienza": "email",
+        "stato": "ok"
+      },
+      "agenzia": {
+        "valore": "agenzia-gamma-casa",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ALERT_COMPANY_LOGO/0/id.pro.it.offices/3a/75/7a/agenzia-gamma-casa.gif"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:61146866",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/61146866/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "express_nuovo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-07-30T19:33:58+02:00"
+    }
+  ]
+}

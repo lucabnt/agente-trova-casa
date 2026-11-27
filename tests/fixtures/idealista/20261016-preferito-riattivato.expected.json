@@ -1,0 +1,133 @@
+{
+  "portale": "idealista",
+  "tipo": "preferito_riattivato",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via A. Manzoni s.n.c, Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via A. Manzoni s.n.c, Corte Albana"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via A. Manzoni s.n.c, Corte Albana"
+      },
+      "indirizzo": {
+        "valore": "Via A. Manzoni s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via A. Manzoni s.n.c, Corte Albana"
+      },
+      "comune": {
+        "valore": "Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via A. Manzoni s.n.c, Corte Albana"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 175000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "175.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 2692,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2.692 €/m²"
+      },
+      "mq": {
+        "valore": 65,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 65 m² piano terra senza ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 65 m² piano terra senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 0,
+          "etichetta": "piano terra"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 65 m² piano terra senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 65 m² piano terra senza ascensore"
+      },
+      "box": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 65 m² piano terra senza ascensore"
+      },
+      "descrizione": {
+        "valore": "BILOCALE - A Colomberta di Corte Albana vendiamo in un nuovo intervento residenziale con otto appartamenti. Offriamo due bilocali ampi e pensati per offrire como...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "BILOCALE - A Colomberta di Corte Albana vendiamo in un nuovo intervento residenziale con otto appartamenti. Offriamo due bilocali ampi e pensati per offrire como..."
+      },
+      "numero_foto": {
+        "valore": 12,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 12 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 12 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:81136491",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/81136491/",
+      "evento": "riattivato",
+      "fonte": "preferito",
+      "segnali_asta": [],
+      "tipo_email": "preferito_riattivato",
+      "ricevuto_il": "2026-10-16T15:56:55+02:00"
+    }
+  ]
+}

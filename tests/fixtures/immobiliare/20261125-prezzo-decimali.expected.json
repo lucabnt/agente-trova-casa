@@ -1,0 +1,159 @@
+{
+  "portale": "immobiliare",
+  "tipo": "istantanea",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "appartamento all'asta via MORAVIA, Rivalba Solerio",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "appartamento all'asta via MORAVIA, Rivalba Solerio"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "appartamento all'asta via MORAVIA, Rivalba Solerio"
+      },
+      "indirizzo": {
+        "valore": "via MORAVIA",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "appartamento all'asta via MORAVIA, Rivalba Solerio"
+      },
+      "comune": {
+        "valore": "Rivalba Solerio",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "appartamento all'asta via MORAVIA, Rivalba Solerio"
+      },
+      "zona": {
+        "valore": "Parvesana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Parvesana"
+      },
+      "prezzo": {
+        "valore": 115595,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Da € 115.594,75"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 118,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "118 m²"
+      },
+      "locali": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "4 locali"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "valore": "agenzia",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "logo dell'agenzia"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 115595,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "Da € 115.594,75"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "stato": "da_verificare"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "immobiliare:h-dada42fa1b489351",
+      "portale": "immobiliare",
+      "id_provvisorio": true,
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [
+        "titolo_all_asta",
+        "prezzo_da"
+      ],
+      "tipo_email": "istantanea",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-11-25T10:09:19Z"
+    }
+  ]
+}

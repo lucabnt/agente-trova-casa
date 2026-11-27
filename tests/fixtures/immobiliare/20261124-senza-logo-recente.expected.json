@@ -1,0 +1,115 @@
+{
+  "portale": "immobiliare",
+  "tipo": "istantanea",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale via San Zenone 16, Roncaglio, Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale via San Zenone 16, Roncaglio, Gavessano"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale via San Zenone 16, Roncaglio, Gavessano"
+      },
+      "indirizzo": {
+        "valore": "via San Zenone 16",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale via San Zenone 16, Roncaglio, Gavessano"
+      },
+      "comune": {
+        "valore": "Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale via San Zenone 16, Roncaglio, Gavessano"
+      },
+      "zona": {
+        "valore": "Roncaglio",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Roncaglio"
+      },
+      "prezzo": {
+        "valore": 77250,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 77.250"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 83,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "83 m²"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 bagno"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "immobiliare:h-915f9077f81b0484",
+      "portale": "immobiliare",
+      "id_provvisorio": true,
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "istantanea",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-11-24T15:11:37Z"
+    }
+  ]
+}

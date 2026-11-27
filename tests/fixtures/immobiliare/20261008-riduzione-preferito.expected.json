@@ -1,0 +1,120 @@
+{
+  "portale": "immobiliare",
+  "tipo": "riduzione_preferito",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale via Camillo Golgi 23, Cassedo San Martino Calvetto, Cassedo San Martino",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale via Camillo Golgi 23, Cassedo San Martino Calvetto, Cassedo San Martino"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale via Camillo Golgi 23, Cassedo San Martino Calvetto, Cassedo San Martino"
+      },
+      "indirizzo": {
+        "valore": "via Camillo Golgi 23",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale via Camillo Golgi 23, Cassedo San Martino Calvetto, Cassedo San Martino"
+      },
+      "comune": {
+        "valore": "Cassedo San Martino",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale via Camillo Golgi 23, Cassedo San Martino Calvetto, Cassedo San Martino"
+      },
+      "zona": {
+        "valore": "Cassedo San Martino Calvetto",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Cassedo San Martino Calvetto"
+      },
+      "prezzo": {
+        "valore": 159000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 159.000"
+      },
+      "prezzo_precedente": {
+        "valore": 175000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 175.000 (-9,1%)"
+      },
+      "variazione_prezzo_pct": {
+        "valore": -9.1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 175.000 (-9,1%)"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 74,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "74 m²"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 bagno"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "immobiliare:h-36df21f2516eb804",
+      "portale": "immobiliare",
+      "id_provvisorio": true,
+      "evento": "ribasso",
+      "fonte": "preferito",
+      "segnali_asta": [],
+      "tipo_email": "riduzione_preferito",
+      "ricevuto_il": "2026-10-08T15:06:41Z"
+    }
+  ]
+}

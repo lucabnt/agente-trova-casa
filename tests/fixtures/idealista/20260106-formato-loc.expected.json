@@ -1,0 +1,520 @@
+{
+  "portale": "idealista",
+  "tipo": "giornaliero",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "Appartamento in Via V. Bedini, 31, Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in Via V. Bedini, 31, Arlo"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in Via V. Bedini, 31, Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via V. Bedini, 31",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in Via V. Bedini, 31, Arlo"
+      },
+      "comune": {
+        "valore": "Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in Via V. Bedini, 31, Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 143000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Da 143.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 85,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "85 m² 5 loc. 1º piano"
+      },
+      "locali": {
+        "valore": 5,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "85 m² 5 loc. 1º piano"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "85 m² 5 loc. 1º piano"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "APPARTAMENTO IN CENTRO A ARLO VICINO AI GIARDINI COMUNALI, IN ZONA TRANQUILLA. L'immobile...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "APPARTAMENTO IN CENTRO A ARLO VICINO AI GIARDINI COMUNALI, IN ZONA TRANQUILLA. L'immobile..."
+      },
+      "numero_foto": {
+        "valore": 6,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 6 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 6 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 143000,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "Da 143.000 €"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "stato": "da_verificare"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "idealista:72953366",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/72953366/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [
+        "prezzo_da",
+        "testo_vendita_all_asta"
+      ],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-01-06T10:45:30+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Località Biandola, 7 b, Taverlina Valliana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Località Biandola, 7 b, Taverlina Valliana"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Località Biandola, 7 b, Taverlina Valliana"
+      },
+      "indirizzo": {
+        "valore": "Località Biandola, 7 b",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Località Biandola, 7 b, Taverlina Valliana"
+      },
+      "comune": {
+        "valore": "Taverlina Valliana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Località Biandola, 7 b, Taverlina Valliana"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 142000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "142.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 45,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "45 m² 2 loc. piano terra"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "45 m² 2 loc. piano terra"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 0,
+          "etichetta": "piano terra"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "45 m² 2 loc. piano terra"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Casa per le vacanze “Stellamare” – Riposo, panorama e rendita sulle rive di Arlo In una via quie...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa per le vacanze “Stellamare” – Riposo, panorama e rendita sulle rive di Arlo In una via quie..."
+      },
+      "numero_foto": {
+        "valore": 29,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 29 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 29 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:47163772",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/47163772/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-01-06T10:45:30+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via Pozzo, 9, Taverlina Valliana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Pozzo, 9, Taverlina Valliana"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Pozzo, 9, Taverlina Valliana"
+      },
+      "indirizzo": {
+        "valore": "Via Pozzo, 9",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Pozzo, 9, Taverlina Valliana"
+      },
+      "comune": {
+        "valore": "Taverlina Valliana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Pozzo, 9, Taverlina Valliana"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 129000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "129.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 86,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "86 m² 3 loc. 1º piano"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "86 m² 3 loc. 1º piano"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "86 m² 3 loc. 1º piano"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "TAVERLINA VALLIANA: In piccolo condominio di poche famiglie, in posizione riparata e ...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "TAVERLINA VALLIANA: In piccolo condominio di poche famiglie, in posizione riparata e ..."
+      },
+      "numero_foto": {
+        "valore": 22,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 22 foto e visita 3D"
+      },
+      "visita_virtuale": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 22 foto e visita 3D"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:93601005",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/93601005/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-01-06T10:45:30+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento su due piani in Via Alcide de Gasperi, 5, Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento su due piani in Via Alcide de Gasperi, 5, Corte Albana"
+      },
+      "tipologia": {
+        "valore": "appartamento su due piani",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento su due piani in Via Alcide de Gasperi, 5, Corte Albana"
+      },
+      "indirizzo": {
+        "valore": "Via Alcide de Gasperi, 5",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento su due piani in Via Alcide de Gasperi, 5, Corte Albana"
+      },
+      "comune": {
+        "valore": "Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento su due piani in Via Alcide de Gasperi, 5, Corte Albana"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 125000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "125.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 225,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "225 m² 4 loc. piano terra"
+      },
+      "locali": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "225 m² 4 loc. piano terra"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 0,
+          "etichetta": "piano terra"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "225 m² 4 loc. piano terra"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "CORTE ALBANA: Nella frazione di Nivoline, vendiamo porzione di casa da terra a tetto da sist...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "CORTE ALBANA: Nella frazione di Nivoline, vendiamo porzione di casa da terra a tetto da sist..."
+      },
+      "numero_foto": {
+        "valore": 22,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 22 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 22 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:78977234",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/78977234/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-01-06T10:45:30+01:00"
+    }
+  ]
+}

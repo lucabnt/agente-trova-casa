@@ -1,0 +1,175 @@
+{
+  "portale": "idealista",
+  "tipo": "express_nuovo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "Quadrilocale in Via San Zenone, Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Quadrilocale in Via San Zenone, Gavessano"
+      },
+      "tipologia": {
+        "valore": "quadrilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Quadrilocale in Via San Zenone, Gavessano"
+      },
+      "indirizzo": {
+        "valore": "Via San Zenone",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Quadrilocale in Via San Zenone, Gavessano"
+      },
+      "comune": {
+        "valore": "Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Quadrilocale in Via San Zenone, Gavessano"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 77250,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Da 77.250 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 954,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "954 €/m²"
+      },
+      "mq": {
+        "valore": 81,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 4 locali 81 m²"
+      },
+      "locali": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 4 locali 81 m²"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 4 locali 81 m²"
+      },
+      "descrizione": {
+        "valore": "rge 33/2026 Appartamento di tre locali al piano terra, con accesso dal cortile in comune, in una piccola palazzina di due piani con cinque appartamenti, senza un condominio costituito...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "rge 33/2026 Appartamento di tre locali al piano terra, con accesso dal cortile in comune, in una piccola palazzina di due piani con cinque appartamenti, senza un condominio costituito..."
+      },
+      "numero_foto": {
+        "valore": 12,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 12 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 12 foto"
+      },
+      "inserzionista": {
+        "valore": "agenzia",
+        "provenienza": "email",
+        "stato": "ok"
+      },
+      "agenzia": {
+        "valore": "centro-aste-delta",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ALERT_COMPANY_LOGO/0/id.pro.it.offices/fd/ab/dc/centro-aste-delta.gif"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 77250,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "Da 77.250 €"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "valore": "RGE 33/2026",
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "rge 33/2026 Appartamento di tre locali al piano terra, con accesso dal cortile in comune, in una piccola palazzina di du"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "idealista:55705463",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/55705463/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [
+        "prezzo_da",
+        "testo_vendita_all_asta",
+        "parola:rge"
+      ],
+      "tipo_email": "express_nuovo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-11-25T22:53:23+01:00"
+    }
+  ]
+}

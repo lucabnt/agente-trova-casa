@@ -1,0 +1,1178 @@
+{
+  "portale": "idealista",
+  "tipo": "giornaliero",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Roma, Sale Morvano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Roma, Sale Morvano"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Roma, Sale Morvano"
+      },
+      "indirizzo": {
+        "valore": "Via Roma",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Roma, Sale Morvano"
+      },
+      "comune": {
+        "valore": "Sale Morvano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Roma, Sale Morvano"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 79000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "79.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 40,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "40 m² 2 loc."
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "40 m² 2 loc."
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "OCCASIONE! A poche decine di metri dall'acqua, vendiamo una bella soluzione in una piccola ...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "OCCASIONE! A poche decine di metri dall'acqua, vendiamo una bella soluzione in una piccola ..."
+      },
+      "numero_foto": {
+        "valore": 5,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 5 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 5 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:67136243",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/67136243/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-04-15T10:05:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Roma s.n.c, Marlena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Roma s.n.c, Marlena"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Roma s.n.c, Marlena"
+      },
+      "indirizzo": {
+        "valore": "Via Roma s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Roma s.n.c, Marlena"
+      },
+      "comune": {
+        "valore": "Marlena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Roma s.n.c, Marlena"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 155000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "155.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 60,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "60 m² 2 loc. 1º piano"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "60 m² 2 loc. 1º piano"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "60 m² 2 loc. 1º piano"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Vivi il paese, goditi l'acqua: il tuo nuovo bilocale pronto da abitare Pensa di aprire la porta ...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vivi il paese, goditi l'acqua: il tuo nuovo bilocale pronto da abitare Pensa di aprire la porta ..."
+      },
+      "numero_foto": {
+        "valore": 7,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 7 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 7 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:27893409",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/27893409/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-04-15T10:05:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Vicolo Portine, Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Vicolo Portine, Arlo"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Vicolo Portine, Arlo"
+      },
+      "indirizzo": {
+        "valore": "Vicolo Portine",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Vicolo Portine, Arlo"
+      },
+      "comune": {
+        "valore": "Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Vicolo Portine, Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 160000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "160.000 €"
+      },
+      "prezzo_precedente": {
+        "valore": 190000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "190.000€ ↓16%"
+      },
+      "variazione_prezzo_pct": {
+        "valore": -16.0,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "190.000€ ↓16%"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 70,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "70 m² 3 loc. 3º piano 70 m² 3 loc. 3º piano"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "70 m² 3 loc. 3º piano 70 m² 3 loc. 3º piano"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 3,
+          "etichetta": "3º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "70 m² 3 loc. 3º piano 70 m² 3 loc. 3º piano"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "L'appartamento si trova in zona centrale, nel nucleo antico di Arlo, a breve distanza...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "L'appartamento si trova in zona centrale, nel nucleo antico di Arlo, a breve distanza..."
+      },
+      "numero_foto": {
+        "valore": 38,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 38 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 38 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:34735605",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/34735605/",
+      "evento": "ribasso",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-04-15T10:05:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via del Tritone s.n.c, Porzanella",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via del Tritone s.n.c, Porzanella"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via del Tritone s.n.c, Porzanella"
+      },
+      "indirizzo": {
+        "valore": "Via del Tritone s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via del Tritone s.n.c, Porzanella"
+      },
+      "comune": {
+        "valore": "Porzanella",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via del Tritone s.n.c, Porzanella"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 175000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "175.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 56,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "56 m² 3 loc. piano terra"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "56 m² 3 loc. piano terra"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 0,
+          "etichetta": "piano terra"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "56 m² 3 loc. piano terra"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Ottimo appartamento di tre locali (due camere) in complesso con piscina condominiale. Comple...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Ottimo appartamento di tre locali (due camere) in complesso con piscina condominiale. Comple..."
+      },
+      "numero_foto": {
+        "valore": 5,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 5 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 5 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:59972686",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/59972686/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-04-15T10:05:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via Caduti del Mare s.n.c, Marlena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Caduti del Mare s.n.c, Marlena"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Caduti del Mare s.n.c, Marlena"
+      },
+      "indirizzo": {
+        "valore": "Via Caduti del Mare s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Caduti del Mare s.n.c, Marlena"
+      },
+      "comune": {
+        "valore": "Marlena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Caduti del Mare s.n.c, Marlena"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 179000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "179.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 76,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "76 m² 3 loc. 2º piano"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "76 m² 3 loc. 2º piano"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 2,
+          "etichetta": "2º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "76 m² 3 loc. 2º piano"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "TRILOCALE CON VISTA SULL'ACQUA PER INFORMAZIONI E VISITE Nel centro di Marlena, in posizione co...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "TRILOCALE CON VISTA SULL'ACQUA PER INFORMAZIONI E VISITE Nel centro di Marlena, in posizione co..."
+      },
+      "numero_foto": {
+        "valore": 33,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 33 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 33 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:15020041",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/15020041/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-04-15T10:05:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Caduti del Mare s.n.c, Marlena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Caduti del Mare s.n.c, Marlena"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Caduti del Mare s.n.c, Marlena"
+      },
+      "indirizzo": {
+        "valore": "Via Caduti del Mare s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Caduti del Mare s.n.c, Marlena"
+      },
+      "comune": {
+        "valore": "Marlena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Caduti del Mare s.n.c, Marlena"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 129000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "129.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 46,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "46 m² 2 loc. 2º piano"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "46 m² 2 loc. 2º piano"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 2,
+          "etichetta": "2º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "46 m² 2 loc. 2º piano"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "PER INFORMAZIONI E VISITE Nel centro di Marlena, in posizione comoda per raggiungere tutti i ...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "PER INFORMAZIONI E VISITE Nel centro di Marlena, in posizione comoda per raggiungere tutti i ..."
+      },
+      "numero_foto": {
+        "valore": 29,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 29 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 29 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:44954035",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/44954035/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-04-15T10:05:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via San Vincenzo s.n.c, Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via San Vincenzo s.n.c, Gavessano"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via San Vincenzo s.n.c, Gavessano"
+      },
+      "indirizzo": {
+        "valore": "Via San Vincenzo s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via San Vincenzo s.n.c, Gavessano"
+      },
+      "comune": {
+        "valore": "Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via San Vincenzo s.n.c, Gavessano"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 180000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "180.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 84,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "84 m² 3 loc."
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "84 m² 3 loc."
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Se cerchi una casa diversa dal solito, con un carattere ben definito e pronta da vivere...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Se cerchi una casa diversa dal solito, con un carattere ben definito e pronta da vivere..."
+      },
+      "numero_foto": {
+        "valore": 28,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 28 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 28 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:98867504",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/98867504/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-04-15T10:05:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via Sant'Agnese, 32, Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Sant'Agnese, 32, Corte Albana"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Sant'Agnese, 32, Corte Albana"
+      },
+      "indirizzo": {
+        "valore": "Via Sant'Agnese, 32",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Sant'Agnese, 32, Corte Albana"
+      },
+      "comune": {
+        "valore": "Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Sant'Agnese, 32, Corte Albana"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 198000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "198.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 100,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "100 m² 3 loc. piano terra"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "100 m² 3 loc. piano terra"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 0,
+          "etichetta": "piano terra"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "100 m² 3 loc. piano terra"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Vendiamo appartamento di tre locali al piano terra in un piccolo complesso di poche fa...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vendiamo appartamento di tre locali al piano terra in un piccolo complesso di poche fa..."
+      },
+      "numero_foto": {
+        "valore": 39,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 39 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 39 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:27037401",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/27037401/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-04-15T10:05:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Quadrilocale in Via Tencarini, 109, Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Quadrilocale in Via Tencarini, 109, Parvedo"
+      },
+      "tipologia": {
+        "valore": "quadrilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Quadrilocale in Via Tencarini, 109, Parvedo"
+      },
+      "indirizzo": {
+        "valore": "Via Tencarini, 109",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Quadrilocale in Via Tencarini, 109, Parvedo"
+      },
+      "comune": {
+        "valore": "Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Quadrilocale in Via Tencarini, 109, Parvedo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 205000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "205.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 130,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "130 m² 4 loc. piano terra"
+      },
+      "locali": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "130 m² 4 loc. piano terra"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 0,
+          "etichetta": "piano terra"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "130 m² 4 loc. piano terra"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "**Appartamento in vendita a Parvedo - comodità e relax a pochi metri dall'acqua** Ecco u...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "**Appartamento in vendita a Parvedo - comodità e relax a pochi metri dall'acqua** Ecco u..."
+      },
+      "numero_foto": {
+        "valore": 20,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 20 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 20 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:99947699",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/99947699/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-04-15T10:05:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale a Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale a Arlo"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale a Arlo"
+      },
+      "indirizzo": {
+        "stato": "da_verificare"
+      },
+      "comune": {
+        "valore": "Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale a Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 189000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "189.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 104,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "104 m² 3 loc. 1º piano"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "104 m² 3 loc. 1º piano"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "104 m² 3 loc. 1º piano"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "In una zona residenziale quieta e vicina al centro di Arlo, spazioso appartamento di tr...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "In una zona residenziale quieta e vicina al centro di Arlo, spazioso appartamento di tr..."
+      },
+      "numero_foto": {
+        "valore": 19,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 19 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 19 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:39487900",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/39487900/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-04-15T10:05:32+02:00"
+    }
+  ]
+}

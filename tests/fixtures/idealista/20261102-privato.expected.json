@@ -1,0 +1,137 @@
+{
+  "portale": "idealista",
+  "tipo": "express_nuovo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Seviana, 7, Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Seviana, 7, Pradolfo d'Arlo"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Seviana, 7, Pradolfo d'Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via Seviana, 7",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Seviana, 7, Pradolfo d'Arlo"
+      },
+      "comune": {
+        "valore": "Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Seviana, 7, Pradolfo d'Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 149000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "149.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 2292,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2.292 €/m²"
+      },
+      "mq": {
+        "valore": 65,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 65 m² 3º piano con ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 65 m² 3º piano con ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 3,
+          "etichetta": "3º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 65 m² 3º piano con ascensore"
+      },
+      "ascensore": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 65 m² 3º piano con ascensore"
+      },
+      "box": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 65 m² 3º piano con ascensore"
+      },
+      "descrizione": {
+        "valore": "Nel centro di Pradolfo d'Arlo, in posizione comoda e vicina a tutti i servizi, vendo un luminoso bilocale di circa 65 mq, al terzo e ultimo piano di una palazzina con ascensore e box...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Nel centro di Pradolfo d'Arlo, in posizione comoda e vicina a tutti i servizi, vendo un luminoso bilocale di circa 65 mq, al terzo e ultimo piano di una palazzina con ascensore e box..."
+      },
+      "numero_foto": {
+        "valore": 13,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 13 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 13 foto"
+      },
+      "inserzionista": {
+        "valore": "privato",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Privato"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:61114889",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/61114889/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "express_nuovo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-11-02T10:38:14+01:00"
+    }
+  ]
+}

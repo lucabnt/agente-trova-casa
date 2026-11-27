@@ -1,0 +1,144 @@
+{
+  "portale": "immobiliare",
+  "tipo": "istantanea",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "appartamento all'asta, Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "appartamento all'asta, Pradolfo d'Arlo"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "appartamento all'asta, Pradolfo d'Arlo"
+      },
+      "indirizzo": {
+        "stato": "da_verificare"
+      },
+      "comune": {
+        "valore": "Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "appartamento all'asta, Pradolfo d'Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 109238,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Da € 109.237,5"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "stato": "da_verificare"
+      },
+      "locali": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "4 locali"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 109238,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "Da € 109.237,5"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "stato": "da_verificare"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "immobiliare:h-9ad8ee1acc05a55d",
+      "portale": "immobiliare",
+      "id_provvisorio": true,
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [
+        "titolo_all_asta",
+        "prezzo_da"
+      ],
+      "tipo_email": "istantanea",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-07-09T12:04:59Z"
+    }
+  ]
+}

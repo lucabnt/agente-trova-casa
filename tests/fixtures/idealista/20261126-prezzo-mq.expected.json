@@ -1,0 +1,177 @@
+{
+  "portale": "idealista",
+  "tipo": "express_nuovo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "Trilocale in Via Risorgimento, Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Risorgimento, Pradolfo d'Arlo"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Risorgimento, Pradolfo d'Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via Risorgimento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Risorgimento, Pradolfo d'Arlo"
+      },
+      "comune": {
+        "valore": "Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Risorgimento, Pradolfo d'Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 81928,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Da 81.928 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 1138,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1.138 €/m²"
+      },
+      "mq": {
+        "valore": 72,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 72 m² 1º piano con ascensore"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 72 m² 1º piano con ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 72 m² 1º piano con ascensore"
+      },
+      "ascensore": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 72 m² 1º piano con ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "ASTA IMMOBILIARE BUONA OCCASIONE Appartamento al primo piano con cantina e posto auto coperto al piano interrato. Sono comprese le quote delle parti comuni dell'edificio ...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ASTA IMMOBILIARE BUONA OCCASIONE Appartamento al primo piano con cantina e posto auto coperto al piano interrato. Sono comprese le quote delle parti comuni dell'edificio ..."
+      },
+      "numero_foto": {
+        "valore": 33,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 33 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 33 foto"
+      },
+      "inserzionista": {
+        "valore": "agenzia",
+        "provenienza": "email",
+        "stato": "ok"
+      },
+      "agenzia": {
+        "valore": "agenzia-alfa-srl",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ALERT_COMPANY_LOGO/0/id.pro.it.offices/26/c4/e3/agenzia-alfa-srl.gif"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 81928,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "Da 81.928 €"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "stato": "da_verificare"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "idealista:83772186",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/83772186/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [
+        "prezzo_da",
+        "testo_vendita_all_asta"
+      ],
+      "tipo_email": "express_nuovo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-11-26T14:17:46+01:00"
+    }
+  ]
+}

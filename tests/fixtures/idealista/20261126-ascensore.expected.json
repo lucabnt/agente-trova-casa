@@ -1,0 +1,177 @@
+{
+  "portale": "idealista",
+  "tipo": "express_nuovo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "Trilocale in Via San Zenone, 16, Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via San Zenone, 16, Gavessano"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via San Zenone, 16, Gavessano"
+      },
+      "indirizzo": {
+        "valore": "Via San Zenone, 16",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via San Zenone, 16, Gavessano"
+      },
+      "comune": {
+        "valore": "Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via San Zenone, 16, Gavessano"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 77240,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Da 77.240 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 53,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "53 €/m²"
+      },
+      "mq": {
+        "valore": 1459,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 1.459 m² piano terra esterno senza ascensore"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 1.459 m² piano terra esterno senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 0,
+          "etichetta": "piano terra"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 1.459 m² piano terra esterno senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 1.459 m² piano terra esterno senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Appartamento in asta a GAVESSANO (VD) – Via San Zenone 16 (CAP 99064) Proponiamo in asta un appartamento di tre locali al piano terra in Via San Zenone 16, Frazione Roncaglio, nel co...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in asta a GAVESSANO (VD) – Via San Zenone 16 (CAP 99064) Proponiamo in asta un appartamento di tre locali al piano terra in Via San Zenone 16, Frazione Roncaglio, nel co..."
+      },
+      "numero_foto": {
+        "valore": 17,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 17 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 17 foto"
+      },
+      "inserzionista": {
+        "valore": "agenzia",
+        "provenienza": "email",
+        "stato": "ok"
+      },
+      "agenzia": {
+        "valore": "aste-immobiliari-zeta",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ALERT_COMPANY_LOGO/0/id.pro.it.offices/d9/4f/b2/aste-immobiliari-zeta.gif"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 77240,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "Da 77.240 €"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "stato": "da_verificare"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "idealista:60672550",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/60672550/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [
+        "prezzo_da",
+        "testo_vendita_all_asta"
+      ],
+      "tipo_email": "express_nuovo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-11-26T08:28:47+01:00"
+    }
+  ]
+}

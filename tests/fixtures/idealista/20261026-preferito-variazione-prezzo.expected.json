@@ -1,0 +1,139 @@
+{
+  "portale": "idealista",
+  "tipo": "preferito_variazione_prezzo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento su due piani in Via Pablo Neruda, 1 a, Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento su due piani in Via Pablo Neruda, 1 a, Parvedo"
+      },
+      "tipologia": {
+        "valore": "appartamento su due piani",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento su due piani in Via Pablo Neruda, 1 a, Parvedo"
+      },
+      "indirizzo": {
+        "valore": "Via Pablo Neruda, 1 a",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento su due piani in Via Pablo Neruda, 1 a, Parvedo"
+      },
+      "comune": {
+        "valore": "Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento su due piani in Via Pablo Neruda, 1 a, Parvedo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 159000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "159.000 €"
+      },
+      "prezzo_precedente": {
+        "valore": 169000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "169.000€ ↓6.0%"
+      },
+      "variazione_prezzo_pct": {
+        "valore": -6.0,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "169.000€ ↓6.0%"
+      },
+      "prezzo_mq": {
+        "valore": 2828,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2.828 €/m²"
+      },
+      "mq": {
+        "valore": 58,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 58 m² 1º piano senza ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 58 m² 1º piano senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 58 m² 1º piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 58 m² 1º piano senza ascensore"
+      },
+      "box": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 58 m² 1º piano senza ascensore"
+      },
+      "descrizione": {
+        "valore": "LA CASETTA SULL'ACQUA A PARVEDO: Cerchi un appoggio per il fine settimana? Ti piacerebbe una casa graziosa e pronta da abitare dove passare i weekend in tranquillità e sentirti sempre in vac...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "LA CASETTA SULL'ACQUA A PARVEDO: Cerchi un appoggio per il fine settimana? Ti piacerebbe una casa graziosa e pronta da abitare dove passare i weekend in tranquillità e sentirti sempre in vac..."
+      },
+      "numero_foto": {
+        "valore": 39,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 39 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 39 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:99741983",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/99741983/",
+      "evento": "variazione_prezzo",
+      "fonte": "preferito",
+      "segnali_asta": [],
+      "tipo_email": "preferito_variazione_prezzo",
+      "ricevuto_il": "2026-10-26T17:38:51+01:00"
+    }
+  ]
+}

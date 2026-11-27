@@ -1,0 +1,124 @@
+{
+  "portale": "idealista",
+  "tipo": "preferito_nuove_foto",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via Roma, 30, Capranello",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Roma, 30, Capranello"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Roma, 30, Capranello"
+      },
+      "indirizzo": {
+        "valore": "Via Roma, 30",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Roma, 30, Capranello"
+      },
+      "comune": {
+        "valore": "Capranello",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Roma, 30, Capranello"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 169000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "169.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 2253,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2.253 €/m²"
+      },
+      "mq": {
+        "valore": 75,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 3 locali 75 m² 2º piano con ascensore"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 3 locali 75 m² 2º piano con ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 2,
+          "etichetta": "2º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 3 locali 75 m² 2º piano con ascensore"
+      },
+      "ascensore": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 3 locali 75 m² 2º piano con ascensore"
+      },
+      "box": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 3 locali 75 m² 2º piano con ascensore"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:60934297",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/60934297/",
+      "evento": "nuove_foto",
+      "fonte": "preferito",
+      "segnali_asta": [],
+      "tipo_email": "preferito_nuove_foto",
+      "ricevuto_il": "2026-11-17T16:25:18+01:00"
+    }
+  ]
+}

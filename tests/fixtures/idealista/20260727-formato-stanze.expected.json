@@ -1,0 +1,130 @@
+{
+  "portale": "idealista",
+  "tipo": "express_nuovo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento in Via Risorgimento, 102, Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in Via Risorgimento, 102, Arlo"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in Via Risorgimento, 102, Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via Risorgimento, 102",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in Via Risorgimento, 102, Arlo"
+      },
+      "comune": {
+        "valore": "Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in Via Risorgimento, 102, Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 195000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "195.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 149,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "149 m² 5 stanze 1º piano"
+      },
+      "locali": {
+        "valore": 5,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "149 m² 5 stanze 1º piano"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "149 m² 5 stanze 1º piano"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "RIF: AB-101-10 In pieno centro a Clarena, vendiamo un ampio e luminoso appartamento di ...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "RIF: AB-101-10 In pieno centro a Clarena, vendiamo un ampio e luminoso appartamento di ..."
+      },
+      "numero_foto": {
+        "valore": 12,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 12 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 12 foto"
+      },
+      "inserzionista": {
+        "valore": "agenzia",
+        "provenienza": "email",
+        "stato": "ok"
+      },
+      "agenzia": {
+        "valore": "agenzia-beta-immobiliare",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ALERT_COMPANY_LOGO/0/id.pro.it.offices/4a/3f/33/agenzia-beta-immobiliare.gif"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:57939772",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/57939772/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "express_nuovo",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-07-27T22:18:41+02:00"
+    }
+  ]
+}

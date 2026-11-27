@@ -1,0 +1,124 @@
+{
+  "portale": "immobiliare",
+  "tipo": "istantanea",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale via Don Angelo Rovigliana 17, Colomberta Tavoline, Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale via Don Angelo Rovigliana 17, Colomberta Tavoline, Corte Albana"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale via Don Angelo Rovigliana 17, Colomberta Tavoline, Corte Albana"
+      },
+      "indirizzo": {
+        "valore": "via Don Angelo Rovigliana 17",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale via Don Angelo Rovigliana 17, Colomberta Tavoline, Corte Albana"
+      },
+      "comune": {
+        "valore": "Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale via Don Angelo Rovigliana 17, Colomberta Tavoline, Corte Albana"
+      },
+      "zona": {
+        "valore": "Colomberta Tavoline",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Colomberta Tavoline"
+      },
+      "prezzo": {
+        "valore": 155000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 155.000"
+      },
+      "prezzo_precedente": {
+        "valore": 165000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 165.000 (-6,1%)"
+      },
+      "variazione_prezzo_pct": {
+        "valore": -6.1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 165.000 (-6,1%)"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 60,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "60 m²"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 bagno"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "valore": "agenzia",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "logo dell'agenzia"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "immobiliare:h-527fbe2fdbaa0209",
+      "portale": "immobiliare",
+      "id_provvisorio": true,
+      "evento": "ribasso",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "istantanea",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-11-25T10:44:09Z"
+    }
+  ]
+}

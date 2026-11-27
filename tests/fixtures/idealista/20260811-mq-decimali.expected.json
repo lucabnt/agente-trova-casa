@@ -1,0 +1,615 @@
+{
+  "portale": "idealista",
+  "tipo": "giornaliero",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Villa in Via Cima Pradesco s.n.c, Pradesco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Villa in Via Cima Pradesco s.n.c, Pradesco"
+      },
+      "tipologia": {
+        "valore": "villa",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Villa in Via Cima Pradesco s.n.c, Pradesco"
+      },
+      "indirizzo": {
+        "valore": "Via Cima Pradesco s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Villa in Via Cima Pradesco s.n.c, Pradesco"
+      },
+      "comune": {
+        "valore": "Pradesco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Villa in Via Cima Pradesco s.n.c, Pradesco"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 195000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "195.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 812,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "812 €/m²"
+      },
+      "mq": {
+        "valore": 240,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "5 locali 240,00 m²"
+      },
+      "locali": {
+        "valore": 5,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "5 locali 240,00 m²"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "[Rif. GH-40404] Vendiamo una villetta di 240 mq in Località Piazzolera, in zona collinare...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "[Rif. GH-40404] Vendiamo una villetta di 240 mq in Località Piazzolera, in zona collinare..."
+      },
+      "numero_foto": {
+        "valore": 62,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 62 foto e visita 3D"
+      },
+      "visita_virtuale": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 62 foto e visita 3D"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:32876903",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/32876903/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-08-11T13:04:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Baldi s.n.c, Adrona San Martino",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Baldi s.n.c, Adrona San Martino"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Baldi s.n.c, Adrona San Martino"
+      },
+      "indirizzo": {
+        "valore": "Via Baldi s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Baldi s.n.c, Adrona San Martino"
+      },
+      "comune": {
+        "valore": "Adrona San Martino",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Baldi s.n.c, Adrona San Martino"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 160000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "160.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 2133,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2.133 €/m²"
+      },
+      "mq": {
+        "valore": 75,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 75,00 m² piano terra senza ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 75,00 m² piano terra senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 0,
+          "etichetta": "piano terra"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 75,00 m² piano terra senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 75,00 m² piano terra senza ascensore"
+      },
+      "box": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 75,00 m² piano terra senza ascensore"
+      },
+      "descrizione": {
+        "valore": "ULTIMO APPARTAMENTO NUOVO CON GIARDINO E TERRAZZA Punti di forza: L'appartamento si tr...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ULTIMO APPARTAMENTO NUOVO CON GIARDINO E TERRAZZA Punti di forza: L'appartamento si tr..."
+      },
+      "numero_foto": {
+        "valore": 37,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 37 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 37 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:26030247",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/26030247/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-08-11T13:04:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Costa Verde, 1, Pradesco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Costa Verde, 1, Pradesco"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Costa Verde, 1, Pradesco"
+      },
+      "indirizzo": {
+        "valore": "Via Costa Verde, 1",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Costa Verde, 1, Pradesco"
+      },
+      "comune": {
+        "valore": "Pradesco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Costa Verde, 1, Pradesco"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 214000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "214.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 3891,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3.891 €/m²"
+      },
+      "mq": {
+        "valore": 55,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 55,00 m² 1º piano senza ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 55,00 m² 1º piano senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 55,00 m² 1º piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 55,00 m² 1º piano senza ascensore"
+      },
+      "box": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 55,00 m² 1º piano senza ascensore"
+      },
+      "descrizione": {
+        "valore": "Bilocale con affaccio sull'acqua a Pradesco - quiete e bella vista In una delle zone più r...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale con affaccio sull'acqua a Pradesco - quiete e bella vista In una delle zone più r..."
+      },
+      "numero_foto": {
+        "valore": 13,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 13 foto e visita 360"
+      },
+      "visita_virtuale": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 13 foto e visita 360"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:84814328",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/84814328/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-08-11T13:04:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Monolocale in Via Luciano Lama, 2, Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Luciano Lama, 2, Corte Albana"
+      },
+      "tipologia": {
+        "valore": "monolocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Luciano Lama, 2, Corte Albana"
+      },
+      "indirizzo": {
+        "valore": "Via Luciano Lama, 2",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Luciano Lama, 2, Corte Albana"
+      },
+      "comune": {
+        "valore": "Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Luciano Lama, 2, Corte Albana"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 40000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "40.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 563,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "563 €/m²"
+      },
+      "mq": {
+        "valore": 71,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 locale 71,00 m² seminterrato senza ascensore"
+      },
+      "locali": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 locale 71,00 m² seminterrato senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": -1,
+          "etichetta": "seminterrato"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 locale 71,00 m² seminterrato senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 locale 71,00 m² seminterrato senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Ha inserito un Virtual Tour 360",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Ha inserito un Virtual Tour 360"
+      },
+      "numero_foto": {
+        "valore": 15,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 15 foto e visita 360"
+      },
+      "visita_virtuale": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 15 foto e visita 360"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:42540932",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/42540932/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-08-11T13:04:32+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Casa indipendente in Via Vittorio Veneto, 1, Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via Vittorio Veneto, 1, Corte Albana"
+      },
+      "tipologia": {
+        "valore": "casa indipendente",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via Vittorio Veneto, 1, Corte Albana"
+      },
+      "indirizzo": {
+        "valore": "Via Vittorio Veneto, 1",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via Vittorio Veneto, 1, Corte Albana"
+      },
+      "comune": {
+        "valore": "Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via Vittorio Veneto, 1, Corte Albana"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 135000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "135.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 338,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "338 €/m²"
+      },
+      "mq": {
+        "valore": 400,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "5 locali 400,00 m²"
+      },
+      "locali": {
+        "valore": 5,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "5 locali 400,00 m²"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Ha inserito un Virtual Tour 360",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Ha inserito un Virtual Tour 360"
+      },
+      "numero_foto": {
+        "valore": 25,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 25 foto e visita 360"
+      },
+      "visita_virtuale": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 25 foto e visita 360"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:48570278",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/48570278/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-08-11T13:04:32+02:00"
+    }
+  ]
+}

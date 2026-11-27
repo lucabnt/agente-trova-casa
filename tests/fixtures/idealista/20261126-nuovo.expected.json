@@ -1,0 +1,133 @@
+{
+  "portale": "idealista",
+  "tipo": "express_nuovo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale a Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale a Gavessano"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale a Gavessano"
+      },
+      "indirizzo": {
+        "stato": "da_verificare"
+      },
+      "comune": {
+        "valore": "Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale a Gavessano"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 160000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "160.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 2462,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2.462 €/m²"
+      },
+      "mq": {
+        "valore": 65,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 65 m² 2º piano senza ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 65 m² 2º piano senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 2,
+          "etichetta": "2º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 65 m² 2º piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 65 m² 2º piano senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "GAVESSANO – BILOCALE CON BALCONE E POSTO AUTO In zona residenziale quieta vendiamo un bilocale di circa 65 mq, al secondo e ultimo piano di una piccola palazzina con giardino comune e...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "GAVESSANO – BILOCALE CON BALCONE E POSTO AUTO In zona residenziale quieta vendiamo un bilocale di circa 65 mq, al secondo e ultimo piano di una piccola palazzina con giardino comune e..."
+      },
+      "numero_foto": {
+        "valore": 18,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 18 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 18 foto"
+      },
+      "inserzionista": {
+        "valore": "agenzia",
+        "provenienza": "email",
+        "stato": "ok"
+      },
+      "agenzia": {
+        "valore": "agenzia-eta-servizi",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ALERT_COMPANY_LOGO/0/id.pro.it.offices/bf/3d/e6/agenzia-eta-servizi.gif"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:97749981",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/97749981/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "express_nuovo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-11-26T17:36:11+01:00"
+    }
+  ]
+}

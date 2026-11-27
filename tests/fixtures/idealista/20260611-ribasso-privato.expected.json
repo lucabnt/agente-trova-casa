@@ -1,0 +1,134 @@
+{
+  "portale": "idealista",
+  "tipo": "express_ribasso",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via Conchiglie, 8, Sale Morvano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Conchiglie, 8, Sale Morvano"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Conchiglie, 8, Sale Morvano"
+      },
+      "indirizzo": {
+        "valore": "Via Conchiglie, 8",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Conchiglie, 8, Sale Morvano"
+      },
+      "comune": {
+        "valore": "Sale Morvano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Conchiglie, 8, Sale Morvano"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 66000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "66.000 €"
+      },
+      "prezzo_precedente": {
+        "valore": 69000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "69.000€ ↓4%"
+      },
+      "variazione_prezzo_pct": {
+        "valore": -4.0,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "69.000€ ↓4%"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 90,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "90 m² 3 stanze 2º piano"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "90 m² 3 stanze 2º piano"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 2,
+          "etichetta": "2º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "90 m² 3 stanze 2º piano"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Ultimo piano con veranda e vista libera In vendita appartamento all'ultimo piano di una pal...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Ultimo piano con veranda e vista libera In vendita appartamento all'ultimo piano di una pal..."
+      },
+      "numero_foto": {
+        "valore": 18,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 18 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 18 foto"
+      },
+      "inserzionista": {
+        "valore": "privato",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Privato"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:73513322",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/73513322/",
+      "evento": "ribasso",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "express_ribasso",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-06-11T16:43:48+02:00"
+    }
+  ]
+}

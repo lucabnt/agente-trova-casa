@@ -1,0 +1,580 @@
+{
+  "portale": "idealista",
+  "tipo": "giornaliero",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "Casa indipendente in Via Silvio Bonaventi, 102, Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via Silvio Bonaventi, 102, Arlo"
+      },
+      "tipologia": {
+        "valore": "casa indipendente",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via Silvio Bonaventi, 102, Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via Silvio Bonaventi, 102",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via Silvio Bonaventi, 102, Arlo"
+      },
+      "comune": {
+        "valore": "Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via Silvio Bonaventi, 102, Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 217605,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Da 217.605 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 723,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "723 €/m²"
+      },
+      "mq": {
+        "valore": 301,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "7 cam. da letto 301 m²"
+      },
+      "locali": {
+        "stato": "da_verificare"
+      },
+      "camere": {
+        "valore": 7,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "7 cam. da letto 301 m²"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Tribunale: Valdora RGE: 11/2025 PVP: 1234567 NUDA PROPRIETA' 1/1 immobileNUDA PROPRIETA' ...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Tribunale: Valdora RGE: 11/2025 PVP: 1234567 NUDA PROPRIETA' 1/1 immobileNUDA PROPRIETA' ..."
+      },
+      "numero_foto": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 4 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 4 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 217605,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "Da 217.605 €"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "stato": "da_verificare"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "idealista:82161200",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/82161200/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [
+        "prezzo_da",
+        "testo_vendita_all_asta",
+        "parola:tribunale",
+        "parola:rge"
+      ],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-10-10T13:31:58+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Monolocale in Via Vecchia, 3, Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Vecchia, 3, Arlo"
+      },
+      "tipologia": {
+        "valore": "monolocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Vecchia, 3, Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via Vecchia, 3",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Vecchia, 3, Arlo"
+      },
+      "comune": {
+        "valore": "Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Vecchia, 3, Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 139000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "139.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 3159,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3.159 €/m²"
+      },
+      "mq": {
+        "valore": 44,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 cam. da letto 44 m² piano terra senza ascensore"
+      },
+      "locali": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "monolocale"
+      },
+      "camere": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 cam. da letto 44 m² piano terra senza ascensore"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 0,
+          "etichetta": "piano terra"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 cam. da letto 44 m² piano terra senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 cam. da letto 44 m² piano terra senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "RIF: CD-202-20 In una delle zone più quiete e richieste di Cremeggio d'Arlo, vendiamo...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "RIF: CD-202-20 In una delle zone più quiete e richieste di Cremeggio d'Arlo, vendiamo..."
+      },
+      "numero_foto": {
+        "valore": 25,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 25 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 25 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:46976261",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/46976261/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-10-10T13:31:58+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via Pozzaletto, 77, Sale Morvano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Pozzaletto, 77, Sale Morvano"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Pozzaletto, 77, Sale Morvano"
+      },
+      "indirizzo": {
+        "valore": "Via Pozzaletto, 77",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Pozzaletto, 77, Sale Morvano"
+      },
+      "comune": {
+        "valore": "Sale Morvano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Pozzaletto, 77, Sale Morvano"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 195000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "195.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 2053,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2.053 €/m²"
+      },
+      "mq": {
+        "valore": 95,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 cam. da letto 95 m² 1° piano senza ascensore"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "trilocale"
+      },
+      "camere": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 cam. da letto 95 m² 1° piano senza ascensore"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 cam. da letto 95 m² 1° piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 cam. da letto 95 m² 1° piano senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "IN UN RESIDENCE TRANQUILLO CON PISCINA splendida vista sull'acqua dall'appartamento, ...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "IN UN RESIDENCE TRANQUILLO CON PISCINA splendida vista sull'acqua dall'appartamento, ..."
+      },
+      "numero_foto": {
+        "valore": 18,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 18 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 18 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:47459426",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/47459426/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-10-10T13:31:58+02:00"
+    },
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "Monolocale in Via Pietro Bartola s.n.c, Ombe",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Pietro Bartola s.n.c, Ombe"
+      },
+      "tipologia": {
+        "valore": "monolocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Pietro Bartola s.n.c, Ombe"
+      },
+      "indirizzo": {
+        "valore": "Via Pietro Bartola s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Pietro Bartola s.n.c, Ombe"
+      },
+      "comune": {
+        "valore": "Ombe",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Monolocale in Via Pietro Bartola s.n.c, Ombe"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 15628,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Da 15.628 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 149,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "149 €/m²"
+      },
+      "mq": {
+        "valore": 105,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 cam. da letto 105 m²"
+      },
+      "locali": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "monolocale"
+      },
+      "camere": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 cam. da letto 105 m²"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Tribunale: Valdora RGE: 222/2022 PVP: 1234568 Si tratta di un fabbricato su due livelli con...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Tribunale: Valdora RGE: 222/2022 PVP: 1234568 Si tratta di un fabbricato su due livelli con..."
+      },
+      "numero_foto": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 4 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 4 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 15628,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "Da 15.628 €"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "stato": "da_verificare"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "idealista:21025762",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/21025762/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [
+        "prezzo_da",
+        "testo_vendita_all_asta",
+        "parola:tribunale",
+        "parola:rge"
+      ],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-10-10T13:31:58+02:00"
+    }
+  ]
+}

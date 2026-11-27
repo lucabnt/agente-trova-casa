@@ -1,0 +1,145 @@
+{
+  "portale": "idealista",
+  "tipo": "express_ribasso",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Don Angelo Rovigliana, 17, Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Don Angelo Rovigliana, 17, Corte Albana"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Don Angelo Rovigliana, 17, Corte Albana"
+      },
+      "indirizzo": {
+        "valore": "Via Don Angelo Rovigliana, 17",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Don Angelo Rovigliana, 17, Corte Albana"
+      },
+      "comune": {
+        "valore": "Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Don Angelo Rovigliana, 17, Corte Albana"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 155000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "155.000 €"
+      },
+      "prezzo_precedente": {
+        "valore": 165000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "165.000€ ↓6%"
+      },
+      "variazione_prezzo_pct": {
+        "valore": -6.0,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "165.000€ ↓6%"
+      },
+      "prezzo_mq": {
+        "valore": 2750,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2.750 €/m²"
+      },
+      "mq": {
+        "valore": 60,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 60 m² 2º piano senza ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 60 m² 2º piano senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 2,
+          "etichetta": "2º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 60 m² 2º piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 60 m² 2º piano senza ascensore"
+      },
+      "box": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Box compreso 2 locali 60 m² 2º piano senza ascensore"
+      },
+      "descrizione": {
+        "valore": "CORTE ALBANA: Vendiamo un grazioso bilocale al secondo piano, in una corte curata, tranquilla e ben tenuta. L'appartamento è composto da ingresso, soggiorno con angolo cottura, came...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "CORTE ALBANA: Vendiamo un grazioso bilocale al secondo piano, in una corte curata, tranquilla e ben tenuta. L'appartamento è composto da ingresso, soggiorno con angolo cottura, came..."
+      },
+      "numero_foto": {
+        "valore": 23,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 23 foto e visita 360"
+      },
+      "visita_virtuale": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 23 foto e visita 360"
+      },
+      "inserzionista": {
+        "valore": "agenzia",
+        "provenienza": "email",
+        "stato": "ok"
+      },
+      "agenzia": {
+        "valore": "agenzia-epsilon",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ALERT_COMPANY_LOGO/0/id.pro.it.offices/eb/ee/87/agenzia-epsilon.gif"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:48834975",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/48834975/",
+      "evento": "ribasso",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "express_ribasso",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-11-25T09:42:08+01:00"
+    }
+  ]
+}

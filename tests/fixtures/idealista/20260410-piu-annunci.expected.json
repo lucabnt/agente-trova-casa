@@ -1,0 +1,231 @@
+{
+  "portale": "idealista",
+  "tipo": "giornaliero",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Casale/cascina in Via Silvio Bonaventi s.n.c, Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casale/cascina in Via Silvio Bonaventi s.n.c, Arlo"
+      },
+      "tipologia": {
+        "valore": "casale/cascina",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casale/cascina in Via Silvio Bonaventi s.n.c, Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via Silvio Bonaventi s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casale/cascina in Via Silvio Bonaventi s.n.c, Arlo"
+      },
+      "comune": {
+        "valore": "Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casale/cascina in Via Silvio Bonaventi s.n.c, Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 160000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "160.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 350,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "350 m² 1 loc. 350 m² 1 loc."
+      },
+      "locali": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "350 m² 1 loc. 350 m² 1 loc."
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "ARLO, in mezzo alla campagna, vendiamo un fabbricato da recuperare che offre una buona occa...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ARLO, in mezzo alla campagna, vendiamo un fabbricato da recuperare che offre una buona occa..."
+      },
+      "numero_foto": {
+        "valore": 48,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 48 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 48 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:33423573",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/33423573/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-04-10T12:07:20+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Casale/cascina in Via Gorizia, 1, Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casale/cascina in Via Gorizia, 1, Parvedo"
+      },
+      "tipologia": {
+        "valore": "casale/cascina",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casale/cascina in Via Gorizia, 1, Parvedo"
+      },
+      "indirizzo": {
+        "valore": "Via Gorizia, 1",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casale/cascina in Via Gorizia, 1, Parvedo"
+      },
+      "comune": {
+        "valore": "Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casale/cascina in Via Gorizia, 1, Parvedo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 180000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "180.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 110,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "110 m² 3 loc."
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "110 m² 3 loc."
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Parvedo - Trilocale su due livelli rinnovato In zona centrale a Parvedo, offriamo in vend...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Parvedo - Trilocale su due livelli rinnovato In zona centrale a Parvedo, offriamo in vend..."
+      },
+      "numero_foto": {
+        "valore": 31,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 31 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 31 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:62411188",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/62411188/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-04-10T12:07:20+02:00"
+    }
+  ]
+}

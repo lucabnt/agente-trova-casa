@@ -1,0 +1,863 @@
+{
+  "portale": "idealista",
+  "tipo": "giornaliero",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Anna Frank s.n.c, Pradesco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Anna Frank s.n.c, Pradesco"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Anna Frank s.n.c, Pradesco"
+      },
+      "indirizzo": {
+        "valore": "Via Anna Frank s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Anna Frank s.n.c, Pradesco"
+      },
+      "comune": {
+        "valore": "Pradesco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Anna Frank s.n.c, Pradesco"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 220000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "220.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 3667,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3.667 €/m²"
+      },
+      "mq": {
+        "valore": 60,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 60,00 m² piano terra senza ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 60,00 m² piano terra senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 0,
+          "etichetta": "piano terra"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 60,00 m² piano terra senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 60,00 m² piano terra senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Appartamenti signorili con affaccio sull'acqua e piscina – Nuovo complesso a Pradesco (OB) In una zo...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamenti signorili con affaccio sull'acqua e piscina – Nuovo complesso a Pradesco (OB) In una zo..."
+      },
+      "numero_foto": {
+        "valore": 49,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 49 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 49 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:85566263",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/85566263/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-08-12T13:00:19+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Casa indipendente in Via polivalle s.n.c, Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via polivalle s.n.c, Pradolfo d'Arlo"
+      },
+      "tipologia": {
+        "valore": "casa indipendente",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via polivalle s.n.c, Pradolfo d'Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via polivalle s.n.c",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via polivalle s.n.c, Pradolfo d'Arlo"
+      },
+      "comune": {
+        "valore": "Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in Via polivalle s.n.c, Pradolfo d'Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 79000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "79.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 1612,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1.612 €/m²"
+      },
+      "mq": {
+        "valore": 49,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 49,00 m²"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 49,00 m²"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "PRADOLFO D'ARLO. CASETTA NEL VERDE. Circondata dagli alberi sulle colline che dominano il p...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "PRADOLFO D'ARLO. CASETTA NEL VERDE. Circondata dagli alberi sulle colline che dominano il p..."
+      },
+      "numero_foto": {
+        "valore": 13,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 13 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 13 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:17874968",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/17874968/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-08-12T13:00:19+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via degli Alpini, 26, Vignorto",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via degli Alpini, 26, Vignorto"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via degli Alpini, 26, Vignorto"
+      },
+      "indirizzo": {
+        "valore": "Via degli Alpini, 26",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via degli Alpini, 26, Vignorto"
+      },
+      "comune": {
+        "valore": "Vignorto",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via degli Alpini, 26, Vignorto"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 90000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "90.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 947,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "947 €/m²"
+      },
+      "mq": {
+        "valore": 95,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 95,00 m² 2º piano senza ascensore"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 95,00 m² 2º piano senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 2,
+          "etichetta": "2º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 95,00 m² 2º piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 95,00 m² 2º piano senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "PORZIONE DI CASA BIFAMILIARE - TRILOCALE RINNOVATO CON TERRAZZA E BELLA VISTA Offriamo...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "PORZIONE DI CASA BIFAMILIARE - TRILOCALE RINNOVATO CON TERRAZZA E BELLA VISTA Offriamo..."
+      },
+      "numero_foto": {
+        "valore": 19,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 19 foto e visita 360"
+      },
+      "visita_virtuale": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 19 foto e visita 360"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:16713288",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/16713288/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca B",
+      "ricevuto_il": "2026-08-12T13:00:19+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Regina Elena, Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Regina Elena, Pradolfo d'Arlo"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Regina Elena, Pradolfo d'Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via Regina Elena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Regina Elena, Pradolfo d'Arlo"
+      },
+      "comune": {
+        "valore": "Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Regina Elena, Pradolfo d'Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 68000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "68.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 1133,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1.133 €/m²"
+      },
+      "mq": {
+        "valore": 60,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 60,00 m² 1º piano senza ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 60,00 m² 1º piano senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 60,00 m² 1º piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 60,00 m² 1º piano senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "Pradolfo d'Arlo, in centro, zona in collina con vista aperta, vendo, senza spese condomin...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Pradolfo d'Arlo, in centro, zona in collina con vista aperta, vendo, senza spese condomin..."
+      },
+      "numero_foto": {
+        "valore": 12,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 12 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 12 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:66811183",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/66811183/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-08-12T13:00:19+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Bilocale in Via Cavour, 16, Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Cavour, 16, Parvedo"
+      },
+      "tipologia": {
+        "valore": "bilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Cavour, 16, Parvedo"
+      },
+      "indirizzo": {
+        "valore": "Via Cavour, 16",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Cavour, 16, Parvedo"
+      },
+      "comune": {
+        "valore": "Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Bilocale in Via Cavour, 16, Parvedo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 65000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "65.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 802,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "802 €/m²"
+      },
+      "mq": {
+        "valore": 81,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 81,00 m² 1º piano senza ascensore"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 81,00 m² 1º piano senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 81,00 m² 1º piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "2 locali 81,00 m² 1º piano senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "PARVEDO: DA SAPERE SULL'IMMOBILE: Parvedo - zona centrale - in una piccola corte - pri...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "PARVEDO: DA SAPERE SULL'IMMOBILE: Parvedo - zona centrale - in una piccola corte - pri..."
+      },
+      "numero_foto": {
+        "valore": 13,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 13 foto e visita 360"
+      },
+      "visita_virtuale": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 13 foto e visita 360"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:74961829",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/74961829/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-08-12T13:00:19+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Trilocale in Via Cavour, 6 -52, Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Cavour, 6 -52, Parvedo"
+      },
+      "tipologia": {
+        "valore": "trilocale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Cavour, 6 -52, Parvedo"
+      },
+      "indirizzo": {
+        "valore": "Via Cavour, 6 -52",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Cavour, 6 -52, Parvedo"
+      },
+      "comune": {
+        "valore": "Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Trilocale in Via Cavour, 6 -52, Parvedo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 65000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "65.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 591,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "591 €/m²"
+      },
+      "mq": {
+        "valore": 110,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 110,00 m² 1º piano senza ascensore"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 110,00 m² 1º piano senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 1,
+          "etichetta": "1º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 110,00 m² 1º piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "3 locali 110,00 m² 1º piano senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "PARVEDO: DA SAPERE SULL'IMMOBILE: Parvedo - zona centrale - in una piccola corte - prim...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "PARVEDO: DA SAPERE SULL'IMMOBILE: Parvedo - zona centrale - in una piccola corte - prim..."
+      },
+      "numero_foto": {
+        "valore": 16,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 16 foto e visita 360"
+      },
+      "visita_virtuale": {
+        "valore": true,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 16 foto e visita 360"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:30738760",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/30738760/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-08-12T13:00:19+02:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Attico a Ravelto",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Attico a Ravelto"
+      },
+      "tipologia": {
+        "valore": "attico",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Attico a Ravelto"
+      },
+      "indirizzo": {
+        "stato": "da_verificare"
+      },
+      "comune": {
+        "valore": "Ravelto",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Attico a Ravelto"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 70000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "70.000 €"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "valore": 1750,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1.750 €/m²"
+      },
+      "mq": {
+        "valore": 40,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 locale 40,00 m² 2º piano senza ascensore"
+      },
+      "locali": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 locale 40,00 m² 2º piano senza ascensore"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "valore": {
+          "numero": 2,
+          "etichetta": "2º piano"
+        },
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 locale 40,00 m² 2º piano senza ascensore"
+      },
+      "ascensore": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1 locale 40,00 m² 2º piano senza ascensore"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "valore": "1000-N. 1 RIFERIMENTO ANNUNCIO. RAVELTO MONOLOCALE VICINO AI SERVIZI DEL PAESE, IN ZONA ...",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "1000-N. 1 RIFERIMENTO ANNUNCIO. RAVELTO MONOLOCALE VICINO AI SERVIZI DEL PAESE, IN ZONA ..."
+      },
+      "numero_foto": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 4 foto"
+      },
+      "visita_virtuale": {
+        "valore": false,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 4 foto"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "idealista:34904206",
+      "portale": "idealista",
+      "id_provvisorio": false,
+      "url": "https://www.idealista.it/immobile/34904206/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "giornaliero",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-08-12T13:00:19+02:00"
+    }
+  ]
+}
