@@ -15,3 +15,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
+
+# Dati personali locali usati dal test sulla privacy
+.dati-personali.txt

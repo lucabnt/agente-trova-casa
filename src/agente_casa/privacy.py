@@ -1,0 +1,67 @@
+"""Controllo dei dati personali nei file da committare (esempi di test, output)."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable
+from pathlib import Path
+from urllib.parse import parse_qsl, urlsplit
+
+from agente_casa.sanifica import (
+    EMAIL_SEGNAPOSTO,
+    HOST_TRACCIAMENTO_IMMOBILIARE,
+    MITTENTI_CONSENTITI,
+    NOME_SEGNAPOSTO,
+    PARAMETRI_CONSENTITI,
+    RE_SALUTO,
+)
+
+# File locale, non committato, con un dato personale per riga (nome, cognome, indirizzi…).
+FILE_DATI_PERSONALI = ".dati-personali.txt"
+
+INTESTAZIONI_AMMESSE = {"from", "subject", "date", "mime-version", "content-type",
+                        "content-transfer-encoding"}  # fmt: skip
+
+_RE_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+_RE_URL = re.compile(r"https?://[^\s\"'<>()]+", re.I)
+
+
+def carica_dati_personali(radice: Path) -> list[str]:
+    percorso = radice / FILE_DATI_PERSONALI
+    if not percorso.exists():
+        return []
+    righe = percorso.read_text(encoding="utf-8").splitlines()
+    return [r.strip() for r in righe if r.strip() and not r.startswith("#")]
+
+
+def problemi(testo: str, dati_personali: Iterable[str] = ()) -> list[str]:
+    """Elenco dei dati personali trovati nel testo (vuoto se è pulito)."""
+    trovati: list[str] = []
+    testo = testo.replace("\r\n", "\n")
+    intestazioni = testo.partition("\n\n")[0]
+    if re.match(r"^[\w-]+: ", intestazioni):
+        for riga in intestazioni.splitlines():
+            nome = riga.split(":", 1)[0].strip().lower()
+            if riga[:1] not in " \t" and nome not in INTESTAZIONI_AMMESSE:
+                trovati.append(f"intestazione non ammessa: {nome}")
+    for indirizzo in _RE_EMAIL.findall(testo):
+        if indirizzo.lower() not in MITTENTI_CONSENTITI | {EMAIL_SEGNAPOSTO}:
+            trovati.append("indirizzo email")
+    for m in RE_SALUTO.finditer(testo):
+        if m.group("nome").strip() != NOME_SEGNAPOSTO:
+            trovati.append("nome nel saluto")
+    for url in _RE_URL.findall(testo):
+        parti = urlsplit(url.replace("&amp;", "&"))
+        host = parti.netloc.lower()
+        if host == HOST_TRACCIAMENTO_IMMOBILIARE and not parti.path.startswith("/redatto/"):
+            trovati.append("link di tracciamento di Immobiliare.it")
+        consentiti = PARAMETRI_CONSENTITI.get(host, set())
+        for chiave, _ in parse_qsl(parti.query, keep_blank_values=True):
+            if chiave not in consentiti:
+                trovati.append(f"parametro {chiave} in un URL di {host}")
+    if re.search(r"utm_recipient_id|token=|savedSearchAlertId", testo, re.I):
+        trovati.append("identificativo personale (utm_recipient_id / token / savedSearchAlertId)")
+    for dato in dati_personali:
+        if re.search(rf"(?<!\w){re.escape(dato)}(?!\w)", testo, re.I):
+            trovati.append("dato personale dal file locale")
+    return sorted(set(trovati))
