@@ -20,11 +20,28 @@ from agente_casa.model import Piano
 _INVISIBILI = dict.fromkeys(map(ord, "﻿​‌‍⁠\xad"), None)
 
 
+_RE_MOJIBAKE = re.compile(r"[ÂÃâ][\x80-\xbf]")
+
+
+def ripara_mojibake(testo: str) -> str:
+    """Ripara il testo UTF-8 decodificato due volte (``75.000â\\x82¬`` → ``75.000€``).
+
+    Succede in alcune email di Idealista del 2026. Se la riparazione non riesce, il testo resta
+    com'è.
+    """
+    if not _RE_MOJIBAKE.search(testo):
+        return testo
+    try:
+        return testo.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return testo
+
+
 def pulisci_testo(testo: str | None) -> str:
     """Converte le entità HTML, toglie i caratteri invisibili (U+FEFF…) e comprime gli spazi."""
     if not testo:
         return ""
-    t = html.unescape(testo).translate(_INVISIBILI)
+    t = ripara_mojibake(html.unescape(testo)).translate(_INVISIBILI)
     t = t.replace("\xa0", " ").replace(" ", " ")
     return re.sub(r"\s+", " ", t).strip()
 
@@ -110,16 +127,19 @@ def prezzo_mq(testo: str | None) -> int | None:
 
 # --- superficie ----------------------------------------------------------------------------------
 
-_RE_MQ = re.compile(r"(?<![€/\d.,])(?P<num>\d{1,3}(?:\.\d{3})+|\d+)\s*(?:m²|m2|mq)(?!\w)", re.I)
+_RE_MQ = re.compile(
+    r"(?<![€/\d.,])(?P<num>\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)\s*(?:m²|m2|mq)(?!\w)", re.I
+)
 
 
 def superficie(testo: str | None) -> int | None:
-    """``40 m²``, ``40 m&sup2;``, ``85 M²``, ``1.200 m²`` → m² interi."""
+    """``40 m²``, ``40 m&sup2;``, ``85 M²``, ``1.200 m²``, ``135,00 m²`` → m² interi."""
     t = pulisci_testo(testo)
     m = _RE_MQ.search(t)
     if m is None:
         return None
-    return int(m.group("num").replace(".", ""))
+    numero = _numero_it(m.group("num"))
+    return _intero(numero) if numero is not None else None
 
 
 # --- locali, camere, bagni -----------------------------------------------------------------------

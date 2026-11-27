@@ -63,6 +63,9 @@ def test_variazione(testo, atteso):
         ("85 M²", 85),
         ("1.200 m²", 1200),
         ("5 locali 132 m² 1º piano", 132),
+        ("135,00 m² 4 loc.", 135),
+        ("1 loc. 42,00 m²", 42),
+        ("42,50 m²", 43),
         ("752 €/m²", None),
         ("3 locali", None),
     ],
@@ -153,6 +156,13 @@ def test_pulisci_testo():
     assert n.pulisci_testo("&euro; 136.000&nbsp;(-13,2%)") == "€ 136.000 (-13,2%)"
     assert n.pulisci_testo("40 m&sup2;") == "40 m²"
     assert n.pulisci_testo(None) == ""
+
+
+def test_testo_codificato_due_volte():
+    doppio = "75.000€ ↓9%".encode().decode("latin-1")
+    assert n.pulisci_testo(doppio) == "75.000€ ↓9%"
+    assert n.prezzo(doppio) == n.Prezzo(75000, variazione_pct=-9.0)
+    assert n.pulisci_testo("Città già più") == "Città già più"
 
 
 def test_foto():
