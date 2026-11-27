@@ -2,6 +2,8 @@
 campioni/grezzi/
 *.mbox
 *.eml
+# eccezione: esempi ripuliti dal sanificatore e controllati da tests/test_privacy.py
+!tests/fixtures/**/*.eml
 *.zip
 
 # Segreti locali

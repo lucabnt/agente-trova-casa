@@ -64,6 +64,10 @@ RE_SALUTO = re.compile(
 )
 """Saluto con il nome, anche racchiuso in tag (``Ciao <b>Nome</b>,`` o ``Ciao Nome</div>``)."""
 _RE_TOKEN = re.compile(r"[A-Za-z0-9_~-]{16,}")
+_RE_ATTRIBUTO_URL = re.compile(
+    r"(?P<attr>\b(?:src|href|background|action))\s*=\s*(?P<q>[\"'])(?P<url>https?://.*?)(?P=q)",
+    re.IGNORECASE | re.DOTALL,
+)
 
 
 @dataclass
@@ -87,6 +91,8 @@ def _pulisci_url(url: str, ctx: _Contesto) -> str:
     grezzo = html_mod.unescape(url)
     parti = urlsplit(grezzo)
     host = parti.netloc.lower()
+    if parti.path.startswith("/redatto"):  # già ripulito: l'operazione è idempotente
+        return url + finale
     if host == HOST_TRACCIAMENTO_IMMOBILIARE:
         return ctx.segnaposto(grezzo) + finale
     if host in HOST_PIXEL:
@@ -115,7 +121,7 @@ def _varianti_nome(nomi: Iterable[str]) -> list[str]:
     """Il nome completo e le parti dopo la prima (il cognome).
 
     Il nome di battesimo da solo non si sostituisce: compare anche negli indirizzi
-    (es. "piazza Luca Morenzio") e il sanificatore li rovinerebbe.
+    (es. "via Marco Polo") e il sanificatore li rovinerebbe.
     """
     varianti: set[str] = set()
     for n in nomi:
@@ -137,7 +143,14 @@ def sanifica_html(html: str, nomi: Iterable[str] = (), ctx: _Contesto | None = N
     html = RE_SALUTO.sub(
         lambda m: f"{m.group('saluto')}{m.group('prima')}{NOME_SEGNAPOSTO}{m.group('dopo')}", html
     )
-    # 2. URL
+    # 2. URL: prima i valori interi degli attributi (un URL tra apici singoli può contenere
+    #    virgolette doppie, es. il JSON nel pixel di Idealista), poi gli URL nel testo
+    html = _RE_ATTRIBUTO_URL.sub(
+        lambda m: (
+            f"{m.group('attr')}={m.group('q')}{_pulisci_url(m.group('url'), ctx)}{m.group('q')}"
+        ),
+        html,
+    )
     html = _RE_URL.sub(lambda m: _pulisci_url(m.group(0), ctx), html)
     # 3. indirizzi email non dei portali
     html = _RE_EMAIL.sub(

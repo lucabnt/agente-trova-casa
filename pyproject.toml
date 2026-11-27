@@ -39,3 +39,6 @@ extend-exclude = ["docs", "*.md"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
 ignore = ["RUF001", "RUF002", "RUF003"]  # testi italiani con caratteri come º, ’, –
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501"]  # HTML ed email di prova su una riga

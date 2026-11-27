@@ -1,0 +1,333 @@
+{
+  "esempi": [
+    {
+      "file": "idealista/20260106-formato-loc.eml",
+      "tipo": "giornaliero",
+      "casi": [
+        "idealista:asta",
+        "idealista:formato_loc",
+        "idealista:piu_annunci",
+        "idealista:riepilogo_novita_consiglio"
+      ]
+    },
+    {
+      "file": "idealista/20260410-piu-annunci.eml",
+      "tipo": "giornaliero",
+      "casi": [
+        "idealista:formato_loc",
+        "idealista:piu_annunci",
+        "idealista:riepilogo_novita_consiglio"
+      ]
+    },
+    {
+      "file": "idealista/20260415-testo-doppia-codifica.eml",
+      "tipo": "giornaliero",
+      "casi": [
+        "idealista:formato_loc",
+        "idealista:piu_annunci",
+        "idealista:ribasso",
+        "idealista:riepilogo_novita_consiglio",
+        "idealista:testo_doppia_codifica"
+      ]
+    },
+    {
+      "file": "idealista/20260611-ribasso-privato.eml",
+      "tipo": "express_ribasso",
+      "casi": [
+        "idealista:formato_stanze",
+        "idealista:privato",
+        "idealista:ribasso",
+        "idealista:ribasso_privato"
+      ]
+    },
+    {
+      "file": "idealista/20260703-preferito-non-attivo.eml",
+      "tipo": "preferito_non_attivo",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:box_compreso",
+        "idealista:formato_cam",
+        "idealista:preferito_non_attivo",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "idealista/20260727-formato-stanze.eml",
+      "tipo": "express_nuovo",
+      "casi": [
+        "idealista:formato_stanze",
+        "idealista:nuovo"
+      ]
+    },
+    {
+      "file": "idealista/20260730-formato-cam.eml",
+      "tipo": "express_nuovo",
+      "casi": [
+        "idealista:box_compreso",
+        "idealista:formato_cam",
+        "idealista:nuovo",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "idealista/20260811-mq-decimali.eml",
+      "tipo": "giornaliero",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:box_compreso",
+        "idealista:formato_locali",
+        "idealista:mq_decimali",
+        "idealista:piu_annunci",
+        "idealista:prezzo_mq",
+        "idealista:riepilogo_novita_consiglio"
+      ]
+    },
+    {
+      "file": "idealista/20260812-box-opzionale.eml",
+      "tipo": "giornaliero",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:box_opzionale",
+        "idealista:formato_locali",
+        "idealista:mq_decimali",
+        "idealista:piu_annunci",
+        "idealista:prezzo_mq",
+        "idealista:riepilogo_novita_consiglio"
+      ]
+    },
+    {
+      "file": "idealista/20261010-riepilogo-novita-consiglio.eml",
+      "tipo": "giornaliero",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:asta",
+        "idealista:formato_cam",
+        "idealista:piu_annunci",
+        "idealista:prezzo_mq",
+        "idealista:riepilogo_novita_consiglio"
+      ]
+    },
+    {
+      "file": "idealista/20261016-preferito-riattivato.eml",
+      "tipo": "preferito_riattivato",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:box_compreso",
+        "idealista:formato_locali",
+        "idealista:preferito_riattivato",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "idealista/20261026-preferito-variazione-prezzo.eml",
+      "tipo": "preferito_variazione_prezzo",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:box_compreso",
+        "idealista:formato_locali",
+        "idealista:preferito_variazione_prezzo",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "idealista/20261102-privato.eml",
+      "tipo": "express_nuovo",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:box_compreso",
+        "idealista:formato_locali",
+        "idealista:nuovo",
+        "idealista:prezzo_mq",
+        "idealista:privato"
+      ]
+    },
+    {
+      "file": "idealista/20261117-preferito-nuove-foto.eml",
+      "tipo": "preferito_nuove_foto",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:box_compreso",
+        "idealista:formato_locali",
+        "idealista:preferito_nuove_foto",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "idealista/20261123-suggerimenti.eml",
+      "tipo": "suggerimenti",
+      "casi": [
+        "idealista:suggerimenti"
+      ]
+    },
+    {
+      "file": "idealista/20261125-box-compreso.eml",
+      "tipo": "express_nuovo",
+      "casi": [
+        "idealista:asta",
+        "idealista:box_compreso",
+        "idealista:formato_locali",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "idealista/20261125-ribasso.eml",
+      "tipo": "express_ribasso",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:box_compreso",
+        "idealista:formato_locali",
+        "idealista:prezzo_mq",
+        "idealista:ribasso"
+      ]
+    },
+    {
+      "file": "idealista/20261126-ascensore.eml",
+      "tipo": "express_nuovo",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:asta",
+        "idealista:formato_locali",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "idealista/20261126-nuovo.eml",
+      "tipo": "express_nuovo",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:formato_locali",
+        "idealista:nuovo",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "idealista/20261126-prezzo-mq.eml",
+      "tipo": "express_nuovo",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:asta",
+        "idealista:formato_locali",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "idealista/20261127-asta.eml",
+      "tipo": "express_nuovo",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:asta",
+        "idealista:formato_locali",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "idealista/20261127-formato-locali.eml",
+      "tipo": "express_nuovo",
+      "casi": [
+        "idealista:ascensore",
+        "idealista:asta",
+        "idealista:formato_locali",
+        "idealista:prezzo_mq"
+      ]
+    },
+    {
+      "file": "immobiliare/20260709-senza-mq.eml",
+      "tipo": "istantanea",
+      "casi": [
+        "immobiliare:asta",
+        "immobiliare:prezzo_decimali",
+        "immobiliare:senza_mq",
+        "immobiliare:senza_sottotitolo"
+      ]
+    },
+    {
+      "file": "immobiliare/20261008-riduzione-preferito.eml",
+      "tipo": "riduzione_preferito",
+      "casi": [
+        "immobiliare:ribasso",
+        "immobiliare:riduzione_preferito"
+      ]
+    },
+    {
+      "file": "immobiliare/20261109-locali-piu.eml",
+      "tipo": "istantanea",
+      "casi": [
+        "immobiliare:asta",
+        "immobiliare:locali_piu",
+        "immobiliare:logo_agenzia"
+      ]
+    },
+    {
+      "file": "immobiliare/20261124-nuovo.eml",
+      "tipo": "istantanea",
+      "casi": [
+        "immobiliare:logo_agenzia",
+        "immobiliare:nuovo"
+      ]
+    },
+    {
+      "file": "immobiliare/20261124-senza-logo-recente.eml",
+      "tipo": "istantanea",
+      "casi": [
+        "immobiliare:nuovo",
+        "immobiliare:senza_logo_recente"
+      ]
+    },
+    {
+      "file": "immobiliare/20261125-prezzo-decimali.eml",
+      "tipo": "istantanea",
+      "casi": [
+        "immobiliare:asta",
+        "immobiliare:logo_agenzia",
+        "immobiliare:prezzo_decimali"
+      ]
+    },
+    {
+      "file": "immobiliare/20261125-ribasso.eml",
+      "tipo": "istantanea",
+      "casi": [
+        "immobiliare:logo_agenzia",
+        "immobiliare:ribasso"
+      ]
+    },
+    {
+      "file": "immobiliare/20261126-asta.eml",
+      "tipo": "istantanea",
+      "casi": [
+        "immobiliare:asta",
+        "immobiliare:logo_agenzia",
+        "immobiliare:prezzo_decimali"
+      ]
+    },
+    {
+      "file": "immobiliare/20261126-logo-agenzia.eml",
+      "tipo": "istantanea",
+      "casi": [
+        "immobiliare:asta",
+        "immobiliare:logo_agenzia"
+      ]
+    },
+    {
+      "file": "immobiliare/20261126-piu-annunci.eml",
+      "tipo": "istantanea",
+      "casi": [
+        "immobiliare:asta",
+        "immobiliare:locali_piu",
+        "immobiliare:logo_agenzia",
+        "immobiliare:piu_annunci"
+      ]
+    },
+    {
+      "file": "immobiliare/20261126-senza-sottotitolo.eml",
+      "tipo": "istantanea",
+      "casi": [
+        "immobiliare:asta",
+        "immobiliare:logo_agenzia",
+        "immobiliare:senza_sottotitolo"
+      ]
+    }
+  ],
+  "casi_non_presenti_nell_archivio": [
+    "idealista:asta_solo_descrizione"
+  ]
+}

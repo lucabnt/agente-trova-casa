@@ -59,8 +59,10 @@ def problemi(testo: str, dati_personali: Iterable[str] = ()) -> list[str]:
         for chiave, _ in parse_qsl(parti.query, keep_blank_values=True):
             if chiave not in consentiti:
                 trovati.append(f"parametro {chiave} in un URL di {host}")
-    if re.search(r"utm_recipient_id|token=|savedSearchAlertId", testo, re.I):
-        trovati.append("identificativo personale (utm_recipient_id / token / savedSearchAlertId)")
+    if re.search(r"recipient|notification_id|token=|savedSearchAlertId", testo, re.I):
+        trovati.append(
+            "identificativo personale (recipient / notification_id / token / savedSearchAlertId)"
+        )
     for dato in dati_personali:
         if re.search(rf"(?<!\w){re.escape(dato)}(?!\w)", testo, re.I):
             trovati.append("dato personale dal file locale")

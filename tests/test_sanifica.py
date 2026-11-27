@@ -22,6 +22,7 @@ HTML = """<html><body>
 <img src="https://s.ekbl.net/s.gif?m=1&amp;h=2&amp;t=3&amp;c=4">
 <img src="https://img4.idealista.it/blur/ALERT_COMPANY_LOGO/0/id.pro.it.offices/ca/84/13/gescom.gif">
 <a href="https://www.idealista.it/utente/AbCdEfGhIjKlMnOpQrStUvWxYz/annulla">annulla</a>
+<img src='https://col.idealista.it/toto?s=1&events=[{"name": "open", "data": {"src_recipient_id": "XyZ123segreto", "src_notification_id": "n-42"}}]'>
 </body></html>"""
 
 
@@ -45,7 +46,7 @@ def _pulito() -> str:
 def test_nessun_dato_personale():
     testo = _pulito()
     assert problemi(testo, ["Giulia Bianchi", "Bianchi"]) == []
-    for vietato in ("Bianchi", "giulia.bianchi", "abc-123", "SEGRETO", "999"):
+    for vietato in ("Bianchi", "giulia.bianchi", "abc-123", "SEGRETO", "999", "XyZ123", "n-42"):
         assert vietato not in testo
 
 
