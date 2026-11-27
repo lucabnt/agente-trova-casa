@@ -42,4 +42,10 @@ uv run pytest
 uv run ruff check . ; uv run ruff format --check .
 uv run agente-casa parse <file.mbox|.eml>
 uv run agente-casa copertura <file.mbox>
+uv run agente-casa gmail-token --client <client_oauth.json>   # consenso una tantum, scrive .env
+uv run agente-casa gmail-prova --massimo 50                    # sola lettura da casa/avvisi
 ```
+
+Gmail (`src/agente_casa/gmail.py`): solo richieste GET, nessun invio e nessuna modifica alle
+etichette finché non arriva `sync.yml`. Le credenziali stanno in `.env` (ignorato da git);
+etichette e filtri sono documentati in `config/gmail_filters.yaml`.

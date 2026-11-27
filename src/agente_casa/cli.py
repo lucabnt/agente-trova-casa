@@ -126,6 +126,51 @@ def _copertura(args: argparse.Namespace) -> int:
     return 0
 
 
+def _gmail_token(args: argparse.Namespace) -> int:
+    from agente_casa.gmail import ErroreGmail, ottieni_refresh_token, scrivi_env
+
+    try:
+        valori = ottieni_refresh_token(Path(args.client))
+    except ErroreGmail as e:
+        print(f"errore: {e}", file=sys.stderr)
+        return 1
+    env = Path(args.env)
+    scrivi_env(env, valori)
+    # I valori non si stampano: restano solo nel file locale, ignorato da git.
+    print(f"credenziali salvate in {env}: {', '.join(valori)}")
+    return 0
+
+
+def _gmail_prova(args: argparse.Namespace) -> int:
+    from google.auth.exceptions import RefreshError
+
+    from agente_casa import gmail
+    from agente_casa.copertura import Report, in_markdown
+    from agente_casa.parsers import elabora
+
+    report = Report()
+    try:
+        client = gmail.ClientGmail(gmail.sessione(gmail.configurazione(Path(args.env))))
+        for rif, msg in client.leggi(args.etichetta, args.massimo):
+            report.aggiungi(elabora(msg, rif), msg)
+    except gmail.ErroreGmail as e:
+        print(f"errore: {e}", file=sys.stderr)
+        return 1
+    except RefreshError:
+        print(
+            "errore: refresh token scaduto o revocato; rifai `agente-casa gmail-token`",
+            file=sys.stderr,
+        )
+        return 1
+    testo = in_markdown(report, max_righe=args.max_righe)
+    if args.uscita:
+        Path(args.uscita).write_text(testo, encoding="utf-8")
+        print(args.uscita)
+    else:
+        print(testo)
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="agente-casa")
     sub = parser.add_subparsers(dest="comando")
@@ -164,6 +209,25 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--uscita", help="file in cui scrivere il report (default: a video)")
     p.add_argument("--max-righe", type=int, default=200, help="righe massime per elenco")
     p.set_defaults(func=_copertura)
+
+    p = sub.add_parser(
+        "gmail-token",
+        help="consenso OAuth nel browser; salva client e refresh token nel .env locale",
+    )
+    p.add_argument("--client", required=True, help="file JSON del client OAuth (Desktop app)")
+    p.add_argument("--env", default=".env", help="file in cui salvare le credenziali")
+    p.set_defaults(func=_gmail_token)
+
+    p = sub.add_parser(
+        "gmail-prova",
+        help="legge da Gmail le email con l'etichetta e stampa la copertura (sola lettura)",
+    )
+    p.add_argument("--etichetta", default="casa/avvisi", help="etichetta Gmail da leggere")
+    p.add_argument("--massimo", type=int, default=100, help="email massime da leggere")
+    p.add_argument("--env", default=".env", help="file con le credenziali")
+    p.add_argument("--uscita", help="file in cui scrivere il report (default: a video)")
+    p.add_argument("--max-righe", type=int, default=200, help="righe massime per elenco")
+    p.set_defaults(func=_gmail_prova)
     return parser
 
 
