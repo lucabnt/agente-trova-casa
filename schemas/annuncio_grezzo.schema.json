@@ -1,0 +1,667 @@
+{
+  "$defs": {
+    "Campo_Inserzionista_": {
+      "additionalProperties": false,
+      "properties": {
+        "valore": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Inserzionista"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provenienza": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenienza"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stato": {
+          "$ref": "#/$defs/Stato",
+          "default": "da_verificare"
+        },
+        "grezzo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grezzo"
+        }
+      },
+      "title": "Campo[Inserzionista]",
+      "type": "object"
+    },
+    "Campo_Occupazione_": {
+      "additionalProperties": false,
+      "properties": {
+        "valore": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Occupazione"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provenienza": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenienza"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stato": {
+          "$ref": "#/$defs/Stato",
+          "default": "da_verificare"
+        },
+        "grezzo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grezzo"
+        }
+      },
+      "title": "Campo[Occupazione]",
+      "type": "object"
+    },
+    "Campo_Piano_": {
+      "additionalProperties": false,
+      "properties": {
+        "valore": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Piano"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provenienza": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenienza"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stato": {
+          "$ref": "#/$defs/Stato",
+          "default": "da_verificare"
+        },
+        "grezzo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grezzo"
+        }
+      },
+      "title": "Campo[Piano]",
+      "type": "object"
+    },
+    "Campo_bool_": {
+      "additionalProperties": false,
+      "properties": {
+        "valore": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valore"
+        },
+        "provenienza": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenienza"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stato": {
+          "$ref": "#/$defs/Stato",
+          "default": "da_verificare"
+        },
+        "grezzo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grezzo"
+        }
+      },
+      "title": "Campo[bool]",
+      "type": "object"
+    },
+    "Campo_date_": {
+      "additionalProperties": false,
+      "properties": {
+        "valore": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valore"
+        },
+        "provenienza": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenienza"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stato": {
+          "$ref": "#/$defs/Stato",
+          "default": "da_verificare"
+        },
+        "grezzo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grezzo"
+        }
+      },
+      "title": "Campo[date]",
+      "type": "object"
+    },
+    "Campo_float_": {
+      "additionalProperties": false,
+      "properties": {
+        "valore": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valore"
+        },
+        "provenienza": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenienza"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stato": {
+          "$ref": "#/$defs/Stato",
+          "default": "da_verificare"
+        },
+        "grezzo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grezzo"
+        }
+      },
+      "title": "Campo[float]",
+      "type": "object"
+    },
+    "Campo_int_": {
+      "additionalProperties": false,
+      "properties": {
+        "valore": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valore"
+        },
+        "provenienza": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenienza"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stato": {
+          "$ref": "#/$defs/Stato",
+          "default": "da_verificare"
+        },
+        "grezzo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grezzo"
+        }
+      },
+      "title": "Campo[int]",
+      "type": "object"
+    },
+    "Campo_str_": {
+      "additionalProperties": false,
+      "properties": {
+        "valore": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valore"
+        },
+        "provenienza": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Provenienza"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stato": {
+          "$ref": "#/$defs/Stato",
+          "default": "da_verificare"
+        },
+        "grezzo": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grezzo"
+        }
+      },
+      "title": "Campo[str]",
+      "type": "object"
+    },
+    "Categoria": {
+      "enum": [
+        "mercato",
+        "asta"
+      ],
+      "title": "Categoria",
+      "type": "string"
+    },
+    "DatiAsta": {
+      "additionalProperties": false,
+      "description": "Dati specifici delle aste (D11).\n\nQuasi tutti arrivano dall'avviso di vendita o dalla perizia, non dall'email.",
+      "properties": {
+        "prezzo_base": {
+          "$ref": "#/$defs/Campo_int_"
+        },
+        "offerta_minima": {
+          "$ref": "#/$defs/Campo_int_"
+        },
+        "data_asta": {
+          "$ref": "#/$defs/Campo_date_"
+        },
+        "termine_offerte": {
+          "$ref": "#/$defs/Campo_date_"
+        },
+        "tribunale": {
+          "$ref": "#/$defs/Campo_str_"
+        },
+        "procedura": {
+          "$ref": "#/$defs/Campo_str_"
+        },
+        "lotto": {
+          "$ref": "#/$defs/Campo_str_"
+        },
+        "occupazione": {
+          "$ref": "#/$defs/Campo_Occupazione_"
+        },
+        "tentativo": {
+          "$ref": "#/$defs/Campo_int_"
+        },
+        "link_avviso": {
+          "$ref": "#/$defs/Campo_str_"
+        },
+        "link_perizia": {
+          "$ref": "#/$defs/Campo_str_"
+        }
+      },
+      "title": "DatiAsta",
+      "type": "object"
+    },
+    "Evento": {
+      "enum": [
+        "nuovo",
+        "ribasso",
+        "variazione_prezzo",
+        "non_online",
+        "riattivato",
+        "nuove_foto"
+      ],
+      "title": "Evento",
+      "type": "string"
+    },
+    "Fonte": {
+      "enum": [
+        "ricerca",
+        "suggerimento",
+        "preferito"
+      ],
+      "title": "Fonte",
+      "type": "string"
+    },
+    "Inserzionista": {
+      "enum": [
+        "agenzia",
+        "privato"
+      ],
+      "title": "Inserzionista",
+      "type": "string"
+    },
+    "Occupazione": {
+      "enum": [
+        "libero",
+        "occupato"
+      ],
+      "title": "Occupazione",
+      "type": "string"
+    },
+    "Piano": {
+      "additionalProperties": false,
+      "description": "Piano dell'immobile: ``numero`` per confronti, ``etichetta`` per il valore originale.\n\nterra e rialzato = 0, seminterrato e interrato = -1.",
+      "properties": {
+        "numero": {
+          "title": "Numero",
+          "type": "integer"
+        },
+        "etichetta": {
+          "title": "Etichetta",
+          "type": "string"
+        }
+      },
+      "required": [
+        "numero",
+        "etichetta"
+      ],
+      "title": "Piano",
+      "type": "object"
+    },
+    "Portale": {
+      "enum": [
+        "immobiliare",
+        "idealista",
+        "casait",
+        "subito",
+        "wikicasa"
+      ],
+      "title": "Portale",
+      "type": "string"
+    },
+    "Provenienza": {
+      "enum": [
+        "email",
+        "pagina",
+        "agente"
+      ],
+      "title": "Provenienza",
+      "type": "string"
+    },
+    "Stato": {
+      "enum": [
+        "ok",
+        "da_verificare"
+      ],
+      "title": "Stato",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Un annuncio così come arriva da una singola email di avviso.",
+  "properties": {
+    "categoria": {
+      "$ref": "#/$defs/Categoria",
+      "default": "mercato"
+    },
+    "titolo": {
+      "$ref": "#/$defs/Campo_str_"
+    },
+    "tipologia": {
+      "$ref": "#/$defs/Campo_str_"
+    },
+    "indirizzo": {
+      "$ref": "#/$defs/Campo_str_"
+    },
+    "comune": {
+      "$ref": "#/$defs/Campo_str_"
+    },
+    "zona": {
+      "$ref": "#/$defs/Campo_str_"
+    },
+    "prezzo": {
+      "$ref": "#/$defs/Campo_int_"
+    },
+    "prezzo_precedente": {
+      "$ref": "#/$defs/Campo_int_"
+    },
+    "variazione_prezzo_pct": {
+      "$ref": "#/$defs/Campo_float_"
+    },
+    "prezzo_mq": {
+      "$ref": "#/$defs/Campo_int_"
+    },
+    "mq": {
+      "$ref": "#/$defs/Campo_int_"
+    },
+    "locali": {
+      "$ref": "#/$defs/Campo_int_"
+    },
+    "camere": {
+      "$ref": "#/$defs/Campo_int_"
+    },
+    "bagni": {
+      "$ref": "#/$defs/Campo_int_"
+    },
+    "piano": {
+      "$ref": "#/$defs/Campo_Piano_"
+    },
+    "ascensore": {
+      "$ref": "#/$defs/Campo_bool_"
+    },
+    "box": {
+      "$ref": "#/$defs/Campo_bool_"
+    },
+    "descrizione": {
+      "$ref": "#/$defs/Campo_str_"
+    },
+    "numero_foto": {
+      "$ref": "#/$defs/Campo_int_"
+    },
+    "visita_virtuale": {
+      "$ref": "#/$defs/Campo_bool_"
+    },
+    "inserzionista": {
+      "$ref": "#/$defs/Campo_Inserzionista_"
+    },
+    "agenzia": {
+      "$ref": "#/$defs/Campo_str_"
+    },
+    "classe_energetica": {
+      "$ref": "#/$defs/Campo_str_"
+    },
+    "spese_condominiali_mese": {
+      "$ref": "#/$defs/Campo_int_"
+    },
+    "asta": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DatiAsta"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "id": {
+      "description": "ID canonico <portale>:<id>",
+      "pattern": "^(immobiliare|idealista|casait|subito|wikicasa):[A-Za-z0-9_-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "portale": {
+      "$ref": "#/$defs/Portale"
+    },
+    "id_provvisorio": {
+      "description": "True se l'email non contiene l'ID del portale e l'ID è un hash provvisorio",
+      "title": "Id Provvisorio",
+      "type": "boolean"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "link canonico, senza parametri di tracciamento",
+      "title": "Url"
+    },
+    "evento": {
+      "$ref": "#/$defs/Evento"
+    },
+    "fonte": {
+      "$ref": "#/$defs/Fonte"
+    },
+    "segnali_asta": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Segnali Asta",
+      "type": "array"
+    },
+    "tipo_email": {
+      "title": "Tipo Email",
+      "type": "string"
+    },
+    "ricerca": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "nome della ricerca salvata sul portale",
+      "title": "Ricerca"
+    },
+    "ricevuto_il": {
+      "format": "date-time",
+      "title": "Ricevuto Il",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "portale",
+    "id_provvisorio",
+    "evento",
+    "fonte",
+    "tipo_email",
+    "ricevuto_il"
+  ],
+  "title": "AnnuncioGrezzo",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agente-casa.local/schemas/annuncio_grezzo.schema.json"
+}
