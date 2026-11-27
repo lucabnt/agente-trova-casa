@@ -210,7 +210,26 @@ Valori del piano: `Nº piano`, `piano terra`, `piano rialzato`, `seminterrato`, 
 - **Mappa statica:** `maps.googleapis.com/maps/api/staticmap?path=…enc:…` è il **poligono della ricerca**, non la posizione dell'annuncio.
 - **Testo di anteprima:** in cima all'email riassume titolo, prezzo e inizio della descrizione.
 
-## 10.4 Stesso immobile sui due portali
+## 10.4 Aste
+
+Le aste sono una parte grande dell'archivio (vedi [doc 9, D11](09-decisioni.md#d11-aste-categoria-separata)):
+- su Immobiliare.it, 265 annunci su 518;
+- su Idealista, 576 annunci distinti su 2.042.
+
+| Segnale | Immobiliare.it | Idealista |
+|---------|----------------|-----------|
+| Prezzo | `Da € 54.450` (sempre e solo nelle aste) | `Da 76.500 €` |
+| Testo | tipologia minuscola + "all'asta" nel titolo | "Vendita all'asta" + link "Escludi le aste dalla tua ricerca" |
+| Marcatore | — | commento `<!-- Subasta -->` |
+| Prezzo al m² | — | nel formato da giugno 2026 a volte compare `1.551 €/m²` nella riga delle caratteristiche |
+
+**Cosa si trova nella descrizione (solo Idealista, ~90 caratteri, quindi spesso tagliata):** sulle card d'asta sono comparsi "RGE" (69 volte), "tribunale" (54), "perizia" (48), "lotto" (43), "libero" (18), "Asta del gg/mm/aaaa" e "offerta minima" (poche volte).
+
+Le agenzie di "pre-asta" e consulenza scrivono spesso diciture come `⚖️ VENDITA TRAMITE TRIBUNALE – PRE-ASTA – …`. Lo stesso lotto compare quindi più volte, con inserzionisti diversi.
+
+Data dell'asta, offerta minima, numero della procedura e occupazione **di solito non sono nell'email**: vanno letti dall'avviso di vendita e dalla perizia (D11).
+
+## 10.5 Stesso immobile sui due portali
 
 Caso reale nell'archivio:
 - un monolocale di 40 m² a Arlo è arrivato come **ribasso da 136.000 a 118.000 €** su entrambi i portali, **alla stessa ora** (15:27 UTC dello stesso giorno);
@@ -221,7 +240,7 @@ Cosa ne segue per i doppioni:
 - l'indirizzo serve solo come conferma, dopo una normalizzazione: minuscole, numeri romani convertiti in arabi, virgole e "snc" tolti;
 - gli avvisi istantanei dei due portali possono arrivare insieme: probabilmente l'agenzia aggiorna entrambi dallo stesso gestionale.
 
-## 10.5 Indicazioni per i parser
+## 10.6 Indicazioni per i parser
 
 1. **Classificazione prima dell'estrazione:**
    - Immobiliare.it: per mittente e oggetto;
@@ -234,7 +253,7 @@ Cosa ne segue per i doppioni:
 
 | Campo | Input da gestire |
 |-------|------------------|
-| prezzo | `€ 118.000`, `145.000 €`, `Da € 54.450`, `Da 180.000 €`, `€ 60.750,50`, `136.000€ ↓13%`, `&euro; 136.000 &nbsp;(-13,2%)` |
+| prezzo | `€ 118.000`, `145.000 €`, `Da € 54.450`, `Da 180.000 €`, `€ 60.750,50`, `136.000€ ↓13%`, `&euro; 136.000 &nbsp;(-13,2%)`; da non confondere con `1.551 €/m²` |
 | superficie | `40 m²`, `40 m&sup2;`, `85 M²`, `1.200 m²` |
 | locali / camere | `1 locale`, `3 locali`, `5+ locali`, `3 stanze`, `8 loc.`, `2 cam.` (→ `camere`), più la tipologia nel titolo (bilocale = 2…) |
 | piano | `1º piano`, `piano terra`, `piano rialzato`, `seminterrato`, `piano interrato` |

@@ -19,7 +19,7 @@ Un agente che segue la ricerca della casa al posto tuo. Raccoglie gli annunci nu
 | 9 | [Registro delle decisioni](docs/09-decisioni.md) | **Le scelte in vigore**: GitHub come server, Claude Code con il piano Pro, dati in file, Telegram senza server, Gmail solo in ingresso, costi |
 | 10 | [Struttura delle email di avviso](docs/10-formato-email-avvisi.md) | Tipi di email, campi e marcatori di Immobiliare.it e Idealista, ricavati da 1.906 avvisi reali |
 
-Esempi di configurazione: [config/criteri.example.yaml](config/criteri.example.yaml), [config/ricerche.example.yaml](config/ricerche.example.yaml).
+Esempi di configurazione: [config/criteri.example.yaml](config/criteri.example.yaml), [config/criteri-aste.example.yaml](config/criteri-aste.example.yaml), [config/ricerche.example.yaml](config/ricerche.example.yaml).
 
 ## Le decisioni principali in breve
 

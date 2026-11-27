@@ -18,6 +18,7 @@ Ultimo aggiornamento: 27/11/2026.
 | D8 | Arricchimento dalla pagina dell'annuncio solo "se riesce"; i dati mancanti restano `da_verificare` | conferma, con un limite in più |
 | D9 | Si parte con Immobiliare.it e Idealista | ordine dei parser (doc 6, fase 1 e 4) |
 | D10 | Costo obiettivo: 0 € oltre al piano Pro | stima di costo (doc 6) |
+| D11 | Le aste si tengono, come categoria separata con criteri propri | criterio `non_contiene: asta` dell'esempio (doc 5) |
 
 ## D1. Fonte primaria: le email di avviso
 
@@ -150,6 +151,54 @@ Le stime con l'API, fatte per il disegno su Cloud Run, restano un riferimento:
 - circa 64 $/mese con Sonnet ovunque;
 - circa 8-9 $/mese con Haiku per il lavoro di massa e Sonnet solo per i giudizi finali.
 
+## D11. Aste: categoria separata
+
+Nell'archivio le aste sono una parte grande degli avvisi:
+- su Immobiliare.it, 265 annunci su 518;
+- su Idealista, 576 annunci distinti su 2.042.
+
+Non si scartano, ma si trattano a parte, perché contano dati diversi (data, offerta minima, stato di occupazione) e i rischi sono diversi.
+
+**Riconoscimento** (dettagli in [doc 10](10-formato-email-avvisi.md)):
+- Immobiliare.it: "all'asta" nel titolo, oppure prezzo "Da €";
+- Idealista: "Da <prezzo> €" con il testo "Vendita all'asta" e il blocco `<!-- Subasta -->`;
+- descrizione: parole come "tribunale", "RGE", "lotto", "pre-asta".
+
+Ogni immobile ha il campo `categoria: mercato | asta`.
+
+**Dati in più per le aste:**
+
+| Campo | Fonte |
+|-------|-------|
+| `prezzo_base` | email ("Da …") |
+| `offerta_minima` | avviso di vendita (di solito il 75% della base: va letta, non calcolata) |
+| `data_asta`, `termine_offerte` | descrizione dell'annuncio (a volte "Asta del gg/mm/aaaa"), avviso di vendita |
+| `tribunale`, `procedura` (es. `BS-EI-126-2025`), `lotto` | descrizione, avviso di vendita |
+| `occupazione` (libero / occupato / da verificare) | perizia |
+| `tentativo` e basi d'asta precedenti | storico degli avvisi |
+| `link_avviso`, `link_perizia` | sito della vendita |
+
+**Fonti per i dati delle aste:**
+- Le vendite giudiziarie si pubblicano sul **Portale delle Vendite Pubbliche** (pvp.giustizia.it) e sui siti di pubblicità autorizzati.
+- Per il Tribunale di Valdora gli avvisi stanno su astegiudiziarie.it, con nomi di file del tipo `Avviso-VD-EI-<numero>-<anno>-DV<aaaammgg>`: tribunale, tipo di procedura (EI = esecuzione immobiliare, LC/LG = liquidazioni), numero e anno, data della vendita.
+- In fase 0 si verifica se PVP o astegiudiziarie.it offrono **avvisi via email** su una zona. Se sì, diventano un portale come gli altri. Se no, si usano solo per leggere avviso e perizia dei lotti già arrivati dai portali, una pagina alla volta e senza scansioni (D1).
+
+**Doppioni:** molte agenzie "pre-asta" o di consulenza ripubblicano lo stesso lotto. La chiave forte è `tribunale + procedura + lotto`; senza quella, si usano comune, m² e prezzo base. Un nuovo tentativo con la base ribassata è un **evento** dello stesso immobile, non un annuncio nuovo.
+
+**Criteri:** profilo separato in `config/criteri-aste.yaml` (esempio in [config/criteri-aste.example.yaml](../config/criteri-aste.example.yaml)). Conta soprattutto:
+- offerta minima rispetto al prezzo al m² della zona;
+- giorni che mancano all'asta (servono per visita, perizia e offerta);
+- occupazione;
+- segnali nella perizia (difformità, spese condominiali arretrate, vincoli).
+
+**Agente:** la routine legge la perizia (PDF) e scrive nel dossier i rischi trovati, citando la pagina. È un riassunto per orientarsi: **non è una consulenza legale**, e prima di fare un'offerta la perizia va vista con un professionista.
+
+**Notifiche e riepilogo:**
+- sezione "⚖️ Aste" separata dagli annunci di mercato;
+- promemoria a 14, 7 e 2 giorni dal termine per le offerte, per le aste segnate come interessanti.
+
+**Fuori ambito:** presentare offerte, versare cauzioni, registrarsi ai portali dei gestori delle vendite telematiche.
+
 ## Domande aperte
 
 | Domanda | Come si chiude |
@@ -157,4 +206,5 @@ Le stime con l'API, fatte per il disegno su Cloud Run, restano un riferimento:
 | Il redirect di tracciamento di Immobiliare.it porta all'URL `/annunci/<id>/`? | spike in fase 1: una richiesta HEAD su un link recente, senza seguire il redirect |
 | Le routine di Claude possono fare push sul branch principale o solo su branch dedicati? | prova in fase 3; in alternativa la routine apre una PR e un workflow la unisce |
 | Limite reale delle routine sul piano Pro | controllo nell'app prima della fase 3 |
+| PVP o astegiudiziarie.it offrono avvisi via email su una zona? | fase 0, con l'account dedicato (D11) |
 | Frequenza "istantanea" disponibile su ogni portale | fase 0. Immobiliare.it ("ricerca istantanea") e Idealista (avvisi "express") ce l'hanno già |
