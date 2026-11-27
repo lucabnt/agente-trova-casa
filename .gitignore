@@ -10,6 +10,7 @@ campioni/grezzi/
 .env
 *.token.json
 credentials*.json
+client_secret*.json
 
 # Python
 .venv/

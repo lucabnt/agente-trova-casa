@@ -1,0 +1,44 @@
+# Etichette e filtri Gmail dell'account dedicato (doc 03 §3.3-3.4, doc 09 D2 e D6).
+# I filtri si creano a mano in Gmail (Impostazioni > Filtri e indirizzi bloccati) e stanno
+# qui solo per documentarli e poterli ricreare. Nessun indirizzo personale in questo file.
+
+etichette:
+  - nome: casa/avvisi
+    uso: avvisi dei portali con parser, da elaborare
+  - nome: casa/elaborata
+    uso: già letta dalla pipeline (la applicherà sync.yml; gmail-prova non la tocca)
+  - nome: casa/errore
+    uso: parsing fallito o campi chiave mancanti, da controllare (D7 punto 4)
+  - nome: casa/sistema
+    uso: altre email dei portali (registrazione, conferme, newsletter) e portali senza parser
+
+filtri:
+  # Mittenti verificati sull'archivio (doc 10): sono quelli che i parser riconoscono.
+  # Gmail applica tutti i filtri che corrispondono, per questo il secondo esclude il primo.
+  - nome: avvisi
+    cerca: "from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it)"
+    azioni:
+      etichetta: casa/avvisi
+      salta_posta_in_arrivo: true
+      mai_spam: true
+
+  - nome: altre email dei portali
+    cerca: >-
+      from:(immobiliare.it OR idealista.it OR idealista.com OR casa.it OR subito.it OR wikicasa.it)
+      -from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it)
+    azioni:
+      etichetta: casa/sistema
+      salta_posta_in_arrivo: true
+      mai_spam: true
+
+# Quando si aggiunge il parser di un portale (Casa.it, Subito, Wikicasa), il suo mittente
+# degli avvisi passa dal secondo filtro al primo, in entrambe le condizioni.
+
+note:
+  - >-
+    Inoltro dalla casella personale: usare l'inoltro automatico di Gmail, che conserva il
+    mittente originale. "Inoltra" a mano mette come mittente la casella personale e il
+    classificatore risponde "portale non supportato".
+  - >-
+    Per applicare i filtri alle email già arrivate, spuntare "Applica il filtro anche alle
+    conversazioni corrispondenti" quando si crea il filtro.
