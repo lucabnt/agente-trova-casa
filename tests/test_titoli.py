@@ -2,6 +2,7 @@
 
 import pytest
 
+from agente_casa.parsers import idealista
 from agente_casa.parsers.comune import tipologia_e_resto
 from agente_casa.parsers.immobiliare import scomponi_titolo
 
@@ -64,3 +65,31 @@ def test_tipologia_parola_intera():
         "in Via Neruda",
     )
     assert tipologia_e_resto("Garage in via Roma") == (None, "Garage in via Roma")
+
+
+@pytest.mark.parametrize(
+    ("titolo", "tipologia", "indirizzo", "comune"),
+    [
+        ("Trilocale in via Roma, 10, Arlo", "trilocale", "via Roma, 10", "Arlo"),
+        ("Villa a Monte Velmo", "villa", None, "Monte Velmo"),
+        ("Casa o villa a Gavessano", "casa o villa", None, "Gavessano"),
+        (
+            "Appartamento su due piani in Via Pablo Neruda, 1 a, Parvedo",
+            "appartamento su due piani",
+            "Via Pablo Neruda, 1 a",
+            "Parvedo",
+        ),
+        (
+            "Casale/cascina in Via De Gasperi s.n.c, Marlena",
+            "casale/cascina",
+            "Via De Gasperi s.n.c",
+            "Marlena",
+        ),
+    ],
+)
+def test_scomponi_titolo_idealista(titolo, tipologia, indirizzo, comune):
+    assert idealista.scomponi_titolo(titolo) == {
+        "tipologia": tipologia,
+        "indirizzo": indirizzo,
+        "comune": comune,
+    }

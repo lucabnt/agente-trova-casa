@@ -74,6 +74,58 @@ def _sanifica(args: argparse.Namespace) -> int:
     return 1 if rifiutati else 0
 
 
+def annunci_json(annunci) -> list[dict]:
+    """Annunci come dizionari JSON: i campi senza valore restano come ``{"stato": ...}``."""
+    return [a.model_dump(mode="json", exclude_none=True) for a in annunci]
+
+
+def _parse(args: argparse.Namespace) -> int:
+    import json
+
+    from agente_casa.parsers import elabora
+    from agente_casa.sorgenti import leggi_email
+
+    risultati = []
+    errori = 0
+    for rif, msg in leggi_email(Path(args.sorgente)):
+        esito = elabora(msg, rif)
+        if esito.errore:
+            errori += 1
+            print(f"{rif}: {esito.errore}", file=sys.stderr)
+        if args.dettaglio:
+            risultati.append(
+                {
+                    "email": rif,
+                    "portale": esito.portale.value if esito.portale else None,
+                    "tipo": esito.tipo.nome if esito.tipo else None,
+                    "errore": esito.errore,
+                    "annunci": annunci_json(esito.annunci),
+                }
+            )
+        else:
+            risultati.extend(annunci_json(esito.annunci))
+    json.dump(risultati, sys.stdout, ensure_ascii=False, indent=2)
+    print()
+    return 1 if errori and args.severo else 0
+
+
+def _copertura(args: argparse.Namespace) -> int:
+    from agente_casa.copertura import Report, in_markdown
+    from agente_casa.parsers import elabora
+    from agente_casa.sorgenti import leggi_email
+
+    report = Report()
+    for rif, msg in leggi_email(Path(args.sorgente)):
+        report.aggiungi(elabora(msg, rif), msg)
+    testo = in_markdown(report, max_righe=args.max_righe)
+    if args.uscita:
+        Path(args.uscita).write_text(testo, encoding="utf-8")
+        print(args.uscita)
+    else:
+        print(testo)
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="agente-casa")
     sub = parser.add_subparsers(dest="comando")
@@ -98,6 +150,20 @@ def _parser() -> argparse.ArgumentParser:
         help="nome da togliere ovunque (ripetibile), oltre a quelli trovati nell'email",
     )
     p.set_defaults(func=_sanifica)
+
+    p = sub.add_parser("parse", help="estrae gli annunci da un .mbox o .eml e li stampa in JSON")
+    p.add_argument("sorgente", help="file .mbox o .eml")
+    p.add_argument(
+        "--dettaglio", action="store_true", help="un oggetto per email con tipo ed eventuale errore"
+    )
+    p.add_argument("--severo", action="store_true", help="esce con codice 1 se ci sono errori")
+    p.set_defaults(func=_parse)
+
+    p = sub.add_parser("copertura", help="report di copertura dei campi per portale (Markdown)")
+    p.add_argument("sorgente", help="file .mbox o .eml")
+    p.add_argument("--uscita", help="file in cui scrivere il report (default: a video)")
+    p.add_argument("--max-righe", type=int, default=200, help="righe massime per elenco")
+    p.set_defaults(func=_copertura)
     return parser
 
 

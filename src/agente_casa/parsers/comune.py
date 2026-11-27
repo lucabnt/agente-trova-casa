@@ -25,6 +25,7 @@ TIPOLOGIE = sorted(
         "villa a schiera",
         "villa unifamiliare",
         "villa",
+        "casa o villa",
         "casa indipendente",
         "casa colonica",
         "casa di paese",
