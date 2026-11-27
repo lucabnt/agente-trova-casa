@@ -1,6 +1,6 @@
 # 2. Architettura
 
-> **Aggiornamento:** l'elaborazione gira **ogni ora**: Cloud Scheduler → Cloud Run job, con l'agente investigatore. Il bot Telegram è un piccolo servizio sempre in ascolto. GitHub Actions serve solo per test e deploy. I dettagli sono in [doc 8](08-tempo-reale-e-agente.md); lo schema qui sotto mostra i componenti della pipeline, che restano gli stessi.
+> **Superato in parte da [doc 9](09-decisioni.md) (27/11/2026).** L'esecuzione non è più su Cloud Scheduler e Cloud Run: gira su **GitHub Actions** (D2), l'LLM è **Claude Code con il piano Pro** tramite routine pianificate (D3), i dati stanno in **file nel repository** invece che nello Sheet (D4, sostituisce il §2.4), Telegram funziona senza server (D5). I componenti della pipeline (raccolta, parser, normalizzazione, doppioni, punteggio) restano gli stessi.
 
 ![Schema architetturale](architettura.svg)
 

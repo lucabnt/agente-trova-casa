@@ -1,0 +1,160 @@
+# 9. Registro delle decisioni
+
+Questo documento raccoglie le decisioni prese dopo la prima stesura (doc 1-8). **Dove c'è conflitto, vale quanto scritto qui.** I documenti precedenti restano come contesto; le sezioni superate hanno un rimando a questa pagina.
+
+Ultimo aggiornamento: 27/11/2026.
+
+## Sintesi
+
+| # | Decisione | Sostituisce |
+|---|-----------|-------------|
+| D1 | Le email di avviso restano la fonte primaria | conferma |
+| D2 | GitHub come "server": workflow su GitHub Actions e dati in un repository privato | Cloud Scheduler + Cloud Run (doc 2 §2.5, doc 8 §8.2) |
+| D3 | L'LLM è Claude Code con il piano Pro: agente operatore e routine pianificate. Nessuna chiave API nelle automazioni | Agent SDK nel job orario (doc 2, 6, 8) |
+| D4 | I dati stanno in file versionati nel repository, separati per chi li scrive | Google Sheet come archivio (doc 2 §2.4) |
+| D5 | Telegram senza server: notifiche dal workflow, comandi letti al giro successivo | bot con webhook su Cloud Run (doc 8 §8.5) |
+| D6 | L'account Gmail dedicato è solo in ingresso: niente bozze né invii da Gmail | "Invia richiesta" da Gmail (RF-25, doc 8 §8.5) |
+| D7 | Estrazione con parser deterministici per portale, testati su esempi reali; niente LLM nei workflow | parser di riserva con LLM nel job (doc 2 §2.2) |
+| D8 | Arricchimento dalla pagina dell'annuncio solo "se riesce"; i dati mancanti restano `da_verificare` | conferma, con un limite in più |
+| D9 | Si parte con Immobiliare.it e Idealista | ordine dei parser (doc 6, fase 1 e 4) |
+| D10 | Costo obiettivo: 0 € oltre al piano Pro | stima di costo (doc 6) |
+
+## D1. Fonte primaria: le email di avviso
+
+Confermato quanto scritto nel README: l'agente non scansiona i portali e non fa login. Legge le email di avviso arrivate all'account dedicato e, al massimo, apre una volta la pagina pubblica di un annuncio.
+
+Le prime email reali (archivio di 1.906 avvisi tra ottobre 2025 e novembre 2026) confermano che l'email contiene già i dati principali: titolo con indirizzo, prezzo, superficie, locali e, per Idealista, piano e ascensore. Dettagli in [doc 10](10-formato-email-avvisi.md).
+
+## D2. GitHub come server
+
+Lo schema è preso da [section-11](https://github.com/CrankAddict/section-11), un progetto per l'allenamento in cui un workflow sincronizza i dati in file JSON puliti e gli agenti leggono il repository come contesto.
+
+```
+Portali ─avvisi─▶ Gmail dedicato (casa/avvisi)
+                     │
+        GitHub Actions, ogni ora (sync.yml)
+        legge → estrae → doppioni → punteggio a regole → commit di data/
+                     │                         └─▶ Telegram: annunci top a regole
+                     ▼
+            Repository privato (fonte unica dei dati)
+                     │
+   Routine di Claude Code (Pro): 07:00, 13:00, 19:00 + domenica
+   legge data/ → indaga → scrive dossier/ bozze/ report/ → commit
+                     │
+        notify.yml (al push su dossier/ e report/) ─▶ Telegram
+```
+
+**Workflow previsti:**
+
+| Workflow | Trigger | Compito |
+|----------|---------|---------|
+| `sync.yml` | cron `5 * * * *` (UTC) + avvio manuale | Gmail → estrazione → doppioni → punteggio a regole → commit solo se cambia qualcosa → etichetta `casa/elaborata` → notifiche Telegram → lettura dei comandi Telegram |
+| `rescore.yml` | push su `config/criteri.yaml` | ricalcolo dei punteggi |
+| `notify.yml` | push su `dossier/**` o `report/**` | invio su Telegram di dossier e riepiloghi |
+| `health.yml` | settimanale | fonti silenziose, token Gmail, sincronizzazione ferma, copertura dei campi per portale |
+| `ci.yml` | pull request | test dei parser sugli esempi e validazione degli schemi JSON |
+
+**Perché:** costo zero, tutto versionato, un solo posto da guardare, e gli agenti (Claude Code, Claude Project con connettore GitHub) leggono il repository direttamente.
+
+**Cosa si accetta:**
+- il cron di GitHub può ritardare di parecchi minuti o saltare un giro: il giro successivo recupera tutto, perché le email elaborate si riconoscono dall'etichetta;
+- ritardo dell'avviso top: fino a circa un'ora dall'email, invece dei 75 minuti con dossier del disegno precedente;
+- il repository **deve essere privato**: sui repository privati GitHub Actions ha 2.000 minuti gratis al mese, e ne servono circa 720-1.000.
+
+## D3. LLM: Claude Code con il piano Pro
+
+- **Il piano Pro non può alimentare un job su server.** Le regole di Anthropic chiedono una chiave API della Console per i servizi costruiti con l'Agent SDK e vietano di conservare su server i token di sessione di Claude.ai. Il Pro non include crediti API.
+- **Il Pro copre invece:**
+  - lo sviluppo del progetto con Claude Code;
+  - l'agente operatore (criteri, domande sui dati, bozze);
+  - Claude in Chrome per salvare le ricerche sui portali;
+  - le **routine pianificate in cloud di Claude Code**, fino a 5 esecuzioni al giorno (limite da ricontrollare nell'app).
+- **Uso previsto delle routine:**
+  - 07:00, 13:00 e 19:00: indagine sugli annunci promettenti, dossier, bozze, riepilogo;
+  - domenica: report di mercato e proposte sui criteri;
+  - se trovano errori di parsing, aprono una PR con la correzione e il nuovo esempio di test.
+- **Il punteggio a regole resta nel workflow:** deterministico, senza LLM.
+- **Facoltativo, più avanti:** una chiave API con un piccolo credito (solo Haiku, 2-4 $/mese stimati) per il dossier immediato o "Approfondisci" in tempo reale. Non serve per partire.
+
+## D4. Dati in file, separati per autore
+
+| Percorso | Chi scrive | Formato |
+|----------|-----------|---------|
+| `data/immobili/<id>.json` | workflow | un file per immobile: dati, inserzioni sui portali, prezzi, provenienza di ogni campo |
+| `data/indice.json` | workflow | elenco compatto degli annunci attivi, con `generato_il` e stato delle fonti |
+| `data/storico_prezzi.csv` | workflow | solo aggiunte |
+| `data/eventi/AAAA-MM/AAAA-MM-GG.jsonl` | workflow | nuovo, ribasso, rimosso, errore di parsing |
+| `dossier/<id>.md`, `bozze/<id>.md`, `report/` | agente | Markdown |
+| `decisioni.yaml` | utente (o l'agente su richiesta) | stato e note: il workflow non lo tocca mai (sostituisce RF-17) |
+| `config/*.yaml` | utente; l'agente propone modifiche tramite PR | YAML validato con JSON Schema |
+
+**Convenzioni:**
+- date in ISO 8601 con fuso orario;
+- prezzi in euro, come interi;
+- ID canonico `<portale>:<id_annuncio>`;
+- ogni campo registra la sua provenienza (`email`, `pagina`, `agente`).
+
+**Non si committano:** l'HTML grezzo delle email, gli archivi `.mbox`/`.eml` non ripuliti, token e link personali. Gli esempi di test passano prima dal sanificatore.
+
+Il Google Sheet diventa facoltativo, al massimo come vista in sola lettura.
+
+## D5. Telegram senza server
+
+- **Notifiche:** il workflow chiama `sendMessage`.
+- **Pulsanti con link** (apri annuncio, apri dossier su GitHub): funzionano senza backend.
+- **Pulsanti di azione e comandi** (👍, 👎, `/scarta <id>`, `/contattato <id>`): li legge `sync.yml` al giro successivo, con `getUpdates`. Telegram conserva gli aggiornamenti per 24 ore, quindi il ritardo massimo è di circa un'ora.
+- **Token del bot:** sta solo nei segreti di GitHub. Le routine di Claude non lo conoscono: scrivono file, e `notify.yml` li invia.
+
+## D6. Gmail dedicato solo in ingresso
+
+L'account dedicato riceve gli avvisi e basta: **non si usa per contattare le agenzie**.
+
+- L'agente scrive la bozza in `bozze/<id>.md`.
+- Telegram mostra il testo in un blocco che si copia con un tocco, con il pulsante "Apri annuncio" verso il modulo di contatto del portale.
+- Il contatto parte dai tuoi canali personali.
+
+**Conseguenze:**
+- RF-25 cambia: niente invio da Gmail.
+- RF-29 (riassunto delle risposte delle agenzie) esce dall'ambito. Lo stato si aggiorna con un comando Telegram o in `decisioni.yaml`.
+- Il permesso OAuth `gmail.send` non serve più: bastano `gmail.modify` (etichette) oppure `gmail.readonly` più le etichette applicate dai filtri.
+
+## D7. Estrazione: parser deterministici e test su esempi reali
+
+1. Un parser per portale, basato sui marcatori stabili del template (vedi [doc 10](10-formato-email-avvisi.md)).
+2. Normalizzatori comuni per i formati italiani (prezzi, m², locali, piano), con test unitari.
+3. Test "golden": ogni esempio ripulito in `tests/fixtures/<portale>/` ha il suo `*.expected.json`. La CI blocca qualsiasi modifica che rompe un portale.
+4. Niente LLM nei workflow. Un'email da cui si estraggono 0 annunci, o senza i campi chiave, prende l'etichetta `casa/errore`; il suo testo ripulito va in `inbox/errori/`. La routine di Claude propone la correzione con una PR.
+5. Sorveglianza: il report settimanale mostra la copertura di ogni campo per portale, per scoprire i cambi di formato che non fanno fallire il parser. Idealista l'ha già fatto, a giugno 2026.
+
+## D8. Arricchimento dalla pagina dell'annuncio
+
+Workflow e routine girano su IP di datacenter, che i portali bloccano più facilmente (Idealista quasi certamente).
+
+- L'arricchimento è un tentativo: una sola richiesta per annuncio, nessun nuovo tentativo su 403/CAPTCHA.
+- I campi mancanti (classe energetica, spese, piano su Immobiliare.it) restano `da_verificare` e diventano domande nella bozza per l'agenzia.
+
+## D9. Ordine dei portali
+
+Si parte da **Immobiliare.it** e **Idealista**, per cui c'è già un archivio di esempi. Casa.it, Subito e Wikicasa si aggiungono quando ci saranno i loro esempi.
+
+## D10. Costi
+
+| Voce | Costo/mese |
+|------|-----------|
+| GitHub (repository privato, ~1.000 minuti di Actions) | 0 € |
+| Gmail, Telegram | 0 € |
+| Claude: piano Pro già attivo | 0 € in più |
+| Chiave API facoltativa (solo Haiku) | 2-4 $ |
+
+Le stime con l'API, fatte per il disegno su Cloud Run, restano un riferimento:
+- circa 64 $/mese con Sonnet ovunque;
+- circa 8-9 $/mese con Haiku per il lavoro di massa e Sonnet solo per i giudizi finali.
+
+## Domande aperte
+
+| Domanda | Come si chiude |
+|---------|----------------|
+| Il redirect di tracciamento di Immobiliare.it porta all'URL `/annunci/<id>/`? | spike in fase 1: una richiesta HEAD su un link recente, senza seguire il redirect |
+| Le routine di Claude possono fare push sul branch principale o solo su branch dedicati? | prova in fase 3; in alternativa la routine apre una PR e un workflow la unisce |
+| Limite reale delle routine sul piano Pro | controllo nell'app prima della fase 3 |
+| Frequenza "istantanea" disponibile su ogni portale | fase 0. Immobiliare.it ("ricerca istantanea") e Idealista (avvisi "express") ce l'hanno già |

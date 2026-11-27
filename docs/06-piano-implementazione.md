@@ -1,5 +1,7 @@
 # 6. Piano di implementazione
 
+> **Superato in parte da [doc 9](09-decisioni.md) (27/11/2026).** Le fasi restano, ma con GitHub Actions al posto di Cloud Run (D2), file nel repository al posto dello Sheet (D4), routine di Claude Code al posto dell'Agent SDK (D3) e nessun invio da Gmail (D6). La fase 1 parte da Immobiliare.it e Idealista, con gli esempi già analizzati nel [doc 10](10-formato-email-avvisi.md) (D9). La stima dei costi è sostituita da D10.
+
 Lo sviluppo è pensato con **Claude Code come sviluppatore**: ogni fase è un insieme di attività da affidargli, con criteri di completamento verificabili. Le stime sono in sessioni di lavoro (circa 1-2 ore l'una).
 
 ## Fase 0: Fondamenta (1 sessione, quasi tutto manuale)

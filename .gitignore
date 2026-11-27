@@ -1,0 +1,10 @@
+# Email reali non ripulite: contengono dati personali, token e link di tracciamento (doc 9, D4)
+campioni/grezzi/
+*.mbox
+*.eml
+*.zip
+
+# Segreti locali
+.env
+*.token.json
+credentials*.json

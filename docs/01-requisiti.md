@@ -1,5 +1,7 @@
 # 1. Requisiti
 
+> **Superato in parte da [doc 9](09-decisioni.md) (27/11/2026).** Cambiano: RF-15 (dati in file nel repository, non nello Sheet, D4), RF-17 (stato e note in `decisioni.yaml`), RF-19 e RF-28 (Telegram senza server, pulsanti letti al giro successivo, D5), RF-25 (nessun invio da Gmail: bozza copiabile da Telegram, D6), RF-29 (fuori ambito), RNF-02 (obiettivo 0 € oltre al piano Pro, D10), RNF-09 (avviso top a regole entro circa un'ora, dossier al giro successivo della routine, D2-D3).
+
 ## 1.1 Obiettivi
 
 - **O1.** Passare meno di 10 minuti al giorno sulla ricerca della casa, rispetto a oggi.

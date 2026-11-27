@@ -1,5 +1,7 @@
 # 7. Rischi e conformità
 
+> **Superato in parte da [doc 9](09-decisioni.md) (27/11/2026).** Rischi nuovi o cambiati: il cron di GitHub può ritardare o saltare un giro (D2); i template delle email cambiano davvero (Idealista a giugno 2026, [doc 10](10-formato-email-avvisi.md)); i link di tracciamento e i token delle email sono dati personali da non committare (D4). Il rischio "Invia richiesta premuto per sbaglio" non c'è più (D6).
+
 ## 7.1 Termini d'uso dei portali
 
 I portali vietano in genere l'estrazione automatica dei dati e proteggono i siti con sistemi anti-bot. L'architettura è pensata per restarne fuori:

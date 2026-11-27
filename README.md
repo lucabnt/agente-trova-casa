@@ -16,10 +16,14 @@ Un agente che segue la ricerca della casa al posto tuo. Raccoglie gli annunci nu
 | 6 | [Piano di implementazione](docs/06-piano-implementazione.md) | Fasi, deliverable, criteri di completamento, stime |
 | 7 | [Rischi e conformità](docs/07-rischi-e-conformita.md) | Termini d'uso dei portali, anti-bot, privacy, piani di riserva |
 | 8 | [Tempismo e agente investigatore](docs/08-tempo-reale-e-agente.md) | Controllo orario, indagine con strumenti, dossier e azione in un tocco |
+| 9 | [Registro delle decisioni](docs/09-decisioni.md) | **Le scelte in vigore**: GitHub come server, Claude Code con il piano Pro, dati in file, Telegram senza server, Gmail solo in ingresso, costi |
+| 10 | [Struttura delle email di avviso](docs/10-formato-email-avvisi.md) | Tipi di email, campi e marcatori di Immobiliare.it e Idealista, ricavati da 1.906 avvisi reali |
 
 Esempi di configurazione: [config/criteri.example.yaml](config/criteri.example.yaml), [config/ricerche.example.yaml](config/ricerche.example.yaml).
 
 ## Le decisioni principali in breve
+
+> **Aggiornamento del 27/11/2026:** i punti 2, 3 e 4 sono cambiati. Il job gira su **GitHub Actions**, l'LLM è **Claude Code con il piano Pro** tramite routine pianificate, i dati stanno in **file nel repository privato**, Telegram funziona senza server e l'account Gmail serve solo a ricevere gli avvisi. I dettagli sono nel [registro delle decisioni](docs/09-decisioni.md); qui sotto c'è la versione iniziale.
 
 1. **Gli avvisi email ufficiali sono la fonte primaria.** L'agente non scansiona i portali: legge le email di avviso che arrivano all'account dedicato e, se serve, apre il singolo annuncio. È stabile, legale e non fa bloccare.
 2. **Un account Gmail dedicato agli agenti**, con un indirizzo "+" e un'etichetta per ogni progetto (`agenti+casa@…`, `agenti+bandi@…`). Una sola autorizzazione OAuth serve per Gmail, Sheets e Drive.
