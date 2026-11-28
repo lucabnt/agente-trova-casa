@@ -46,7 +46,11 @@ Ci sono due ruoli, con regole diverse:
 - `src/agente_casa/normalizza.py`: normalizzatori dei formati italiani.
 - `src/agente_casa/parsers/`: un modulo per portale, registrato in `parsers/__init__.py`.
   Per aggiungere un portale: nuovo modulo + `tests/fixtures/<portale>/` con i golden test.
-- `src/agente_casa/sanifica.py`: da mbox/eml a esempi ripuliti.
+- `src/agente_casa/cli.py`: tutti i comandi `agente-casa`; `sorgenti.py` legge `.mbox`/`.eml`,
+  `gmail.py` legge da Gmail.
+- `src/agente_casa/sanifica.py`, `privacy.py`, `campioni.py`: da mbox/eml a esempi ripuliti, controllo
+  dei dati personali e scelta di un campione che copre tutti i casi.
+- `src/agente_casa/copertura.py`: report di copertura dei campi per portale (D7 punto 5).
 - `src/agente_casa/doppioni.py`, `consolida.py`, `archivio.py`: da annunci a immobili in `data/`
   (regole sui doppioni, storico prezzi, eventi, indice). Rielaborare le stesse email non cambia nulla.
 - `tests/fixtures/<portale>/*.eml` + `*.expected.json`: golden test.
@@ -57,9 +61,11 @@ Ci sono due ruoli, con regole diverse:
 - `src/agente_casa/criteri.py`, `punteggio.py`: linguaggio dei criteri (validato, schema in
   `schemas/criteri.schema.json`) e punteggio a regole in `data/punteggi.json` (D13).
 - `AGENTS.md`, `routine/`, `decisioni.example.yaml`, `config/*.example.yaml`: per l'agente e per
-  la copia privata. `agente-casa inizializza` crea `config/*.yaml` dagli esempi.
-- `.github/workflows/sync.yml`: giro orario, solo se il repository è privato. `ci.yml`: test, e
-  nel repository pubblico il blocco dei dati personali.
+  la copia privata. `agente-casa inizializza` (`inizializza.py`) crea `config/*.yaml` dagli esempi.
+- `.github/workflows/sync.yml`: giro orario (e a ogni commit sui criteri), solo se il repository è
+  privato: consolida, comandi, punteggio, notifiche, commit di `data/`. `notify.yml`: riassunti di
+  dossier e report su Telegram. `ci.yml`: ruff e test, e nel repository pubblico il blocco dei
+  dati personali.
 
 ## Comandi
 
@@ -67,6 +73,8 @@ Ci sono due ruoli, con regole diverse:
 uv sync
 uv run pytest
 uv run ruff check . ; uv run ruff format --check .
+uv run agente-casa schemi                                      # rigenera schemas/
+uv run agente-casa sanifica <file.mbox> --uscita tests/fixtures  # esempi ripuliti
 uv run agente-casa parse <file.mbox|.eml>
 uv run agente-casa copertura <file.mbox>
 uv run agente-casa consolida <file.mbox> --dati <cartella> --unioni 20   # oppure --gmail
@@ -77,6 +85,7 @@ uv run agente-casa punteggio --dati <cartella> --mostra 20      # oppure --contr
 uv run agente-casa telegram-prova                              # trova la chat, scrive .env
 uv run agente-casa notifica --dati <cartella> --prova          # messaggi senza inviarli
 uv run agente-casa comandi --dati <cartella> --prova           # comandi da Telegram, senza registrarli
+uv run agente-casa notifica-file dossier/<file>.md             # riassunto su Telegram (lo usa notify.yml)
 ```
 
 Gmail (`src/agente_casa/gmail.py`): solo richieste GET, nessun invio e nessuna modifica alle

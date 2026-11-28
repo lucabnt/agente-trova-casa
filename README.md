@@ -39,7 +39,8 @@ uv run agente-casa gmail-token --client <client OAuth .json>   # credenziali in 
 uv run agente-casa inizializza                                  # config/ dagli esempi
 ```
 
-Poi i segreti Gmail nella copia privata e **Actions → sync → Run workflow**.
+Poi i segreti Gmail nella copia privata e **Actions → sync → Run workflow**. Infine dai la copia
+privata, e solo quella, al tuo agente come contesto (passo 7 della guida).
 
 > I dati della ricerca (indirizzi, prezzi, criteri, budget) non devono mai finire in un repository
 > pubblico. Per questo `sync.yml` non gira se il repository è pubblico, e `ci.yml` fallisce se nel
@@ -53,10 +54,12 @@ Poi i segreti Gmail nella copia privata e **Actions → sync → Run workflow**.
 | `AGENTS.md`, `CLAUDE.md` | istruzioni per l'agente (e, in `CLAUDE.md`, per chi sviluppa il codice) |
 | `routine/` | prompt delle esecuzioni pianificate dell'agente |
 | `config/*.example.*` | esempi di criteri, ricerche e preferenze; `agente-casa inizializza` li copia |
-| `.github/workflows/` | `sync.yml` (ogni ora), `notify.yml` (dossier e report su Telegram), `ci.yml` (test) |
+| `.github/workflows/` | `sync.yml` (ogni ora e a ogni commit sui criteri), `notify.yml` (dossier e report su Telegram), `ci.yml` (test) |
 | `data/`, `dossier/`, `bozze/`, `report/` | vuoti qui; nella copia privata li scrivono il workflow e l'agente |
+| `schemas/` | JSON Schema dei dati e dei criteri, generati dai modelli |
 | `tests/` | test, con email di avviso reali ripulite dal sanificatore |
 | `docs/` | guida, decisioni e documenti di progettazione |
+| `PRIVACY.md` | informativa sulla privacy dell'app OAuth |
 
 ## Limiti attuali
 
@@ -67,6 +70,7 @@ Poi i segreti Gmail nella copia privata e **Actions → sync → Run workflow**.
   verificare". Per le aste mancano quasi sempre offerta minima e termine.
 - Nessuna distanza dal lavoro: le email non hanno le coordinate.
 - I comandi da Telegram si leggono a ogni giro orario.
+- Nessun arricchimento dalla pagina dell'annuncio, per ora: i dati vengono solo dalle email.
 
 ## Documentazione
 

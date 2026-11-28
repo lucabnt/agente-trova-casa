@@ -1,6 +1,6 @@
 # 2. Architettura
 
-> **Superato in parte da [doc 9](09-decisioni.md) (27/11/2026).** L'esecuzione non è più su Cloud Scheduler e Cloud Run: gira su **GitHub Actions** (D2), l'LLM è **Claude Code con il piano Pro** tramite routine pianificate (D3), i dati stanno in **file nel repository** invece che nello Sheet (D4, sostituisce il §2.4), Telegram funziona senza server (D5). I componenti della pipeline (raccolta, parser, normalizzazione, doppioni, punteggio) restano gli stessi.
+> **Superato in parte da [doc 9](09-decisioni.md) (27/11/2026).** L'esecuzione non è più su Cloud Scheduler e Cloud Run: gira su **GitHub Actions** (D2), l'LLM è **Claude Code con il piano Pro** tramite routine pianificate (D3), i dati stanno in **file nel repository** invece che nello Sheet (D4, sostituisce il §2.4), Telegram funziona senza server (D5). I componenti della pipeline (raccolta, parser, normalizzazione, doppioni, punteggio) restano gli stessi, ma senza LLM (D7, D13) e, per ora, senza arricchimento dalla pagina, geocodifica né generatore di ricerche. La struttura del repository (§2.6) e i comandi (§2.7) qui sotto sono quelli del primo disegno: quelli in uso sono in [CLAUDE.md](../CLAUDE.md) ("Struttura" e "Comandi"), i workflow in D2.
 
 ![Schema architetturale](architettura.svg)
 

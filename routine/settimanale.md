@@ -1,6 +1,6 @@
 # Routine settimanale (domenica)
 
-Segui le istruzioni di `CLAUDE.md` in questo repository.
+Segui le istruzioni di `AGENTS.md` in questo repository (Claude Code le legge tramite `CLAUDE.md`).
 
 Scrivi `report/settimana-AAAA-Wnn.md` (settimana ISO appena conclusa) con:
 

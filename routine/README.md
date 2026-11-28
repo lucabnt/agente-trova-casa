@@ -20,4 +20,6 @@ I file di questa cartella sono i prompt delle esecuzioni pianificate dell'agente
   domande sui dati o preparare bozze insieme. Non esegue nulla da solo.
 
 Le routine vanno create sulla **tua copia privata**, non sul repository pubblico, che non ha dati.
+Prima serve l'accesso di Claude alla copia privata (app GitHub di Claude): i passi sono nella
+[guida alla configurazione](../docs/guida-configurazione.md#7-lagente), passo 7.
 Non conoscono i segreti di Gmail: leggono solo i file che `sync.yml` ha già scritto.

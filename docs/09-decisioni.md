@@ -2,7 +2,7 @@
 
 Questo documento raccoglie le decisioni prese dopo la prima stesura (doc 1-8). **Dove c'è conflitto, vale quanto scritto qui.** I documenti precedenti restano come contesto; le sezioni superate hanno un rimando a questa pagina.
 
-Ultimo aggiornamento: 28/11/2026.
+Ultimo aggiornamento: 29/11/2026.
 
 ## Sintesi
 
@@ -38,7 +38,7 @@ Lo schema è preso da [section-11](https://github.com/CrankAddict/section-11), u
 Portali ─avvisi─▶ Gmail dedicato (casa/avvisi)
                      │
         GitHub Actions, ogni ora (sync.yml)
-        legge → estrae → doppioni → punteggio a regole → commit di data/
+        legge → estrae → doppioni → comandi Telegram → punteggio a regole → commit di data/
                      │                         └─▶ Telegram: annunci top a regole
                      ▼
             Repository privato (fonte unica dei dati)
@@ -49,20 +49,25 @@ Portali ─avvisi─▶ Gmail dedicato (casa/avvisi)
         notify.yml (al push su dossier/ e report/) ─▶ Telegram
 ```
 
-**Workflow previsti:**
+**Workflow in uso:**
 
 | Workflow | Trigger | Compito |
 |----------|---------|---------|
-| `sync.yml` | cron `5 * * * *` (UTC) + avvio manuale | Gmail → estrazione → doppioni → punteggio a regole → commit solo se cambia qualcosa → etichetta `casa/elaborata` → notifiche Telegram → lettura dei comandi Telegram |
-| `rescore.yml` | push su `config/criteri.yaml` | ricalcolo dei punteggi |
-| `notify.yml` | push su `dossier/**` o `report/**` | invio su Telegram di dossier e riepiloghi |
-| `health.yml` | settimanale | fonti silenziose, token Gmail, sincronizzazione ferma, copertura dei campi per portale |
-| `ci.yml` | pull request | test dei parser sugli esempi e validazione degli schemi JSON |
+| `sync.yml` | cron `5 * * * *` (UTC), push su `config/criteri.yaml` o `config/criteri-aste.yaml`, avvio manuale (con "rileggi tutte le email") | Gmail (email degli ultimi 7 giorni) → estrazione → doppioni → comandi Telegram (D15) → punteggio a regole (D13) → notifiche Telegram (D14) → commit di `data/` solo se cambia qualcosa. Gira solo nella copia privata (D12) |
+| `notify.yml` | push su `dossier/**.md` o `report/**.md` | invio su Telegram di titolo e "In breve" di dossier e report (D14) |
+| `ci.yml` | pull request e push su `main` (esclusi i commit di dati) | ruff, test dei parser sugli esempi, schemi JSON aggiornati; nel repository pubblico il blocco dei dati personali (D12) |
+
+Rispetto al disegno iniziale: il ricalcolo dopo una modifica dei criteri è nel trigger di
+`sync.yml`, non in un `rescore.yml` a parte; il controllo settimanale delle fonti (`health.yml`)
+non esiste come workflow e lo fa la routine settimanale (`routine/settimanale.md`), con
+`agente-casa copertura` per la copertura dei campi. `sync.yml` per ora **non applica etichette** in
+Gmail: le email già elaborate si riconoscono dall'impronta del Message-ID in
+`data/email_elaborate.txt`.
 
 **Perché:** costo zero, tutto versionato, un solo posto da guardare, e gli agenti (Claude Code, Claude Project con connettore GitHub) leggono il repository direttamente.
 
 **Cosa si accetta:**
-- il cron di GitHub può ritardare di parecchi minuti o saltare un giro: il giro successivo recupera tutto, perché le email elaborate si riconoscono dall'etichetta;
+- il cron di GitHub può ritardare di parecchi minuti o saltare un giro: il giro successivo recupera tutto, perché rilegge le email degli ultimi 7 giorni e salta quelle già elaborate (`data/email_elaborate.txt`);
 - ritardo dell'avviso top: fino a circa un'ora dall'email, invece dei 75 minuti con dossier del disegno precedente;
 - il repository **deve essere privato**: sui repository privati GitHub Actions ha 2.000 minuti gratis al mese, e ne servono circa 720-1.000.
 
@@ -86,9 +91,12 @@ Portali ─avvisi─▶ Gmail dedicato (casa/avvisi)
 | Percorso | Chi scrive | Formato |
 |----------|-----------|---------|
 | `data/immobili/<id>.json` | workflow | un file per immobile: dati, inserzioni sui portali, prezzi, provenienza di ogni campo |
-| `data/indice.json` | workflow | elenco compatto degli annunci attivi, con `generato_il` e stato delle fonti |
+| `data/indice.json` | workflow | elenco compatto degli immobili con almeno un'inserzione online, con `generato_il` e stato delle fonti |
 | `data/storico_prezzi.csv` | workflow | solo aggiunte |
-| `data/eventi/AAAA-MM/AAAA-MM-GG.jsonl` | workflow | nuovo, ribasso, rimosso, errore di parsing |
+| `data/eventi/AAAA-MM/AAAA-MM-GG.jsonl` | workflow | `nuovo`, `nuova_inserzione`, `ribasso`, `variazione_prezzo`, `nuovo_tentativo`, `non_online`, `riattivato`, `nuove_foto`, `errore` (giorno in UTC) |
+| `data/email_elaborate.txt` | workflow | impronte delle email già elaborate: rielaborare non cambia nulla |
+| `data/punteggi.json` | workflow | punteggio a regole (D13) |
+| `data/notifiche.jsonl`, `data/comandi.jsonl`, `data/telegram.json` | workflow | registro delle notifiche, comandi da Telegram e ultimo `update_id` letto (D14, D15) |
 | `dossier/<id>.md`, `bozze/<id>.md`, `report/` | agente | Markdown |
 | `decisioni.yaml` | utente (o l'agente su richiesta) | stato e note: il workflow non lo tocca mai (sostituisce RF-17) |
 | `config/*.yaml` | utente; l'agente propone modifiche tramite PR | YAML validato con JSON Schema |
@@ -123,14 +131,14 @@ L'account dedicato riceve gli avvisi e basta: **non si usa per contattare le age
 **Conseguenze:**
 - RF-25 cambia: niente invio da Gmail.
 - RF-29 (riassunto delle risposte delle agenzie) esce dall'ambito. Lo stato si aggiorna con un comando Telegram o in `decisioni.yaml`.
-- Il permesso OAuth `gmail.send` non serve più: bastano `gmail.modify` (etichette) oppure `gmail.readonly` più le etichette applicate dai filtri.
+- Il permesso OAuth `gmail.send` non serve più: bastano `gmail.modify` (etichette) oppure `gmail.readonly` più le etichette applicate dai filtri. Oggi `gmail-token` chiede `gmail.modify`, per poter applicare in futuro `casa/elaborata` e `casa/errore`, ma il codice fa solo richieste GET.
 
 ## D7. Estrazione: parser deterministici e test su esempi reali
 
 1. Un parser per portale, basato sui marcatori stabili del template (vedi [doc 10](10-formato-email-avvisi.md)).
 2. Normalizzatori comuni per i formati italiani (prezzi, m², locali, piano), con test unitari.
 3. Test "golden": ogni esempio ripulito in `tests/fixtures/<portale>/` ha il suo `*.expected.json`. La CI blocca qualsiasi modifica che rompe un portale.
-4. Niente LLM nei workflow. Un'email da cui si estraggono 0 annunci, o senza i campi chiave, prende l'etichetta `casa/errore`; il suo testo ripulito va in `inbox/errori/`. La routine di Claude propone la correzione con una PR.
+4. Niente LLM nei workflow. Un'email che il parser non gestisce diventa un evento `errore` in `data/eventi/`, con portale e motivo; la routine lo segnala nel riepilogo e può proporre la correzione con una PR e un nuovo esempio di test. L'etichetta `casa/errore` in Gmail è prevista ma non ancora applicata.
 5. Sorveglianza: il report settimanale mostra la copertura di ogni campo per portale, per scoprire i cambi di formato che non fanno fallire il parser. Idealista l'ha già fatto, a giugno 2026.
 
 ## D8. Arricchimento dalla pagina dell'annuncio
@@ -326,7 +334,7 @@ senza ora, un comando dello stesso giorno può prevalere.
 | Domanda | Come si chiude |
 |---------|----------------|
 | Il redirect di tracciamento di Immobiliare.it porta all'URL `/annunci/<id>/`? | spike in fase 1: una richiesta HEAD su un link recente, senza seguire il redirect |
-| Le routine di Claude possono fare push sul branch principale o solo su branch dedicati? | prova in fase 3; in alternativa la routine apre una PR e un workflow la unisce |
+| Le routine di Claude possono fare push sul branch principale o solo su branch dedicati? | prova in fase 3; in alternativa la routine apre una PR e un workflow la unisce. La guida (passo 7) descrive entrambi i casi |
 | Limite reale delle routine sul piano Pro | controllo nell'app prima della fase 3 |
 | PVP o astegiudiziarie.it offrono avvisi via email su una zona? | fase 0, con l'account dedicato (D11) |
 | Frequenza "istantanea" disponibile su ogni portale | fase 0. Immobiliare.it ("ricerca istantanea") e Idealista (avvisi "express") ce l'hanno già |

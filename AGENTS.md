@@ -31,6 +31,7 @@ Per lavorare sul codice (parser, consolidamento) valgono invece le regole di svi
 | `config/ricerche.yaml` | le ricerche salvate sui portali |
 | `decisioni.yaml` | stato e note dell'utente su ogni immobile |
 | `data/comandi.jsonl` | comandi dati da Telegram, da riportare in `decisioni.yaml` (vedi sotto) |
+| `data/notifiche.jsonl` | immobili già notificati su Telegram, con il prezzo |
 | `dossier/`, `report/` | quello che hai già scritto: rileggilo prima di ripeterti |
 
 **Schede degli immobili.** L'ID canonico è `<portale>:<id_annuncio>`, e nel nome del file il `:`

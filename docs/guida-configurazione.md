@@ -44,8 +44,9 @@ repository pubblico non può essere privata, quindi:
 ## 2. Gmail dedicato
 
 1. Crea un nuovo account Gmail, solo per gli avvisi.
-2. Crea le etichette `casa/avvisi`, `casa/sistema`, `casa/elaborata` e `casa/errore`
-   (Impostazioni → Etichette; `casa/avvisi` è un'etichetta `avvisi` dentro `casa`).
+2. Crea le etichette `casa/avvisi` e `casa/sistema` (Impostazioni → Etichette; `casa/avvisi` è
+   un'etichetta `avvisi` dentro `casa`). Puoi creare anche `casa/elaborata` e `casa/errore`:
+   sono previste, ma il workflow per ora non le applica.
 3. Crea i due filtri descritti in [config/gmail_filters.yaml](../config/gmail_filters.yaml)
    (Impostazioni → Filtri e indirizzi bloccati → Crea un nuovo filtro):
    - **avvisi:** nel campo **Da**
@@ -142,16 +143,79 @@ Fai commit e push di questi file nella copia privata.
 
 ## 7. L'agente
 
-Le istruzioni per l'agente sono in [AGENTS.md](../AGENTS.md); Claude Code le legge da `CLAUDE.md`.
+All'agente dai **un solo repository: la tua copia privata**. Contiene tutto quello che gli serve:
+le istruzioni ([AGENTS.md](../AGENTS.md)), i tuoi criteri e le preferenze (`config/`), le tue
+decisioni (`decisioni.yaml`) e i dati che `sync.yml` aggiorna ogni ora (`data/`). Non dargli il
+repository pubblico: lì `data/` è vuota, e `AGENTS.md` dice all'agente di fermarsi e rimandarti a
+questa guida.
 
-- **Claude Code:** apri la copia privata e chiedi, per esempio, "quali sono gli immobili migliori
-  di questa settimana?" o "da ora il balcone è obbligatorio".
-- **Routine pianificate:** i prompt sono in [routine/](../routine/README.md). Con le routine in
-  cloud di Claude Code girano anche a PC spento: create sulla **copia privata**, con il prompt
-  "Esegui le istruzioni di `routine/giornaliera.md`" (07:00, 13:00, 19:00) e
-  "`routine/settimanale.md`" (domenica).
-- **Progetto Claude o altri agenti:** collega la copia privata come contesto (per esempio con il
-  connettore GitHub) e indica `AGENTS.md` come istruzioni.
+| Agente | Come riceve il repository | Istruzioni | Dati aggiornati | Può scrivere |
+|--------|---------------------------|------------|-----------------|--------------|
+| Claude Code (app o terminale) | cartella della copia sul tuo PC | `CLAUDE.md`, che importa `AGENTS.md` | dopo un `git pull` | sì, con commit e push da te |
+| Routine in cloud di Claude Code | copia dal repository GitHub a ogni esecuzione | `CLAUDE.md` | sempre | sì, commit o pull request |
+| Progetto Claude su claude.ai | file scelti con il connettore GitHub | `AGENTS.md` incollato nelle istruzioni del progetto | quando risincronizzi | no |
+| Altri agenti (Codex, Cursor…) | cartella locale o repository GitHub | `AGENTS.md`, che molti leggono da soli | dipende dall'agente | dipende dall'agente |
+
+### Claude Code sul tuo PC
+
+1. Apri la cartella della copia privata (quella del passo 1) in Claude Code.
+2. Prima di chiedere qualcosa aggiorna i dati: `git pull`. Il workflow fa un commit ogni ora in cui
+   cambia qualcosa.
+3. Chiedi, per esempio, "quali sono gli immobili migliori di questa settimana?", "scrivi il dossier
+   di idealista:12345678" o "da ora il balcone è obbligatorio" (per i criteri l'agente prepara una
+   pull request con l'effetto misurato, non li cambia da solo).
+4. Le modifiche dell'agente (dossier, bozze, report) restano sul tuo PC finché non fai `git push`.
+
+### Routine in cloud di Claude Code
+
+Girano anche a PC spento, su una copia fresca del repository a ogni esecuzione. I prompt sono in
+[routine/](../routine/README.md).
+
+1. **Accesso al repository privato:** collega il tuo account GitHub a Claude Code sul web e
+   installa l'app GitHub di Claude dando accesso alla **copia privata** (basta quella). Senza, la
+   routine non vede il repository o non può fare push.
+2. **Crea le routine** dall'app web di Claude Code, oppure con `/schedule` in una sessione aperta
+   sulla copia privata:
+   - "Esegui le istruzioni di `routine/giornaliera.md`", alle 07:00, 13:00 e 19:00;
+   - "Esegui le istruzioni di `routine/settimanale.md`", la domenica.
+
+   Controlla nell'app quante esecuzioni al giorno permette il tuo piano.
+3. **Dove scrive:** se la routine può fare push su `main`, i dossier arrivano subito e
+   `notify.yml` ti manda il riassunto su Telegram. Se lavora su un branch, apre una pull request
+   (lo prevede `AGENTS.md`): il riassunto arriva quando la unisci. Puoi verificarlo dopo la prima
+   esecuzione, guardando i commit o le pull request della copia.
+4. **Segreti:** la routine non conosce i segreti di Gmail né di Telegram, e non le servono: legge i
+   file che `sync.yml` ha già scritto.
+
+### Progetto Claude su claude.ai
+
+Serve per fare domande sui dati e preparare bozze insieme, non per le esecuzioni pianificate: non
+gira da solo e non fa commit.
+
+1. Crea un progetto e, nelle conoscenze del progetto, aggiungi da GitHub la copia privata.
+2. Scegli solo i file utili, perché lo spazio del progetto è limitato: `AGENTS.md`, `config/`,
+   `decisioni.yaml`, `data/indice.json`, `data/punteggi.json`, `dossier/` e `report/`. Le schede
+   in `data/immobili/` aggiungile solo per gli immobili che vuoi approfondire: con molti immobili
+   superano lo spazio disponibile.
+3. Nelle istruzioni del progetto incolla il contenuto di `AGENTS.md`, oppure scrivi "Segui
+   `AGENTS.md`".
+4. I file non si aggiornano da soli: risincronizzali da GitHub quando vuoi i dati nuovi. Dossier e
+   bozze scritti nella chat li copi tu nel repository, se vuoi tenerli.
+
+### Altri agenti
+
+Qualunque agente che legge una cartella o un repository GitHub può usare la copia privata:
+`AGENTS.md` è scritto apposta per questo, e molti agenti (per esempio Codex e Cursor) lo leggono
+da soli. Se l'agente deve fare commit, dagli accesso in scrittura solo alla copia privata.
+Valgono le stesse regole: scrive solo in `dossier/`, `bozze/`, `report/` (e in `decisioni.yaml`
+quando glielo chiedi), non tocca `data/` né il codice.
+
+### Verifica
+
+Chiedi all'agente: "Quanti immobili online ci sono, quando è arrivata l'ultima email di ogni
+portale e quali sono i tre con il punteggio più alto?". Deve rispondere usando `generato_il` e
+`fonti` di `data/indice.json` e i primi immobili di `data/punteggi.json`. Se dice che `data/` è
+vuota, gli hai dato il repository pubblico o una copia senza il primo giro (passo 6).
 
 L'agente scrive solo testo (`dossier/`, `bozze/`, `report/`). Non invia messaggi a nessuno: le
 bozze per le agenzie le mandi tu.

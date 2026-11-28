@@ -1,6 +1,6 @@
 # Routine giornaliera (07:00, 13:00, 19:00)
 
-Segui le istruzioni di `CLAUDE.md` in questo repository.
+Segui le istruzioni di `AGENTS.md` in questo repository (Claude Code le legge tramite `CLAUDE.md`).
 
 0. Se `data/comandi.jsonl` ha comandi non ancora riportati, riportali in `decisioni.yaml` come
    spiegato in `AGENTS.md` ("Comandi da Telegram") e fai un commit a parte.
@@ -14,7 +14,7 @@ Segui le istruzioni di `CLAUDE.md` in questo repository.
    `decisioni.yaml`. Se `data/punteggi.json` manca, usa i requisiti obbligatori di
    `config/criteri.yaml` e scrivi nel riepilogo che il punteggio non è attivo.
 4. Per i 5 più promettenti, al massimo:
-   - scrivi o aggiorna `dossier/<portale>_<id>.md` con il modello di `CLAUDE.md`;
+   - scrivi o aggiorna `dossier/<portale>_<id>.md` con il modello di `AGENTS.md`;
    - se l'immobile è davvero in linea con i criteri, scrivi `bozze/<portale>_<id>.md` con la
      richiesta all'agenzia, partendo dalle domande del dossier.
 5. Scrivi `report/AAAA-MM-GG.md` (aggiungi una sezione con l'ora se il file esiste già):
