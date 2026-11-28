@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -300,6 +301,123 @@ def _punteggio(args: argparse.Namespace) -> int:
     return 0
 
 
+_NON_CONFIGURATO = (
+    "Telegram non configurato (TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID): notifiche saltate. "
+    "Per attivarle vedi README, sezione Telegram."
+)
+
+
+def _telegram_prova(args: argparse.Namespace) -> int:
+    from agente_casa import telegram
+    from agente_casa.gmail import scrivi_env
+
+    env = Path(args.env)
+    conf = telegram.configurazione(env)
+    if conf is None:
+        print(
+            "errore: manca TELEGRAM_BOT_TOKEN. Crea un bot con @BotFather (/newbot) e scrivi il "
+            f"token in {env} come TELEGRAM_BOT_TOKEN=...",
+            file=sys.stderr,
+        )
+        return 1
+    client = telegram.ClientTelegram(conf["TELEGRAM_BOT_TOKEN"])
+    try:
+        chat_id = conf["TELEGRAM_CHAT_ID"]
+        if not chat_id:
+            chat = client.chat_recenti()
+            if len(chat) != 1:
+                print(
+                    f"errore: trovate {len(chat)} chat. Manda un messaggio al tuo bot da Telegram "
+                    "(solo tu) e rilancia il comando.",
+                    file=sys.stderr,
+                )
+                return 1
+            chat_id = str(chat[0]["id"])
+            scrivi_env(env, {"TELEGRAM_CHAT_ID": chat_id})
+            print(f"Chat trovata e salvata in {env}: TELEGRAM_CHAT_ID={chat_id}")
+        client.invia(chat_id, "🏠 <b>Agente Casa</b>: prova riuscita, le notifiche arrivano qui.")
+    except telegram.ErroreTelegram as e:
+        print(f"errore: {e}", file=sys.stderr)
+        return 1
+    print("Messaggio di prova inviato. Copia TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID nei segreti.")
+    return 0
+
+
+def _notifica(args: argparse.Namespace) -> int:
+    from datetime import UTC, datetime
+
+    from agente_casa import telegram
+    from agente_casa.criteri import ErroreCriteri, carica
+
+    dati = Path(args.dati)
+    percorso = dati / "punteggi.json"
+    if not percorso.exists():
+        print(f"Nessun {percorso}: niente da notificare (il punteggio non è attivo).")
+        return 0
+    punteggi = json.loads(percorso.read_text(encoding="utf-8"))
+    silenzio = None
+    criteri = Path(args.config) / "criteri.yaml"
+    if criteri.exists():
+        try:
+            silenzio = (carica(criteri)[0].notifiche or {}).get("silenzio_notturno")
+        except ErroreCriteri as e:
+            print(f"errore: {e}", file=sys.stderr)
+            return 1
+
+    invia = None
+    if not args.prova:
+        conf = telegram.configurazione(Path(args.env))
+        if conf is None or not conf["TELEGRAM_CHAT_ID"]:
+            print(_NON_CONFIGURATO)
+            return 0
+        client = telegram.ClientTelegram(conf["TELEGRAM_BOT_TOKEN"])
+
+        def invia(testo, pulsanti, silenzioso):
+            client.invia(conf["TELEGRAM_CHAT_ID"], testo, pulsanti, silenzioso)
+
+    try:
+        esito = telegram.notifica(dati, punteggi, datetime.now(UTC), invia, silenzio)
+    except telegram.ErroreTelegram as e:
+        print(f"errore: {e}", file=sys.stderr)
+        return 1
+    if esito.primo_giro:
+        print(
+            f"Primo giro: {len(esito.registrate_senza_invio)} immobili già sopra soglia "
+            "registrati senza inviarli" + (" (prova: nulla scritto)." if args.prova else ".")
+        )
+    else:
+        verbo = "da inviare (prova)" if args.prova else "inviate"
+        print(
+            f"Notifiche {verbo}: {len(esito.inviate)}; solo registrate: "
+            f"{len(esito.registrate_senza_invio)}"
+        )
+    return 0
+
+
+def _notifica_file(args: argparse.Namespace) -> int:
+    from agente_casa import telegram
+
+    conf = telegram.configurazione(Path(args.env))
+    if conf is None or not conf["TELEGRAM_CHAT_ID"]:
+        print(_NON_CONFIGURATO)
+        return 0
+    client = telegram.ClientTelegram(conf["TELEGRAM_BOT_TOKEN"])
+    try:
+        for nome in args.file:
+            percorso = Path(nome)
+            if not percorso.exists():
+                continue
+            relativo = percorso.as_posix()
+            link = f"{args.link_base.rstrip('/')}/{relativo}" if args.link_base else None
+            m = telegram.messaggio_file(relativo, percorso.read_text(encoding="utf-8"), link)
+            client.invia(conf["TELEGRAM_CHAT_ID"], m.testo, m.pulsanti)
+            print(f"inviato: {relativo}")
+    except telegram.ErroreTelegram as e:
+        print(f"errore: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="agente-casa")
     sub = parser.add_subparsers(dest="comando")
@@ -397,6 +515,33 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--mostra", type=int, default=10, help="mostra i primi N immobili")
     p.add_argument("--controlla", action="store_true", help="valida i criteri senza calcolare")
     p.set_defaults(func=_punteggio)
+
+    p = sub.add_parser(
+        "telegram-prova",
+        help="trova la tua chat con il bot, la salva nel .env e manda un messaggio di prova",
+    )
+    p.add_argument("--env", default=".env", help="file con TELEGRAM_BOT_TOKEN")
+    p.set_defaults(func=_telegram_prova)
+
+    p = sub.add_parser(
+        "notifica",
+        help="manda su Telegram gli immobili nuovi sopra la soglia di notifica (facoltativo)",
+    )
+    p.add_argument("--dati", default="data", help="cartella dei dati")
+    p.add_argument("--config", default="config", help="cartella con criteri.yaml")
+    p.add_argument("--env", default=".env", help="file con le credenziali Telegram")
+    p.add_argument(
+        "--prova", action="store_true", help="mostra i messaggi senza inviarli né registrarli"
+    )
+    p.set_defaults(func=_notifica)
+
+    p = sub.add_parser(
+        "notifica-file", help="manda su Telegram il riassunto di dossier o report (facoltativo)"
+    )
+    p.add_argument("file", nargs="+", help="file Markdown in dossier/ o report/")
+    p.add_argument("--link-base", help="URL della cartella del repository su GitHub")
+    p.add_argument("--env", default=".env", help="file con le credenziali Telegram")
+    p.set_defaults(func=_notifica_file)
     return parser
 
 
