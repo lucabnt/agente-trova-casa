@@ -269,6 +269,7 @@ class Valutazione:
     motivi: list[str]
     da_verificare: list[str]
     scartato_da: list[str]
+    segnali: list[str] = field(default_factory=list)
 
 
 def valuta(imm: Immobile, criteri: Criteri, zone: Zone, riferimento: datetime) -> Valutazione:
@@ -303,6 +304,12 @@ def valuta(imm: Immobile, criteri: Criteri, zone: Zone, riferimento: datetime) -
     # L'esito dipende solo dagli obbligatori: un dato mancante del punteggio pesa sul punteggio
     # (e su ``massimo``), non sull'esito.
     esito = "scartato" if scartato_da else "da_verificare" if obbligatori_mancanti else "ok"
+    # Segnali (D17): domande per l'agente che scattano solo se tutte le condizioni sono vere.
+    segnali = [
+        f"{m.nome}: {', '.join(descrivi(c) for c in m.quando)}"
+        for m in criteri.morbidi
+        if m.quando and all(verifica(c, v[c.campo]) is True for c in m.quando)
+    ]
     return Valutazione(
         id=imm.id,
         esito=esito,
@@ -311,6 +318,7 @@ def valuta(imm: Immobile, criteri: Criteri, zone: Zone, riferimento: datetime) -
         motivi=motivi,
         da_verificare=da_verificare,
         scartato_da=scartato_da,
+        segnali=segnali,
     )
 
 
@@ -341,6 +349,7 @@ def calcola(
                 {
                     "id": imm.id,
                     "categoria": imm.categoria.value,
+                    "suggerimento": imm.solo_suggerimenti,
                     "esito": val.esito,
                     "punteggio": val.punteggio,
                     "massimo": val.massimo,
@@ -360,9 +369,13 @@ def calcola(
                     "motivi": val.motivi,
                     "da_verificare": val.da_verificare,
                     "scartato_da": val.scartato_da,
+                    "segnali": val.segnali,
                 }
             )
-    righe.sort(key=lambda r: (_ORDINE_ESITO[r["esito"]], -r["punteggio"], r["id"]))
+    # Prima gli immobili delle ricerche salvate, poi i suggerimenti dei portali (D16).
+    righe.sort(
+        key=lambda r: (r["suggerimento"], _ORDINE_ESITO[r["esito"]], -r["punteggio"], r["id"])
+    )
     return {
         "generato_il": riferimento.isoformat() if riferimento else None,
         "criteri": {
@@ -370,7 +383,12 @@ def calcola(
             for cat, (crit, impronta, percorso) in sorted(criteri.items())
         },
         "conteggi": {
-            esito: sum(1 for r in righe if r["esito"] == esito) for esito in _ORDINE_ESITO
+            esito: sum(1 for r in righe if r["esito"] == esito and not r["suggerimento"])
+            for esito in _ORDINE_ESITO
+        },
+        "suggerimenti": {
+            esito: sum(1 for r in righe if r["esito"] == esito and r["suggerimento"])
+            for esito in _ORDINE_ESITO
         },
         "immobili": righe,
     }

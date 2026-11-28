@@ -294,7 +294,10 @@ def _punteggio(args: argparse.Namespace) -> int:
     cambiato = archivio.scrivi_se_diverso(uscita, archivio.in_json(risultato))
     conteggi = ", ".join(f"{k} {v}" for k, v in risultato["conteggi"].items())
     print(f"Punteggi in {uscita} ({'aggiornato' if cambiato else 'invariato'}): {conteggi}")
-    for riga in risultato["immobili"][: args.mostra]:
+    suggeriti = sum(risultato["suggerimenti"].values())
+    if suggeriti:
+        print(f"Suggerimenti dei portali, fuori dalle ricerche e in fondo all'elenco: {suggeriti}")
+    for riga in [r for r in risultato["immobili"] if not r["suggerimento"]][: args.mostra]:
         print(
             f"{riga['punteggio']:>3} (max {riga['massimo']:>3}) {riga['esito']:<13} {riga['id']} · "
             f"{riga['comune']} · {riga['prezzo']} € · {riga['mq']} m²"

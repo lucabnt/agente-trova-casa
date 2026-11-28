@@ -7,10 +7,11 @@ from pathlib import Path
 
 import pytest
 import yaml
+from pydantic import ValidationError
 
 from agente_casa.cli import main
 from agente_casa.criteri import Criteri, ErroreCriteri, carica
-from agente_casa.model import Categoria, DatiAsta, Piano
+from agente_casa.model import Categoria, DatiAsta, Fonte, Piano
 from agente_casa.punteggio import Zone, calcola, valori, valuta
 from fabbrica import ORA, annuncio, c, immobile_da
 
@@ -230,10 +231,32 @@ def test_calcola_ordina_e_salta_le_categorie_senza_criteri():
     risultato = calcola(immobili, {Categoria.MERCATO: (crit, "abc", "config/criteri.yaml")})
     assert [r["id"] for r in risultato["immobili"]] == ["idealista:2", "idealista:1", "idealista:3"]
     assert risultato["conteggi"] == {"ok": 2, "da_verificare": 0, "scartato": 1}
+    assert risultato["suggerimenti"] == {"ok": 0, "da_verificare": 0, "scartato": 0}
     assert risultato["generato_il"] == ORA.isoformat()
     assert risultato["criteri"] == {
         "mercato": {"file": "config/criteri.yaml", "impronta": "abc", "profilo": "prova"}
     }
+
+
+def test_calcola_mette_i_suggerimenti_in_fondo():
+    crit = criteri(
+        punteggio=[
+            {"nome": "grande", "tipo": "scala", "campo": "mq", "da": 50, "a": 100, "peso": 1}
+        ],
+    )
+    suggerito = imm("idealista:1", mq=100)
+    suggerito.inserzioni[0].fonti = [Fonte.SUGGERIMENTO]
+    dalla_ricerca = imm("idealista:2", mq=60)
+    dalla_ricerca.inserzioni[0].fonti = [Fonte.RICERCA]
+    immobili = {i.id: i for i in (suggerito, dalla_ricerca)}
+    risultato = calcola(immobili, {Categoria.MERCATO: (crit, "abc", "config/criteri.yaml")})
+    righe = risultato["immobili"]
+    assert [(r["id"], r["suggerimento"]) for r in righe] == [
+        ("idealista:2", False),
+        ("idealista:1", True),
+    ]
+    assert righe[1]["punteggio"] > righe[0]["punteggio"]
+    assert risultato["conteggi"]["ok"] == 1 and risultato["suggerimenti"]["ok"] == 1
 
 
 def test_cli_punteggio(tmp_path, capsys):
@@ -264,3 +287,49 @@ def test_cli_punteggio_senza_criteri(tmp_path, capsys):
     assert main(["punteggio", "--dati", str(tmp_path), "--config", str(tmp_path)]) == 0
     assert "punteggio saltato" in capsys.readouterr().out
     assert not (tmp_path / "punteggi.json").exists()
+
+
+def test_segnali_scattano_solo_con_condizioni_vere():
+    """Un morbido con `quando` è un segnale per l'agente: non cambia punteggio né esito (D17)."""
+    crit = criteri(
+        punteggio=[
+            {"nome": "grande", "tipo": "scala", "campo": "mq", "da": 50, "a": 100, "peso": 1}
+        ],
+        morbidi=[
+            {"nome": "sempre", "domanda": "Luminoso?"},
+            {
+                "nome": "lavori",
+                "domanda": "Quanti lavori servono?",
+                "quando": [{"campo": "testo", "contiene": ["da ristrutturare"]}],
+            },
+            {
+                "nome": "grande_e_cheap",
+                "domanda": "Perché costa poco?",
+                "quando": [{"campo": "mq", "min": 80}, {"campo": "prezzo", "max": 150_000}],
+            },
+            {
+                "nome": "senza_dato",
+                "domanda": "?",
+                "quando": [{"campo": "classe_energetica", "in": ["G"]}],
+            },
+        ],
+    )
+    con = valuta(imm(mq=90, prezzo=120_000, descrizione="Casa da ristrutturare"), crit, Zone(), ORA)
+    senza = valuta(imm(mq=90, prezzo=120_000), crit, Zone(), ORA)
+    assert con.segnali == [
+        "lavori: testo contiene da ristrutturare",
+        "grande_e_cheap: mq ≥ 80, prezzo ≤ 150000",
+    ]
+    assert senza.segnali == ["grande_e_cheap: mq ≥ 80, prezzo ≤ 150000"]
+    assert (con.punteggio, con.esito) == (senza.punteggio, senza.esito)
+    assert calcola(
+        {"idealista:1": imm(mq=90, prezzo=120_000)},
+        {Categoria.MERCATO: (crit, "abc", "config/criteri.yaml")},
+    )["immobili"][0]["segnali"] == ["grande_e_cheap: mq ≥ 80, prezzo ≤ 150000"]
+
+
+def test_segnale_senza_condizioni_non_valido():
+    with pytest.raises(ValidationError):
+        Criteri.model_validate(
+            {"profilo": "x", "morbidi": [{"nome": "a", "domanda": "?", "quando": []}]}
+        )

@@ -174,12 +174,14 @@ def registra(cartella: Path, righe: list[dict], ora: datetime, inviata: bool) ->
 def scegli(
     punteggi: dict, gia_notificate: set[str], esclusi: set[str] | frozenset[str] = frozenset()
 ) -> list[dict]:
-    """Immobili sopra la soglia di notifica, non scartati (dal punteggio o da te) e non ancora
-    notificati a quel prezzo."""
+    """Immobili sopra la soglia di notifica, non scartati (dal punteggio o da te), non ancora
+    notificati a quel prezzo e arrivati da una ricerca salvata: i suggerimenti dei portali fuori dai
+    filtri non si notificano (D16). Se poi compaiono in una ricerca, la notifica parte allora."""
     return [
         r
         for r in punteggi.get("immobili", [])
         if "notifica" in r.get("sopra_soglia", [])
+        and not r.get("suggerimento")
         and r["esito"] != "scartato"
         and r["id"] not in esclusi
         and chiave(r) not in gia_notificate

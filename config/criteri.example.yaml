@@ -79,7 +79,22 @@ soglie:
   notifica: 85
 
 # Domande per l'agente: risponde a parole nel dossier, il punteggio non cambia.
+# Con `quando` una domanda è un "segnale": scatta solo se tutte le condizioni sono vere (stesso
+# linguaggio degli obbligatori), compare in `segnali` di data/punteggi.json e l'agente deve
+# risponderle prima di proporti l'immobile. Usali per i casi che vanno ragionati, non scartati
+# alla cieca: un prezzo troppo basso, una descrizione sospetta, un'asta che sembra un affare.
 morbidi:
+  - nome: prezzo_troppo_basso
+    quando:
+      - {campo: prezzo_mq_rel_zona, max: 0.7}   # 30% o più sotto la mediana della zona
+    domanda: >-
+      Il prezzo al m² è molto sotto la zona. Perché? Da ristrutturare completamente, nuda
+      proprietà, quota, occupato, asta, m² sbagliati o errore di prezzo? Se il motivo è tra quelli
+      che config/preferenze.md esclude, dillo nel parere e non scrivere la bozza.
+  - nome: lavori_probabili
+    quando:
+      - {campo: testo, contiene: ["da ristrutturare", "da rimodernare", "da riattare", "rustico"]}
+    domanda: "Quanti lavori servono davvero (impianti, serramenti, bagni, tetto) e quanto pesano sul prezzo?"
   - nome: luminosita
     domanda: "L'immobile risulta luminoso (esposizione, finestre, piano, affacci)?"
   - nome: stato_reale

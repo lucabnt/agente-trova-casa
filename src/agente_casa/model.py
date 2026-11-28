@@ -224,6 +224,14 @@ class Immobile(DatiImmobile):
     prima_vista: AwareDatetime
     ultima_vista: AwareDatetime
 
+    @property
+    def solo_suggerimenti(self) -> bool:
+        """True se il portale ha proposto l'immobile solo come suggerimento, fuori dai filtri delle
+        ricerche salvate ("Raccomandazione", "Consiglio"), e mai come novità di una ricerca o come
+        preferito (D16). Basta un'inserzione dalla ricerca perché l'immobile ne faccia parte."""
+        fonti = {f for i in self.inserzioni for f in i.fonti}
+        return bool(fonti) and fonti <= {Fonte.SUGGERIMENTO}
+
 
 class EventoRegistrato(BaseModel):
     """Una riga di ``data/eventi/AAAA-MM/AAAA-MM-GG.jsonl``."""

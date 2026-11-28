@@ -62,6 +62,7 @@ def riga_indice(imm: Immobile) -> dict:
     return {
         "id": imm.id,
         "categoria": imm.categoria.value,
+        "suggerimento": imm.solo_suggerimenti,
         "tipologia": imm.tipologia.valore,
         "comune": imm.comune.valore,
         "zona": imm.zona.valore,

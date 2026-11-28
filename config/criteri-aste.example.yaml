@@ -57,5 +57,9 @@ morbidi:
     domanda: "Ci sono spese condominiali arretrate a carico dell'acquirente, servitù o vincoli?"
   - nome: stato_reale
     domanda: "Stato di manutenzione e lavori necessari secondo perizia e foto?"
+  - nome: affare_sospetto        # segnale: scatta solo se la condizione è vera (D17)
+    quando:
+      - {campo: offerta_minima_mq_rel_zona, max: 0.5}
+    domanda: "L'offerta minima è meno della metà del prezzo al m² della zona: cosa lo spiega in perizia (occupazione, abusi, stato, quota)?"
 
 promemoria_scadenza_giorni: [14, 7, 2]   # solo per le aste segnate come interessanti

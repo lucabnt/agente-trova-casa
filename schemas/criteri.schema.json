@@ -293,7 +293,7 @@
     },
     "Morbido": {
       "additionalProperties": false,
-      "description": "Domanda per l'agente: la risposta va nel dossier, non nel punteggio.",
+      "description": "Domanda per l'agente: la risposta va nel dossier, non nel punteggio.\n\nSenza ``quando`` vale per ogni immobile. Con ``quando`` è un **segnale** (D17): il codice\nverifica le condizioni (tutte vere; un dato mancante non fa scattare il segnale) e scrive il\nnome in ``segnali`` di ``data/punteggi.json``; l'agente deve rispondere alla domanda prima di\nproporre l'immobile. Il punteggio e l'esito non cambiano.",
       "properties": {
         "nome": {
           "title": "Nome",
@@ -302,6 +302,22 @@
         "domanda": {
           "title": "Domanda",
           "type": "string"
+        },
+        "quando": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Condizione"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quando"
         }
       },
       "required": [

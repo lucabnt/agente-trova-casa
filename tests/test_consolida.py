@@ -4,8 +4,9 @@ from datetime import timedelta
 from email.message import EmailMessage
 from email.utils import format_datetime
 
+from agente_casa.archivio import riga_indice
 from agente_casa.consolida import Consolidatore, StatoDati
-from agente_casa.model import Categoria, Evento, Portale, Unione
+from agente_casa.model import Categoria, Evento, Fonte, Portale, Unione
 from agente_casa.parsers.base import Esito
 from fabbrica import ORA, annuncio
 
@@ -168,3 +169,18 @@ def test_fonti_e_ricerche_dell_inserzione():
         email(annuncio("idealista:1", ricerca="Ricerca A", ricevuto_il=dopo(1)), ore=1),
     )
     assert s.immobili["idealista:1"].inserzioni[0].ricerche == ["Ricerca B", "Ricerca A"]
+
+
+def test_suggerimento_resta_a_parte_finche_non_arriva_da_una_ricerca():
+    """Gli annunci "Raccomandazione" dei riepiloghi sono fuori dai filtri della ricerca (D16)."""
+    s = consolida(email(annuncio("idealista:1", fonte=Fonte.SUGGERIMENTO)))
+    imm = s.immobili["idealista:1"]
+    assert imm.solo_suggerimenti and riga_indice(imm)["suggerimento"] is True
+
+    s = consolida(
+        email(annuncio("idealista:1", fonte=Fonte.SUGGERIMENTO)),
+        email(annuncio("idealista:1"), ore=1),
+    )
+    imm = s.immobili["idealista:1"]
+    assert imm.inserzioni[0].fonti == [Fonte.SUGGERIMENTO, Fonte.RICERCA]
+    assert not imm.solo_suggerimenti and riga_indice(imm)["suggerimento"] is False

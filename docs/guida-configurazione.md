@@ -121,7 +121,12 @@ Crea dagli esempi `config/criteri.yaml`, `config/criteri-aste.yaml`, `config/ric
   [sezione 5.8 del doc 5](05-motore-priorita.md#58-linguaggio-in-vigore-d13). Controlla un file
   con `uv run agente-casa punteggio --controlla`.
 - **`preferenze.md`:** quello che conta per te ma non si misura (luce, rumore, verde), scritto a
-  parole. Lo legge solo l'agente.
+  parole, e cosa ti fa scartare un immobile ("niente case da ristrutturare completamente"). Lo
+  legge solo l'agente.
+- **Segnali:** in `criteri.yaml` una domanda di `morbidi` con `quando` scatta solo in certi casi,
+  per esempio un prezzo al m² molto sotto la zona. L'agente deve allora capire il perché e dirti
+  se l'immobile fa per te. Puoi anche chiederlo all'agente a parole ("un prezzo troppo basso mi
+  insospettisce"): propone lui dove scriverlo, con una pull request.
 - **`decisioni.yaml`:** copialo da `decisioni.example.yaml`. Qui segni lo stato degli immobili
   (interessante, contattato, scartato…); puoi farlo anche da Telegram.
 
@@ -232,7 +237,9 @@ bozze per le agenzie le mandi tu.
 3. Aggiungi `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` ai segreti della copia privata.
 
 Ricevi gli immobili sopra la soglia `notifica` di `criteri.yaml` (una volta per immobile e prezzo;
-al primo giro un solo riepilogo) e il riassunto dei dossier e dei report dell'agente. Ogni notifica
+al primo giro un solo riepilogo) e il riassunto dei dossier e dei report dell'agente. Arrivano
+solo gli immobili delle tue ricerche: i suggerimenti che i portali aggiungono fuori dai filtri
+("Raccomandazione", "Consiglio") non si notificano, e l'agente li elenca a parte nei report. Ogni notifica
 ha i pulsanti 👍 Interessa e 👎 Scarta; al bot puoi scrivere `/scarta <id> [motivo]`,
 `/interessa <id>`, `/davisitare <id>`, `/contattato <id>`, `/visitato <id>`, `/nota <id> <testo>` e
 `/aiuto`. I comandi si leggono a ogni giro orario; l'agente li riporta in `decisioni.yaml`. Il bot

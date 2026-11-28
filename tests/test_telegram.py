@@ -105,6 +105,7 @@ def test_scegli():
             riga("idealista:2", sopra_soglia=["riepilogo"]),
             riga("idealista:3", esito="scartato"),
             riga("idealista:4"),
+            riga("idealista:5", suggerimento=True),
         ]
     }
     scelti = telegram.scegli(punteggi, {"idealista:4@100000"})

@@ -25,7 +25,7 @@ Per lavorare sul codice (parser, consolidamento) valgono invece le regole di svi
 | `data/immobili/<portale>_<id>.json` | scheda completa: dati, inserzioni sui portali, storico dei prezzi |
 | `data/eventi/AAAA-MM/AAAA-MM-GG.jsonl` | un evento per riga, giorno in UTC |
 | `data/storico_prezzi.csv` | tutti i prezzi visti, solo aggiunte |
-| `data/punteggi.json` | punteggio a regole degli immobili online, già ordinato: `esito` (`ok`, `da_verificare`, `scartato`), `punteggio` e `massimo` (0-100), `motivi`, `da_verificare`, `scartato_da`, `sopra_soglia` |
+| `data/punteggi.json` | punteggio a regole degli immobili online, già ordinato (prima quelli delle ricerche, poi i suggerimenti): `suggerimento`, `esito` (`ok`, `da_verificare`, `scartato`), `punteggio` e `massimo` (0-100), `motivi`, `da_verificare`, `scartato_da`, `sopra_soglia`, `segnali` (vedi sotto) |
 | `config/criteri.yaml`, `config/criteri-aste.yaml` | cosa cerca l'utente: requisiti obbligatori, regole con pesi, soglie e domande `morbidi` per te |
 | `config/preferenze.md` | preferenze dell'utente scritte a parole: usale nei dossier |
 | `config/ricerche.yaml` | le ricerche salvate sui portali |
@@ -48,6 +48,13 @@ diventa `_`. Ogni campo ha questa forma:
   `tolleranze` può essere sbagliata: se nelle descrizioni vedi che sono immobili diversi,
   scrivilo nel dossier.
 - Prezzi in euro interi, date ISO 8601 con fuso orario.
+- **Suggerimenti dei portali.** Nei riepiloghi i portali aggiungono annunci fuori dai filtri della
+  ricerca ("Raccomandazione", "Consiglio"), soprattutto quando non ci sono novità. Questi immobili
+  hanno `suggerimento: true` in `data/indice.json` e in `data/punteggi.json`, e `fonti:
+  ["suggerimento"]` nelle inserzioni. Non sono risultati della ricerca dell'utente: tienili sempre
+  a parte (sezione separata nei report, nessun dossier se non te lo chiede). Il punteggio c'è, ma
+  non li rende risultati della ricerca. Se poi un immobile arriva anche da una ricerca, il flag
+  diventa `false`.
 - Le aste hanno `categoria: asta` e i dettagli in `asta` (tribunale, procedura, lotto, data, offerta
   minima, link alla perizia).
 
@@ -88,6 +95,47 @@ Quando l'utente ti chiede di cambiare un criterio ("da ora il balcone è obbliga
 4. apri la pull request con la modifica e l'effetto. I campi e i tipi di regola ammessi sono in
    `schemas/criteri.schema.json` e in `docs/05-motore-priorita.md`.
 
+## Ragionare oltre il punteggio
+
+Il punteggio è una selezione rapida a regole: premia quello che si misura e non capisce il perché.
+Un immobile con un punteggio alto può essere sbagliato per l'utente, e il tuo compito è
+accorgertene prima di proporlo. Per ogni immobile che indaghi:
+
+1. **Segnali.** Se `segnali` in `data/punteggi.json` non è vuoto, rispondi a ogni domanda
+   corrispondente (`morbidi` con `quando` in `config/criteri.yaml`) nel dossier, sotto "Punti di
+   attenzione", con la fonte della risposta. Un segnale non è uno scarto: è una domanda che non puoi
+   saltare.
+2. **Anomalie, anche senza segnali.** Chiediti se qualcosa è troppo bello o non torna, per esempio:
+   - prezzo molto sotto la zona (`prezzo_mq_rel_zona` basso) o un ribasso forte: da ristrutturare
+     completamente, nuda proprietà, quota, occupato, asta, affittato, m² o prezzo sbagliati;
+   - prezzo molto sopra la zona: m² commerciali gonfiati, pertinenze conteggiate, errore;
+   - m², locali e piano incoerenti tra loro o tra portali; stesso immobile ripubblicato più volte
+     con prezzi diversi; poche foto o descrizione vaga.
+
+   Se il motivo che trovi è tra quelli che `config/preferenze.md` (o `decisioni.yaml`) esclude,
+   scrivilo in "In breve" come parere ("Probabilmente non adatto: da ristrutturare completamente,
+   lo dice la descrizione") e non scrivere la bozza. Se non trovi il motivo, diventa la prima
+   domanda per l'agenzia.
+3. **Preferenze.** Confronta l'immobile con ogni voce di `config/preferenze.md` e con le domande
+   `morbidi`: per ognuna sì, no o non si sa, con la fonte.
+4. **Il parere non cambia i dati.** Non modifichi `data/punteggi.json` né `decisioni.yaml`: il
+   parere sta nel dossier e nel report. Scarta l'immobile solo l'utente (a mano o da Telegram).
+
+**Nuove richieste di questo tipo.** Quando l'utente ti chiede di tenere conto di qualcosa ("un
+prezzo troppo basso mi insospettisce", "non voglio case da ristrutturare", "occhio alle mansarde"),
+scegli dove va, e proponilo con una pull request come per i criteri:
+
+| Richiesta | Dove va | Esempio |
+|-----------|---------|---------|
+| condizione netta e misurabile, sempre valida | `obbligatori` in `config/criteri.yaml` | "almeno 70 m²", "niente piano terra" |
+| preferenza misurabile, che vale qualche punto | `punteggio` in `config/criteri.yaml` | "il box conta", "meglio con terrazzo" (`parole_chiave`) |
+| caso da ragionare, che un dato fa scattare | `morbidi` con `quando` (segnale) in `config/criteri.yaml` | "prezzo al m² 30% sotto la zona: capisci perché" |
+| giudizio senza un dato che lo faccia scattare | `config/preferenze.md` | "case vecchie da ristrutturare completamente no, anche se costano poco" |
+
+Spesso servono due posti insieme: la preferenza in `preferenze.md` (cosa non va bene) e il segnale
+in `criteri.yaml` (quando controllarlo). Non trasformare in obbligatorio un giudizio che dipende
+dal contesto: scarterebbe senza spiegazione anche i casi buoni.
+
 ## Regole
 
 1. **Non modificare `data/`.** Lo scrive solo `sync.yml`. Tu non scrivi mai campi strutturati
@@ -119,7 +167,8 @@ ID: <id> · Portali: <portali con link> · Prima vista: <data> · Stato: <da dec
 
 ## In breve
 Tre righe: punteggio e motivi da data/punteggi.json, poi il tuo parere rispetto a
-config/preferenze.md e alle domande `morbidi` di config/criteri.yaml.
+config/preferenze.md e alle domande `morbidi` di config/criteri.yaml (segnali compresi). Se
+l'immobile probabilmente non va bene, dillo qui con il motivo e la fonte.
 
 ## Dati
 Prezzo, €/m², m², locali, piano, ascensore, classe energetica, spese. Segna da_verificare.

@@ -23,6 +23,8 @@ Ultimo aggiornamento: 29/11/2026.
 | D13 | Punteggio solo a regole, nel workflow; i criteri morbidi diventano domande per l'agente | criteri morbidi valutati dall'LLM nel punteggio (doc 5 §5.1) |
 | D14 | Notifiche Telegram facoltative, solo alla chat dell'utente, una per immobile e prezzo; i comandi da Telegram dopo | pulsanti di azione letti da `sync.yml` (D5) |
 | D15 | Comandi da Telegram in `data/comandi.jsonl`; l'agente li riporta in `decisioni.yaml` | aggiornamento dello stato da Telegram (D5, D6) |
+| D16 | I suggerimenti dei portali fuori dai filtri restano a parte: segnati, in fondo ai punteggi, senza notifiche | suggerimenti trattati come novità della ricerca |
+| D17 | Segnali: domande per l'agente che il codice fa scattare con condizioni deterministiche; il giudizio sulle anomalie resta all'agente | precisa D13 |
 
 ## D1. Fonte primaria: le email di avviso
 
@@ -328,6 +330,60 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 **Cosa si accetta:** un ritardo fino a un'ora tra il comando e la conferma (un workflow più frequente
 costerebbe troppi minuti di Actions, D2); se l'utente modifica a mano `decisioni.yaml` con una data
 senza ora, un comando dello stesso giorno può prevalere.
+
+## D16. Suggerimenti dei portali a parte
+
+Nei riepiloghi giornalieri Idealista aggiunge annunci fuori dai filtri della ricerca salvata,
+etichettati "Raccomandazione" o "Consiglio" (link `*Recommended*`), soprattutto quando la ricerca
+non ha novità ("Nessuna novità qui oggi, ma ci sono altri annunci che potrebbero interessarti").
+Il parser li riconosceva già (`fonte: suggerimento`, [doc 10](10-formato-email-avvisi.md) §10.3),
+ma dopo il consolidamento finivano con gli altri: nell'indice, nel punteggio e nelle notifiche.
+
+- **Immobile suggerito:** tutte le sue inserzioni hanno solo `fonti: ["suggerimento"]`
+  (`Immobile.solo_suggerimenti`). Basta un'inserzione arrivata da una ricerca, o un preferito,
+  perché l'immobile sia della ricerca.
+- **Indice e punteggi:** `suggerimento: true` in `data/indice.json` e in `data/punteggi.json`.
+  Il punteggio si calcola lo stesso (serve all'agente), ma i suggerimenti stanno in fondo
+  all'elenco e hanno conteggi propri (`suggerimenti`, accanto a `conteggi` che conta solo le
+  ricerche).
+- **Notifiche:** non si mandano su Telegram. Se lo stesso immobile arriva poi da una ricerca, la
+  notifica parte allora, perché non era mai stato registrato.
+- **Agente:** nessun dossier né bozza per i suggerimenti, salvo richiesta; nei report una sezione
+  separata "Suggerimenti dei portali (fuori dalla ricerca)".
+- **Eventi:** restano come prima (`nuovo` e gli altri): la distinzione si legge dall'immobile.
+
+**Perché:** sono annunci che l'utente non ha chiesto, con filtri più larghi della ricerca
+("Senza altri filtri"); mischiarli con i risultati fa sembrare attiva una ricerca che non ha
+novità.
+
+**Cosa si accetta:** un immobile passato da suggerimento a ricerca non genera un evento nuovo; lo
+si vede dal flag che cambia e dalla notifica.
+
+## D17. Segnali e ragionamento dell'agente
+
+Il punteggio premia quello che si misura, quindi può dare molti punti proprio agli immobili
+sbagliati: un prezzo al m² molto sotto la zona alza `prezzo_mq_vs_zona`, ma spesso vuol dire una
+casa da ristrutturare completamente, una nuda proprietà, una quota o un errore di m².
+
+- **Segnali:** un morbido di `criteri.yaml` può avere `quando`, un elenco di condizioni nello
+  stesso linguaggio degli obbligatori. Il codice le verifica (tutte vere; un dato mancante non fa
+  scattare) e scrive in `segnali` di `data/punteggi.json` il nome e le condizioni. Punteggio ed
+  esito non cambiano.
+- **Agente:** risponde a ogni segnale nel dossier, con la fonte, e cerca anche le anomalie che
+  nessun segnale descrive (`AGENTS.md`, "Ragionare oltre il punteggio"). Se il motivo è tra
+  quelli che `config/preferenze.md` esclude, lo scrive come parere in "In breve" e non prepara la
+  bozza. Non scarta: lo stato lo cambia solo l'utente.
+- **Richieste simili:** `AGENTS.md` dice all'agente dove mettere ogni nuova richiesta
+  dell'utente: obbligatorio, regola del punteggio, segnale o preferenza a parole. La modifica
+  arriva come pull request con l'effetto misurato.
+
+**Perché:** resta vera la regola 3 di `CLAUDE.md` (nessun campo strutturato scritto da un LLM) e
+D13 (punteggio solo a regole), ma il giudizio sui casi da ragionare passa dall'agente invece di
+diventare uno scarto automatico che toglierebbe anche i casi buoni.
+
+**Cosa si accetta:** i segnali scattano solo sui dati presenti nelle email (D8): senza
+descrizione completa, un "da ristrutturare" può sfuggire alla condizione `testo` e restare
+compito dell'agente.
 
 ## Domande aperte
 

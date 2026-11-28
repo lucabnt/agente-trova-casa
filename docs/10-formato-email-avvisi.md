@@ -246,7 +246,7 @@ Cosa ne segue per i doppioni:
    - Immobiliare.it: per mittente e oggetto;
    - Idealista: per `utm_campaign`.
 
-   I tipi esclusi (suggerimenti) si etichettano come elaborati senza creare annunci.
+   I tipi esclusi (le email di soli suggerimenti) si registrano come elaborati senza creare annunci. Le card "Consiglio" e "Raccomandazione" dentro un riepilogo giornaliero diventano annunci con `fonte: suggerimento` e restano a parte dagli immobili delle ricerche ([D16](09-decisioni.md#d16-suggerimenti-dei-portali-a-parte)).
 2. **Immobiliare.it:** selettori sulle classi `realEstateBlock__*`, stabili per 13 mesi. Elementi nuovi come `agencyLogo` sono stati aggiunti senza rompere quelli esistenti.
 3. **Idealista:** raggruppamento per ID del link più ritaglio tra i commenti. Il parser delle caratteristiche deve gestire **tutti e quattro i formati** del §10.3, con un esempio di test per ognuno.
 4. **Normalizzatori comuni**, da testare con i casi reali visti qui:

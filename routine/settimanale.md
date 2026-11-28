@@ -5,7 +5,8 @@ Segui le istruzioni di `AGENTS.md` in questo repository (Claude Code le legge tr
 Scrivi `report/settimana-AAAA-Wnn.md` (settimana ISO appena conclusa) con:
 
 1. **Numeri della settimana:** nuovi immobili, ribassi, immobili tornati online o tolti, per
-   portale e per ricerca (`inserzioni[].ricerche`).
+   portale e per ricerca (`inserzioni[].ricerche`). Conta a parte i suggerimenti dei portali
+   (`suggerimento: true`): non sono risultati delle ricerche.
 2. **Mercato:** prezzo al m² mediano per comune e zona, confrontato con le settimane precedenti
    (`data/storico_prezzi.csv`). Indica quanti immobili ci sono dietro ogni numero.
 3. **Immobili da riguardare:** quelli in `decisioni.yaml` con stato `interessante` o
@@ -17,7 +18,9 @@ Scrivi `report/settimana-AAAA-Wnn.md` (settimana ISO appena conclusa) con:
 6. **Punteggio e scelte dell'utente:** confronta `data/punteggi.json` con `decisioni.yaml`. Gli
    immobili `interessante` hanno punteggi alti? Quelli `scartato` hanno punteggi bassi?
 7. **Proposte sui criteri:** se dai dati e dalle decisioni dell'utente emerge che un criterio
-   scarta troppo o troppo poco, descrivi la modifica. Se è chiara, apri una pull request su
+   scarta troppo o troppo poco, descrivi la modifica. Se nei dossier ricorre lo stesso motivo di
+   "probabilmente non adatto" (per esempio prezzi bassi che erano case da ristrutturare), proponi
+   un segnale (`morbidi` con `quando`) o una voce di `config/preferenze.md`. Se è chiara, apri una pull request su
    `config/` con la spiegazione; non applicarla da solo. Nella PR riporta l'effetto, misurato così:
    copia `config/` in una cartella temporanea, applica lì la modifica e lancia
    `uv run agente-casa punteggio --config <cartella> --uscita <cartella>/punteggi.json`; poi

@@ -4,8 +4,9 @@ I criteri li scrive l'utente; il codice li valida e li applica in modo determini
 che una regola può usare sono quelli di ``CAMPI``: un nome sbagliato è un errore di validazione con
 l'elenco dei campi ammessi, non una regola che non scatta mai.
 
-Le sezioni ``morbidi`` e ``preferenze`` non entrano nel punteggio: sono domande per l'agente, che
-risponde a parole nel dossier (D3, D7).
+La sezione ``morbidi`` non entra nel punteggio: sono domande per l'agente, che risponde a parole
+nel dossier (D3, D7). Un morbido con ``quando`` è un segnale: il codice dice solo se è scattato,
+il giudizio resta all'agente (D17).
 """
 
 from __future__ import annotations
@@ -190,12 +191,19 @@ class Soglie(BaseModel):
 
 
 class Morbido(BaseModel):
-    """Domanda per l'agente: la risposta va nel dossier, non nel punteggio."""
+    """Domanda per l'agente: la risposta va nel dossier, non nel punteggio.
+
+    Senza ``quando`` vale per ogni immobile. Con ``quando`` è un **segnale** (D17): il codice
+    verifica le condizioni (tutte vere; un dato mancante non fa scattare il segnale) e scrive il
+    nome in ``segnali`` di ``data/punteggi.json``; l'agente deve rispondere alla domanda prima di
+    proporre l'immobile. Il punteggio e l'esito non cambiano.
+    """
 
     model_config = _BASE
 
     nome: str
     domanda: str
+    quando: list[Condizione] | None = Field(default=None, min_length=1)
 
 
 class Criteri(BaseModel):
