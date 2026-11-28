@@ -2,14 +2,14 @@
 
 Questo documento raccoglie le decisioni prese dopo la prima stesura (doc 1-8). **Dove c'è conflitto, vale quanto scritto qui.** I documenti precedenti restano come contesto; le sezioni superate hanno un rimando a questa pagina.
 
-Ultimo aggiornamento: 27/11/2026.
+Ultimo aggiornamento: 28/11/2026.
 
 ## Sintesi
 
 | # | Decisione | Sostituisce |
 |---|-----------|-------------|
 | D1 | Le email di avviso restano la fonte primaria | conferma |
-| D2 | GitHub come "server": workflow su GitHub Actions e dati in un repository privato | Cloud Scheduler + Cloud Run (doc 2 §2.5, doc 8 §8.2) |
+| D2 | GitHub come "server": workflow su GitHub Actions e dati in un repository privato (diviso in due da D12) | Cloud Scheduler + Cloud Run (doc 2 §2.5, doc 8 §8.2) |
 | D3 | L'LLM è Claude Code con il piano Pro: agente operatore e routine pianificate. Nessuna chiave API nelle automazioni | Agent SDK nel job orario (doc 2, 6, 8) |
 | D4 | I dati stanno in file versionati nel repository, separati per chi li scrive | Google Sheet come archivio (doc 2 §2.4) |
 | D5 | Telegram senza server: notifiche dal workflow, comandi letti al giro successivo | bot con webhook su Cloud Run (doc 8 §8.5) |
@@ -19,6 +19,7 @@ Ultimo aggiornamento: 27/11/2026.
 | D9 | Si parte con Immobiliare.it e Idealista | ordine dei parser (doc 6, fase 1 e 4) |
 | D10 | Costo obiettivo: 0 € oltre al piano Pro | stima di costo (doc 6) |
 | D11 | Le aste si tengono, come categoria separata con criteri propri | criterio `non_contiene: asta` dell'esempio (doc 5) |
+| D12 | Due repository: il codice, pubblico, e i dati dell'agente, privato, creato da un modello | repository unico di D2 |
 
 ## D1. Fonte primaria: le email di avviso
 
@@ -198,6 +199,24 @@ Ogni immobile ha il campo `categoria: mercato | asta`.
 - promemoria a 14, 7 e 2 giorni dal termine per le offerte, per le aste segnate come interessanti.
 
 **Fuori ambito:** presentare offerte, versare cauzioni, registrarsi ai portali dei gestori delle vendite telematiche.
+
+## D12. Codice pubblico, dati in un repository privato
+
+D2 prevedeva un solo repository privato. Si separano invece:
+
+| Repository | Visibilità | Contiene |
+|------------|-----------|----------|
+| `agente-trova-casa` (questo) | pubblico | codice, test, schemi, documentazione e il modello del repository dei dati (`src/agente_casa/modello/`) |
+| repository dei dati | privato | `data/`, `config/`, `decisioni.yaml`, `dossier/`, `bozze/`, `report/`, istruzioni dell'agente e prompt delle routine |
+
+- **Creazione:** `agente-casa inizializza <cartella> --codice <URL di questo repository>` copia il modello in una cartella vuota e non sovrascrive mai un file esistente.
+- **Collegamento:** `sync.yml` nel repository dei dati installa il pacchetto da questo repository alla versione scritta in `agente-casa.txt` (un tag, per esempio `v0.1.0`). Aggiornare il motore vuol dire cambiare quella riga.
+- **Contesto dell'agente:** il progetto Claude, le routine di Claude Code o un altro agente ricevono solo il repository dei dati. Le istruzioni sono nel suo `CLAUDE.md`, i prompt delle esecuzioni pianificate in `routine/`.
+- **Esecuzioni pianificate:** le routine in cloud di Claude Code girano anche a PC spento e sono la scelta principale. I task pianificati dell'app desktop girano solo con il PC acceso e restano una riserva. Un progetto Claude su claude.ai serve per consultare i dati, non per le esecuzioni pianificate.
+
+**Perché:** il codice non contiene dati personali (lo verifica `tests/test_privacy.py`), quindi può essere pubblico. Così `sync.yml` lo installa senza token, e il contesto dell'agente contiene dati e regole, non i parser.
+
+**Cosa si accetta:** il repository dei dati deve restare privato. I minuti gratis di Actions per `sync.yml` (D2) si contano su quel repository.
 
 ## Domande aperte
 
