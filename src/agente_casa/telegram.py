@@ -18,7 +18,7 @@ from __future__ import annotations
 import html
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, time
 from pathlib import Path
 from typing import Any, Protocol
@@ -80,7 +80,9 @@ class ClientTelegram:
         testo: str,
         pulsanti: list[tuple[str, str]] | None = None,
         silenzioso: bool = False,
+        azioni: list[tuple[str, str]] | None = None,
     ) -> None:
+        """``pulsanti``: link, uno per riga; ``azioni``: pulsanti di comando sulla prima riga."""
         dati: dict[str, Any] = {
             "chat_id": chat_id,
             "text": testo,
@@ -88,11 +90,29 @@ class ClientTelegram:
             "disable_web_page_preview": True,
             "disable_notification": silenzioso,
         }
-        if pulsanti:
-            dati["reply_markup"] = {
-                "inline_keyboard": [[{"text": t, "url": u}] for t, u in pulsanti]
-            }
+        righe = []
+        if azioni:
+            righe.append([{"text": t, "callback_data": d} for t, d in azioni])
+        righe.extend([{"text": t, "url": u}] for t, u in pulsanti or [])
+        if righe:
+            dati["reply_markup"] = {"inline_keyboard": righe}
         self._chiama("sendMessage", dati)
+
+    def aggiornamenti(self, dopo: int | None) -> list[dict]:
+        """Messaggi e pulsanti premuti dopo ``dopo`` (update_id). Chiedere da ``dopo + 1`` dice a
+        Telegram che i precedenti sono stati letti."""
+        dati: dict[str, Any] = {"timeout": 0, "allowed_updates": ["message", "callback_query"]}
+        if dopo is not None:
+            dati["offset"] = dopo + 1
+        return self._chiama("getUpdates", dati)
+
+    def rispondi_pulsante(self, id_query: str, testo: str) -> bool:
+        """Conferma un pulsante premuto. Dopo un po' Telegram la rifiuta: non è un errore."""
+        try:
+            self._chiama("answerCallbackQuery", {"callback_query_id": id_query, "text": testo})
+            return True
+        except ErroreTelegram:
+            return False
 
     def chat_recenti(self) -> list[dict]:
         """Chat che hanno scritto al bot di recente (per trovare il proprio ``chat_id``)."""
@@ -151,13 +171,17 @@ def registra(cartella: Path, righe: list[dict], ora: datetime, inviata: bool) ->
             f.write(json.dumps(voce, ensure_ascii=False) + "\n")
 
 
-def scegli(punteggi: dict, gia_notificate: set[str]) -> list[dict]:
-    """Immobili sopra la soglia di notifica, non scartati e non ancora notificati a quel prezzo."""
+def scegli(
+    punteggi: dict, gia_notificate: set[str], esclusi: set[str] | frozenset[str] = frozenset()
+) -> list[dict]:
+    """Immobili sopra la soglia di notifica, non scartati (dal punteggio o da te) e non ancora
+    notificati a quel prezzo."""
     return [
         r
         for r in punteggi.get("immobili", [])
         if "notifica" in r.get("sopra_soglia", [])
         and r["esito"] != "scartato"
+        and r["id"] not in esclusi
         and chiave(r) not in gia_notificate
     ]
 
@@ -170,6 +194,7 @@ def _euro(n: int | None) -> str:
 class Messaggio:
     testo: str
     pulsanti: list[tuple[str, str]]
+    azioni: list[tuple[str, str]] = field(default_factory=list)
 
 
 def messaggio(riga: dict, immobile: dict | None) -> Messaggio:
@@ -199,7 +224,11 @@ def messaggio(riga: dict, immobile: dict | None) -> Messaggio:
     for ins in (immobile or {}).get("inserzioni", []):
         if ins.get("online") and ins.get("url"):
             pulsanti.append((f"Apri su {ins['portale']}", ins["url"]))
-    return Messaggio("\n".join(righe), pulsanti[:3])
+    azioni = [
+        ("👍 Interessa", f"stato:interessante:{riga['id']}"),
+        ("👎 Scarta", f"stato:scartato:{riga['id']}"),
+    ]
+    return Messaggio("\n".join(righe), pulsanti[:3], azioni)
 
 
 def riepilogo_primo_giro(n: int) -> str:
@@ -237,23 +266,24 @@ def notifica(
     ora: datetime,
     invia: Any | None,
     silenzio_notturno: list[str] | None = None,
+    esclusi: set[str] | frozenset[str] = frozenset(),
 ) -> EsitoNotifiche:
     """Manda le novità sopra soglia e le registra; ``invia=None`` per una prova senza invii.
 
-    ``invia(testo, pulsanti, silenzioso)`` è la funzione di invio (di solito
+    ``invia(testo, pulsanti, silenzioso, azioni)`` è la funzione di invio (di solito
     ``ClientTelegram.invia`` con la chat già fissata). Ogni messaggio si registra subito dopo
     l'invio: se Telegram fallisce a metà, il giro successivo riparte da quelli mancanti.
     """
     registro = leggi_registro(dati)
     primo = registro is None
-    candidati = scegli(punteggi, registro or set())
+    candidati = scegli(punteggi, registro or set(), esclusi)
     silenzioso = in_silenzio(ora, silenzio_notturno)
     esito = EsitoNotifiche(inviate=[], registrate_senza_invio=[], primo_giro=primo)
     prova = invia is None
 
     if primo:
         if not prova:
-            invia(riepilogo_primo_giro(len(candidati)), [], silenzioso)
+            invia(riepilogo_primo_giro(len(candidati)), [], silenzioso, [])
             registra(dati, candidati, ora, inviata=False)
             (dati / FILE_REGISTRO).touch()
         esito.registrate_senza_invio = [r["id"] for r in candidati]
@@ -263,14 +293,16 @@ def notifica(
     for riga in da_inviare:
         m = messaggio(riga, _immobile(dati, riga["id"]))
         if prova:
-            print(m.testo + "".join(f"\n  [{t}] {u}" for t, u in m.pulsanti) + "\n")
+            azioni = " ".join(f"[{t}]" for t, _ in m.azioni)
+            link = "".join(f"\n  [{t}] {u}" for t, u in m.pulsanti)
+            print(f"{m.testo}\n  {azioni}{link}\n")
         else:
-            invia(m.testo, m.pulsanti, silenzioso)
+            invia(m.testo, m.pulsanti, silenzioso, m.azioni)
             registra(dati, [riga], ora, inviata=True)
         esito.inviate.append(riga["id"])
     if resto:
         if not prova:
-            invia(oltre_il_massimo(len(resto)), [], silenzioso)
+            invia(oltre_il_massimo(len(resto)), [], silenzioso, [])
             registra(dati, resto, ora, inviata=False)
         esito.registrate_senza_invio = [r["id"] for r in resto]
     return esito

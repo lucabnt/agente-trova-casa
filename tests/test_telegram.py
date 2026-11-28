@@ -129,7 +129,7 @@ def test_messaggio():
 def test_primo_giro_registra_senza_inviare_poi_solo_le_novita(tmp_path):
     inviati = []
 
-    def invia(testo, pulsanti, silenzioso):
+    def invia(testo, pulsanti, silenzioso, azioni):
         inviati.append(testo)
 
     punteggi = {"immobili": [riga("idealista:1"), riga("idealista:2")]}
@@ -154,12 +154,13 @@ def test_massimo_per_giro(tmp_path):
     (tmp_path / telegram.FILE_REGISTRO).touch()
     inviati = []
     punteggi = {"immobili": [riga(f"idealista:{i}") for i in range(13)]}
-    esito = telegram.notifica(tmp_path, punteggi, ORA, lambda t, p, s: inviati.append(t))
+    esito = telegram.notifica(tmp_path, punteggi, ORA, lambda t, p, s, a: inviati.append(t))
     assert len(esito.inviate) == telegram.MASSIMO_PER_GIRO
     assert len(esito.registrate_senza_invio) == 3
     assert "altri 3 immobili" in inviati[-1]
     assert (
-        telegram.notifica(tmp_path, punteggi, ORA, lambda t, p, s: inviati.append(t)).inviate == []
+        telegram.notifica(tmp_path, punteggi, ORA, lambda t, p, s, a: inviati.append(t)).inviate
+        == []
     )
 
 
@@ -210,7 +211,11 @@ def test_cli_prova_trova_la_chat(tmp_path, monkeypatch, capsys):
 
 def test_workflow_telegram_facoltativo():
     sync = yaml.safe_load((RADICE / ".github/workflows/sync.yml").read_text(encoding="utf-8"))
-    passo = next(p for p in sync["jobs"]["sync"]["steps"] if "Telegram" in p.get("name", ""))
+    passo = next(
+        p
+        for p in sync["jobs"]["sync"]["steps"]
+        if p.get("name", "").startswith("Notifiche Telegram")
+    )
     assert passo["continue-on-error"] is True
     assert "agente-casa notifica" in passo["run"]
     notify = yaml.safe_load((RADICE / ".github/workflows/notify.yml").read_text(encoding="utf-8"))

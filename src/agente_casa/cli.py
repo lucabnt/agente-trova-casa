@@ -346,7 +346,7 @@ def _telegram_prova(args: argparse.Namespace) -> int:
 def _notifica(args: argparse.Namespace) -> int:
     from datetime import UTC, datetime
 
-    from agente_casa import telegram
+    from agente_casa import comandi, telegram
     from agente_casa.criteri import ErroreCriteri, carica
 
     dati = Path(args.dati)
@@ -372,11 +372,16 @@ def _notifica(args: argparse.Namespace) -> int:
             return 0
         client = telegram.ClientTelegram(conf["TELEGRAM_BOT_TOKEN"])
 
-        def invia(testo, pulsanti, silenzioso):
-            client.invia(conf["TELEGRAM_CHAT_ID"], testo, pulsanti, silenzioso)
+        def invia(testo, pulsanti, silenzioso, azioni):
+            client.invia(conf["TELEGRAM_CHAT_ID"], testo, pulsanti, silenzioso, azioni)
 
+    # Gli immobili che hai scartato (in decisioni.yaml o con 👎 / /scarta) non si notificano più.
+    stati = comandi.stati_effettivi(
+        comandi.leggi_decisioni(Path(args.decisioni)), comandi.leggi_comandi(dati)
+    )
+    esclusi = {k for k, v in stati.items() if v == "scartato"}
     try:
-        esito = telegram.notifica(dati, punteggi, datetime.now(UTC), invia, silenzio)
+        esito = telegram.notifica(dati, punteggi, datetime.now(UTC), invia, silenzio, esclusi)
     except telegram.ErroreTelegram as e:
         print(f"errore: {e}", file=sys.stderr)
         return 1
@@ -391,6 +396,39 @@ def _notifica(args: argparse.Namespace) -> int:
             f"Notifiche {verbo}: {len(esito.inviate)}; solo registrate: "
             f"{len(esito.registrate_senza_invio)}"
         )
+    return 0
+
+
+def _comandi(args: argparse.Namespace) -> int:
+    from agente_casa import comandi, telegram
+
+    conf = telegram.configurazione(Path(args.env))
+    if conf is None or not conf["TELEGRAM_CHAT_ID"]:
+        print(_NON_CONFIGURATO)
+        return 0
+    dati = Path(args.dati)
+    client = telegram.ClientTelegram(conf["TELEGRAM_BOT_TOKEN"])
+    try:
+        aggiornamenti = client.aggiornamenti(comandi.ultimo_update(dati))
+        esito = comandi.interpreta(aggiornamenti, conf["TELEGRAM_CHAT_ID"], comandi.indice_id(dati))
+        if args.prova:
+            for c in esito.comandi:
+                print(json.dumps(c.riga(), ensure_ascii=False))
+            print(f"Prova: {len(esito.comandi)} comandi, nulla registrato né confermato.")
+            return 0
+        # Prima si registra, poi si conferma a Telegram: un comando non va mai perso.
+        comandi.registra(dati, esito.comandi)
+        if esito.ultimo_update_id is not None:
+            comandi.salva_ultimo_update(dati, esito.ultimo_update_id)
+            client.aggiornamenti(esito.ultimo_update_id)  # segna come letti
+        for id_query, testo in esito.callback:
+            client.rispondi_pulsante(id_query, testo)
+        if esito.risposte:
+            client.invia(conf["TELEGRAM_CHAT_ID"], "\n".join(esito.risposte), silenzioso=True)
+    except telegram.ErroreTelegram as e:
+        print(f"errore: {e}", file=sys.stderr)
+        return 1
+    print(f"Comandi registrati: {len(esito.comandi)}; ignorati da altre chat: {esito.ignorati}")
     return 0
 
 
@@ -533,7 +571,17 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--prova", action="store_true", help="mostra i messaggi senza inviarli né registrarli"
     )
+    p.add_argument("--decisioni", default="decisioni.yaml", help="file delle tue decisioni")
     p.set_defaults(func=_notifica)
+
+    p = sub.add_parser(
+        "comandi",
+        help="legge i comandi e i pulsanti da Telegram e li registra in data/comandi.jsonl",
+    )
+    p.add_argument("--dati", default="data", help="cartella dei dati")
+    p.add_argument("--env", default=".env", help="file con le credenziali Telegram")
+    p.add_argument("--prova", action="store_true", help="mostra i comandi senza registrarli")
+    p.set_defaults(func=_comandi)
 
     p = sub.add_parser(
         "notifica-file", help="manda su Telegram il riassunto di dossier o report (facoltativo)"
