@@ -21,6 +21,20 @@ def test_parse_suggerimenti_lista_vuota(capsys):
     assert json.loads(capsys.readouterr().out) == []
 
 
+def test_consolida(tmp_path, capsys):
+    esempio = next((FIXTURES / "idealista").glob("*-riepilogo-novita-consiglio.eml"))
+    dati = tmp_path / "data"
+    assert main(["consolida", str(esempio), "--dati", str(dati), "--unioni", "5"]) == 0
+    assert "Email lette: 1 (già elaborate: 0)" in capsys.readouterr().out
+    assert (dati / "indice.json").exists()
+    assert main(["consolida", str(esempio), "--dati", str(dati)]) == 0
+    assert "Email lette: 1 (già elaborate: 1)" in capsys.readouterr().out
+
+
+def test_consolida_senza_sorgente(capsys):
+    assert main(["consolida"]) == 2
+
+
 def test_copertura(tmp_path, capsys):
     uscita = tmp_path / "copertura.md"
     esempio = next((FIXTURES / "idealista").glob("*-riepilogo-novita-consiglio.eml"))

@@ -6,6 +6,9 @@ campioni/grezzi/
 !tests/fixtures/**/*.eml
 *.zip
 
+# Dati ricavati dalle email: si committano solo con sync.yml e repository privato (D2, D4)
+/data/
+
 # Segreti locali
 .env
 *.token.json

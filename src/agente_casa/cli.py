@@ -126,6 +126,66 @@ def _copertura(args: argparse.Namespace) -> int:
     return 0
 
 
+def _consolida(args: argparse.Namespace) -> int:
+    from collections import Counter
+
+    from agente_casa import archivio
+    from agente_casa.consolida import Consolidatore
+    from agente_casa.parsers import elabora
+    from agente_casa.parsers.base import data_ricezione
+
+    if bool(args.sorgente) == bool(args.gmail):
+        print("errore: indica un file .mbox/.eml oppure --gmail", file=sys.stderr)
+        return 2
+    if args.gmail:
+        from agente_casa import gmail
+
+        try:
+            client = gmail.ClientGmail(gmail.sessione(gmail.configurazione(Path(args.env))))
+            coppie = list(client.leggi(args.etichetta, args.massimo))
+        except gmail.ErroreGmail as e:
+            print(f"errore: {e}", file=sys.stderr)
+            return 1
+    else:
+        from agente_casa.sorgenti import leggi_email
+
+        coppie = list(leggi_email(Path(args.sorgente)))
+
+    # Ordine cronologico: stesse email, stesso risultato.
+    coppie.sort(key=lambda c: (data_ricezione(c[1]), c[0]))
+    cartella = Path(args.dati)
+    con = Consolidatore(archivio.carica(cartella))
+    prima = set(con.stato.immobili)
+    for rif, msg in coppie:
+        con.elabora(elabora(msg, rif), msg)
+    conteggi = Counter(con.stato.conteggi)
+    cambi = archivio.salva(cartella, con.stato)
+
+    immobili = con.stato.immobili
+    print(f"Dati in {cartella}")
+    print(f"Email lette: {len(coppie)} (già elaborate: {conteggi['email già elaborate']})")
+    print(f"Immobili: {len(immobili)} (nuovi: {len(set(immobili) - prima)})")
+    for chiave, n in sorted(conteggi.items()):
+        if chiave.startswith(("inserzioni", "evento")):
+            print(f"  {chiave}: {n}")
+    print("File cambiati: " + ", ".join(f"{k} {v}" for k, v in sorted(cambi.items())))
+
+    if args.unioni:
+        unioni = [imm for imm in immobili.values() if len(imm.inserzioni) > 1]
+        print(f"\nImmobili con più inserzioni: {len(unioni)}")
+        for imm in sorted(unioni, key=lambda i: i.id)[: args.unioni]:
+            print(
+                f"- {imm.id} · {imm.comune.valore} · {imm.tipologia.valore} · "
+                f"{imm.mq.valore} m² · {imm.prezzo.valore} €"
+            )
+            for ins in imm.inserzioni:
+                print(
+                    f"    {ins.unita_per.value:<10} {ins.id} · {ins.agenzia or '-'} · "
+                    f"{ins.prezzo} € · {ins.prima_vista.date()}"
+                )
+    return 0
+
+
 def _gmail_token(args: argparse.Namespace) -> int:
     from agente_casa.gmail import ErroreGmail, ottieni_refresh_token, scrivi_env
 
@@ -209,6 +269,21 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--uscita", help="file in cui scrivere il report (default: a video)")
     p.add_argument("--max-righe", type=int, default=200, help="righe massime per elenco")
     p.set_defaults(func=_copertura)
+
+    p = sub.add_parser(
+        "consolida",
+        help="unisce gli annunci in immobili e aggiorna data/ (storico prezzi, eventi, indice)",
+    )
+    p.add_argument("sorgente", nargs="?", help="file .mbox o .eml")
+    p.add_argument("--gmail", action="store_true", help="legge da Gmail invece che da un file")
+    p.add_argument("--etichetta", default="casa/avvisi", help="etichetta Gmail (con --gmail)")
+    p.add_argument("--massimo", type=int, default=500, help="email massime da Gmail")
+    p.add_argument("--env", default=".env", help="file con le credenziali Gmail")
+    p.add_argument("--dati", default="data", help="cartella dei dati")
+    p.add_argument(
+        "--unioni", type=int, default=0, help="mostra fino a N immobili con più inserzioni"
+    )
+    p.set_defaults(func=_consolida)
 
     p = sub.add_parser(
         "gmail-token",

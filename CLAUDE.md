@@ -32,6 +32,8 @@ La documentazione di progetto è in `docs/`.
 - `src/agente_casa/parsers/`: un modulo per portale, registrato in `parsers/__init__.py`.
   Per aggiungere un portale: nuovo modulo + `tests/fixtures/<portale>/` con i golden test.
 - `src/agente_casa/sanifica.py`: da mbox/eml a esempi ripuliti.
+- `src/agente_casa/doppioni.py`, `consolida.py`, `archivio.py`: da annunci a immobili in `data/`
+  (regole sui doppioni, storico prezzi, eventi, indice). Rielaborare le stesse email non cambia nulla.
 - `tests/fixtures/<portale>/*.eml` + `*.expected.json`: golden test.
 
 ## Comandi
@@ -42,6 +44,7 @@ uv run pytest
 uv run ruff check . ; uv run ruff format --check .
 uv run agente-casa parse <file.mbox|.eml>
 uv run agente-casa copertura <file.mbox>
+uv run agente-casa consolida <file.mbox> --dati data --unioni 20   # oppure --gmail
 uv run agente-casa gmail-token --client <client_oauth.json>   # consenso una tantum, scrive .env
 uv run agente-casa gmail-prova --massimo 50                    # sola lettura da casa/avvisi
 ```
