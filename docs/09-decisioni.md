@@ -22,6 +22,7 @@ Ultimo aggiornamento: 28/11/2026.
 | D12 | Un repository pubblico, che ogni utente copia in privato e dà al proprio agente come contesto | repository privato unico di D2 |
 | D13 | Punteggio solo a regole, nel workflow; i criteri morbidi diventano domande per l'agente | criteri morbidi valutati dall'LLM nel punteggio (doc 5 §5.1) |
 | D14 | Notifiche Telegram facoltative, solo alla chat dell'utente, una per immobile e prezzo; i comandi da Telegram dopo | pulsanti di azione letti da `sync.yml` (D5) |
+| D15 | Comandi da Telegram in `data/comandi.jsonl`; l'agente li riporta in `decisioni.yaml` | aggiornamento dello stato da Telegram (D5, D6) |
 
 ## D1. Fonte primaria: le email di avviso
 
@@ -295,8 +296,30 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   due volte;
 - i messaggi passano dai server di Telegram: contengono dati degli annunci, non dell'utente.
 
-**Rimandato:** i comandi da Telegram (👍, `/scarta <id>`). Il codice non può scrivere
-`decisioni.yaml`, quindi andranno in un file a parte che l'agente propone di riportare.
+**Comandi da Telegram:** vedi D15.
+
+## D15. Comandi da Telegram
+
+- **Pulsanti:** ogni notifica ha 👍 Interessa e 👎 Scarta.
+- **Comandi:** `/interessa`, `/scarta [motivo]`, `/davisitare`, `/contattato`, `/visitato`,
+  `/nota <testo>`, seguiti dall'id dell'immobile (`idealista:123`, `idealista_123`, o solo il
+  numero se non è ambiguo; vale anche l'id di un'inserzione unita), più `/aiuto`.
+- **Lettura:** `agente-casa comandi` in `sync.yml`, prima del punteggio e delle notifiche, con
+  `getUpdates` dall'ultimo `update_id` letto (`data/telegram.json`). Ritardo massimo: un giro, circa
+  un'ora. La conferma arriva come messaggio silenzioso; quella sul pulsante, se Telegram la rifiuta
+  perché è passato troppo tempo, si salta.
+- **Registro:** `data/comandi.jsonl`, solo aggiunte, senza doppioni per `update_id`. Prima si
+  registra e poi si conferma a Telegram, quindi un comando non si perde.
+- **Sicurezza:** si accettano solo messaggi dalla chat `TELEGRAM_CHAT_ID`; gli altri si contano e
+  si ignorano senza registrarne il contenuto.
+- **`decisioni.yaml`:** il codice non lo scrive (regola 5). L'agente, a ogni routine, riporta i
+  comandi successivi all'`aggiornato_il` di ogni immobile: il comando è una richiesta esplicita
+  dell'utente. Nel frattempo `stati_effettivi` unisce i due file, e uno scarto ferma subito le
+  notifiche di quell'immobile.
+
+**Cosa si accetta:** un ritardo fino a un'ora tra il comando e la conferma (un workflow più frequente
+costerebbe troppi minuti di Actions, D2); se l'utente modifica a mano `decisioni.yaml` con una data
+senza ora, un comando dello stesso giorno può prevalere.
 
 ## Domande aperte
 

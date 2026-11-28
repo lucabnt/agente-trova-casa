@@ -2,7 +2,7 @@
 # all'agente di farlo).
 #
 # Stato e note sugli immobili. È tuo: il workflow non lo tocca mai, e l'agente lo modifica
-# solo quando glielo chiedi esplicitamente.
+# solo quando glielo chiedi, a voce o con i comandi da Telegram (👍, 👎, /scarta…).
 #
 # Chiave: l'ID dell'immobile come in data/indice.json (per esempio "idealista:12345678").
 # stato: nuovo | interessante | da_visitare | contattato | visitato | scartato

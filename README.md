@@ -60,6 +60,13 @@ Al primo giro arriva un solo messaggio di riepilogo; poi solo le novità, una vo
 prezzo (un ribasso lo fa tornare). Per vedere i messaggi senza inviarli:
 `uv run agente-casa notifica --prova`.
 
+Ogni notifica ha i pulsanti 👍 Interessa e 👎 Scarta; al bot puoi anche scrivere `/scarta <id>
+[motivo]`, `/interessa <id>`, `/davisitare <id>`, `/contattato <id>`, `/visitato <id>`,
+`/nota <id> <testo>` e `/aiuto`. L'id è quello in fondo alla notifica. I comandi si leggono a ogni
+giro orario, quindi la conferma arriva entro circa un'ora; un immobile scartato non viene più
+notificato da subito, e alla routine successiva l'agente riporta il comando in `decisioni.yaml`.
+Il bot accetta comandi solo dalla tua chat.
+
 **Aggiornamenti.** Nella copia privata, `git pull upstream main` porta le novità del codice. Non
 ci sono conflitti con i tuoi file, perché il repository pubblico non contiene `data/`, `dossier/`,
 `bozze/`, `report/`, `config/*.yaml`, `config/preferenze.md` né `decisioni.yaml`.

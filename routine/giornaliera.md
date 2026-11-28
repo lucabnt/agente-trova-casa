@@ -2,6 +2,8 @@
 
 Segui le istruzioni di `CLAUDE.md` in questo repository.
 
+0. Se `data/comandi.jsonl` ha comandi non ancora riportati, riportali in `decisioni.yaml` come
+   spiegato in `AGENTS.md` ("Comandi da Telegram") e fai un commit a parte.
 1. Leggi `report/` e trova l'ultimo riepilogo: le novità da guardare sono gli eventi in
    `data/eventi/` successivi alla sua ora. Se non c'è nessun riepilogo, guarda le ultime 24 ore.
 2. Se `data/indice.json` ha `generato_il` più vecchio di 6 ore, scrivilo in cima al riepilogo:

@@ -29,7 +29,8 @@ Ci sono due ruoli, con regole diverse:
    contatto ad agenzie o ad altre persone. Le bozze si scrivono su file; l'invio lo fa l'utente
    dai suoi canali (D6). L'unica eccezione sono le notifiche Telegram facoltative, e solo verso la
    chat dell'utente configurata in `TELEGRAM_CHAT_ID` (D14).
-5. **`decisioni.yaml` non va mai toccato dal codice.** È dell'utente: si legge, non si scrive.
+5. **`decisioni.yaml` non va mai toccato dal codice.** È dell'utente: si legge, non si scrive. I
+   comandi da Telegram vanno in `data/comandi.jsonl` e li riporta l'agente (D15).
 
 ## Convenzioni dei dati (D4)
 
@@ -51,6 +52,8 @@ Ci sono due ruoli, con regole diverse:
 - `tests/fixtures/<portale>/*.eml` + `*.expected.json`: golden test.
 - `src/agente_casa/telegram.py`: notifiche facoltative (D14), con registro in
   `data/notifiche.jsonl`; `notify.yml` manda i riassunti di dossier e report.
+- `src/agente_casa/comandi.py`: comandi e pulsanti da Telegram in `data/comandi.jsonl` e stato
+  effettivo (`decisioni.yaml` più i comandi non ancora riportati), D15.
 - `src/agente_casa/criteri.py`, `punteggio.py`: linguaggio dei criteri (validato, schema in
   `schemas/criteri.schema.json`) e punteggio a regole in `data/punteggi.json` (D13).
 - `AGENTS.md`, `routine/`, `decisioni.example.yaml`, `config/*.example.yaml`: per l'agente e per
@@ -73,6 +76,7 @@ uv run agente-casa inizializza                                 # config/ dagli e
 uv run agente-casa punteggio --dati <cartella> --mostra 20      # oppure --controlla
 uv run agente-casa telegram-prova                              # trova la chat, scrive .env
 uv run agente-casa notifica --dati <cartella> --prova          # messaggi senza inviarli
+uv run agente-casa comandi --dati <cartella> --prova           # comandi da Telegram, senza registrarli
 ```
 
 Gmail (`src/agente_casa/gmail.py`): solo richieste GET, nessun invio e nessuna modifica alle

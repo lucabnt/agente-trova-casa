@@ -30,6 +30,7 @@ Per lavorare sul codice (parser, consolidamento) valgono invece le regole di svi
 | `config/preferenze.md` | preferenze dell'utente scritte a parole: usale nei dossier |
 | `config/ricerche.yaml` | le ricerche salvate sui portali |
 | `decisioni.yaml` | stato e note dell'utente su ogni immobile |
+| `data/comandi.jsonl` | comandi dati da Telegram, da riportare in `decisioni.yaml` (vedi sotto) |
 | `dossier/`, `report/` | quello che hai già scritto: rileggilo prima di ripeterti |
 
 **Schede degli immobili.** L'ID canonico è `<portale>:<id_annuncio>`, e nel nome del file il `:`
@@ -62,7 +63,20 @@ bassa), `non_online`, `riattivato`, `nuove_foto`, `errore` (email che il parser 
 | `report/AAAA-MM-GG.md` | riepilogo di un giro |
 | `report/settimana-AAAA-Wnn.md` | report settimanale |
 
-`decisioni.yaml` lo modifichi solo quando l'utente te lo chiede esplicitamente. Le modifiche a
+**Comandi da Telegram.** `data/comandi.jsonl` contiene i comandi che l'utente ha dato da
+Telegram (👍, 👎, `/scarta`, `/nota`…): ognuno è una richiesta esplicita di modificare
+`decisioni.yaml`. A ogni routine riportali così:
+- per ogni comando con `data` successiva all'`aggiornato_il` dell'immobile in `decisioni.yaml`
+  (o per un immobile che non c'è ancora): `tipo: stato` imposta `stato`; `tipo: nota` aggiunge il
+  testo a `nota`, con la data davanti; un `nota` dentro un comando di stato (il motivo di uno
+  scarto) si aggiunge allo stesso modo;
+- imposta `aggiornato_il` alla `data` del comando, con l'ora (così lo stesso comando non si
+  riapplica);
+- se `decisioni.yaml` non esiste, crealo da `decisioni.example.yaml`;
+- fai commit con il messaggio `Decisioni da Telegram`. Non modificare mai `data/comandi.jsonl`.
+
+`decisioni.yaml` lo modifichi solo per riportare i comandi da Telegram o quando l'utente te lo
+chiede esplicitamente. Le modifiche a
 `config/` le proponi con una pull request, spiegando il perché; non le applichi da solo.
 Quando l'utente ti chiede di cambiare un criterio ("da ora il balcone è obbligatorio"):
 1. modifica una copia di `config/` in una cartella temporanea;

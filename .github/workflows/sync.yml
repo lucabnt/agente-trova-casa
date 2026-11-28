@@ -70,6 +70,16 @@ jobs:
           fi
           uv run --locked agente-casa consolida --gmail "${filtro[@]}" --dati data
 
+      - name: Comandi da Telegram (facoltativi)
+        if: steps.segreti.outputs.pronto == 'true'
+        # 👍 / 👎 e /scarta, /interessa…: vanno in data/comandi.jsonl prima delle notifiche, così
+        # un immobile scartato non torna (D15). Senza segreti Telegram il passo non fa nulla.
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: uv run --locked agente-casa comandi --dati data
+
       - name: Punteggio a regole
         if: steps.segreti.outputs.pronto == 'true'
         # Senza config/criteri.yaml il comando avvisa e non scrive nulla.
