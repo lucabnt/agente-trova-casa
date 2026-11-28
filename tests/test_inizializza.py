@@ -19,6 +19,11 @@ RADICE = Path(__file__).parent.parent
 CODICE = "https://github.com/esempio/agente-trova-casa"
 
 
+def contenuto(dati: bytes) -> str:
+    """Contenuto con a capo LF: il confronto non dipende da come git ha estratto i file."""
+    return dati.decode("utf-8").replace("\r\n", "\n")
+
+
 def test_modello_completo():
     file = set(file_del_modello())
     attesi = {
@@ -45,8 +50,8 @@ def test_modello_completo():
 @pytest.mark.parametrize("nome", ["criteri", "criteri-aste", "ricerche"])
 def test_config_uguale_agli_esempi(nome):
     """Il modello parte dagli esempi documentati in config/: se ne cambia uno, va cambiato l'altro."""
-    esempio = (RADICE / "config" / f"{nome}.example.yaml").read_text(encoding="utf-8")
-    assert file_del_modello()[f"config/{nome}.yaml"].decode() == esempio.replace("\r\n", "\n")
+    esempio = (RADICE / "config" / f"{nome}.example.yaml").read_bytes()
+    assert contenuto(file_del_modello()[f"config/{nome}.yaml"]) == contenuto(esempio)
 
 
 def test_yaml_validi():
@@ -56,7 +61,7 @@ def test_yaml_validi():
 
 
 def test_sync_legge_la_versione_e_non_scrive_altro_che_data():
-    sync = file_del_modello()[".github/workflows/sync.yml"].decode()
+    sync = contenuto(file_del_modello()[".github/workflows/sync.yml"])
     flusso = yaml.safe_load(sync)
     assert flusso["permissions"] == {"contents": "write"}
     assert FILE_MOTORE in sync
@@ -66,7 +71,7 @@ def test_sync_legge_la_versione_e_non_scrive_altro_che_data():
 
 
 def test_gitignore_non_esclude_i_dati():
-    righe = file_del_modello()[".gitignore"].decode().split()
+    righe = contenuto(file_del_modello()[".gitignore"]).split()
     assert ".env" in righe
     assert not any(r.strip("/") == "data" for r in righe)
 

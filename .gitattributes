@@ -1,2 +1,6 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Il modello del repository dei dati si copia così com'è: sempre LF, anche su Windows (D12)
+src/agente_casa/modello/** text eol=lf
+config/*.yaml text eol=lf
