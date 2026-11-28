@@ -13,7 +13,9 @@ Cosa toglie:
 - i segmenti lunghi dei percorsi (token), tranne sugli host delle immagini degli annunci;
 - i link di tracciamento di Immobiliare.it, sostituiti da segnaposto numerati: lo stesso link
   originale dà lo stesso segnaposto, così si conserva il raggruppamento per annuncio;
-- i pixel di tracciamento.
+- i pixel di tracciamento;
+- i nomi delle ricerche salvate, che di solito dicono zona e budget ("Centro 250k"): diventano
+  ``Ricerca A``, ``Ricerca B``….
 """
 
 from __future__ import annotations
@@ -200,20 +202,73 @@ class EmailNonSanificabile(ValueError):
     pass
 
 
-def sanifica_messaggio(msg: Message, nomi_extra: Iterable[str] = ()) -> EmailMessage:
-    """Restituisce un nuovo messaggio con la sola parte HTML ripulita e le intestazioni minime."""
+RE_RICERCA_SEGNAPOSTO = re.compile(r"^Ricerca [A-Z]{1,2}$")
+"""Forma dei nomi di ricerca negli esempi: i nomi veri dicono zona e budget dell'utente."""
+
+
+def _lettere(n: int) -> str:
+    """0 → A, 25 → Z, 26 → AA."""
+    return chr(65 + n) if n < 26 else _lettere(n // 26 - 1) + chr(65 + n % 26)
+
+
+@dataclass
+class Ricerche:
+    """Segnaposto stabili per i nomi delle ricerche salvate, condivisi da un lotto di email:
+    la stessa ricerca diventa sempre la stessa ``Ricerca A``."""
+
+    mappa: dict[str, str] = field(default_factory=dict)
+
+    def segnaposto(self, nome: str) -> str:
+        if RE_RICERCA_SEGNAPOSTO.match(nome):
+            return nome
+        chiave = " ".join(nome.split()).lower()
+        if chiave not in self.mappa:
+            self.mappa[chiave] = f"Ricerca {_lettere(len(self.mappa))}"
+        return self.mappa[chiave]
+
+
+def nomi_ricerche(msg: Message) -> list[str]:
+    """Nomi delle ricerche salvate citati nell'email, letti dai parser (oggetto e annunci)."""
+    from agente_casa.parsers import elabora  # import qui: i parser non dipendono dal sanificatore
+
+    esito = elabora(msg, "sanifica")
+    nomi = {a.ricerca for a in esito.annunci if a.ricerca}
+    if esito.tipo and esito.tipo.ricerca:
+        nomi.add(esito.tipo.ricerca)
+    return sorted((n for n in nomi if n.strip()), key=len, reverse=True)
+
+
+def sostituisci_ricerche(testo: str, nomi: Iterable[str], ricerche: Ricerche) -> str:
+    for nome in nomi:
+        # Gli spazi possono diventare a capo (oggetti piegati, HTML spezzato).
+        modello = r"\s+".join(re.escape(p) for p in nome.split())
+        testo = re.sub(modello, ricerche.segnaposto(nome), testo, flags=re.I)
+    return testo
+
+
+def sanifica_messaggio(
+    msg: Message, nomi_extra: Iterable[str] = (), ricerche: Ricerche | None = None
+) -> EmailMessage:
+    """Restituisce un nuovo messaggio con la sola parte HTML ripulita e le intestazioni minime.
+
+    I nomi delle ricerche salvate (es. "Centro 250k") diventano ``Ricerca A``, ``Ricerca B``…:
+    passa lo stesso ``ricerche`` a tutte le email di un lotto per avere segnaposto coerenti.
+    """
     html = _parte_html(msg)
     if html is None:
         raise EmailNonSanificabile("l'email non ha una parte HTML")
     mittente = parseaddr(msg.get("From", ""))[1].lower()
     if mittente not in MITTENTI_CONSENTITI:
         raise EmailNonSanificabile(f"mittente non riconosciuto: dominio {mittente.split('@')[-1]}")
+    ricerche = ricerche if ricerche is not None else Ricerche()
+    nomi_r = nomi_ricerche(msg)
     nomi = [*_nomi_dal_messaggio(msg), *nomi_extra]
-    pulito = _spezza_righe_lunghe(sanifica_html(html, nomi))
+    pulito = _spezza_righe_lunghe(sostituisci_ricerche(sanifica_html(html, nomi), nomi_r, ricerche))
 
     nuovo = EmailMessage(policy=email.policy.default.clone(utf8=True))
     nuovo["From"] = mittente
-    nuovo["Subject"] = sanifica_html(str(msg.get("Subject", "")), nomi)
+    oggetto = " ".join(str(msg.get("Subject", "")).split())
+    nuovo["Subject"] = sostituisci_ricerche(sanifica_html(oggetto, nomi), nomi_r, ricerche)
     nuovo["Date"] = msg.get("Date", "")
     nuovo.set_content(pulito, subtype="html", charset="utf-8", cte="8bit")
     return nuovo

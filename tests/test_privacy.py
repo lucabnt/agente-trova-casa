@@ -28,3 +28,23 @@ DATI = carica_dati_personali(RADICE)
 def test_esempio_senza_dati_personali(percorso):
     testo = percorso.read_text(encoding="utf-8")
     assert problemi(testo, DATI) == []
+
+
+ESEMPI_EML = sorted(FIXTURES.rglob("*.eml")) if FIXTURES.exists() else []
+
+
+@pytest.mark.parametrize("percorso", ESEMPI_EML, ids=lambda p: str(p.relative_to(FIXTURES)))
+def test_nomi_delle_ricerche_sono_segnaposto(percorso):
+    """I nomi delle ricerche salvate dicono zona e budget: negli esempi solo "Ricerca A", "B"…"""
+    import email
+    import email.policy
+
+    from agente_casa.parsers import elabora
+    from agente_casa.sanifica import RE_RICERCA_SEGNAPOSTO
+
+    msg = email.message_from_bytes(percorso.read_bytes(), policy=email.policy.default)
+    esito = elabora(msg, percorso.name)
+    nomi = {a.ricerca for a in esito.annunci if a.ricerca}
+    if esito.tipo and esito.tipo.ricerca:
+        nomi.add(esito.tipo.ricerca)
+    assert all(RE_RICERCA_SEGNAPOSTO.match(n) for n in nomi), sorted(nomi)

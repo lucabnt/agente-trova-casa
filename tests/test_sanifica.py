@@ -7,7 +7,13 @@ from email.message import EmailMessage
 import pytest
 
 from agente_casa.privacy import problemi
-from agente_casa.sanifica import NOME_SEGNAPOSTO, sanifica_html, sanifica_messaggio
+from agente_casa.sanifica import (
+    NOME_SEGNAPOSTO,
+    Ricerche,
+    sanifica_html,
+    sanifica_messaggio,
+    sostituisci_ricerche,
+)
 
 HTML = """<html><body>
 <!-- saludo al usuario -->
@@ -53,7 +59,8 @@ def test_nessun_dato_personale():
 def test_intestazioni_minime():
     msg = email.message_from_string(_pulito(), policy=email.policy.default)
     assert msg["From"] == "nonrispondere@idealista.it"
-    assert msg["Subject"] == "Nuovo bilocale per la tua ricerca: Arlo!"
+    # Il nome della ricerca (dice zona e budget) diventa un segnaposto.
+    assert msg["Subject"] == "Nuovo bilocale per la tua ricerca: Ricerca A!"
     assert msg["To"] is None
     assert msg["List-Unsubscribe"] is None
     assert msg.get_content_type() == "text/html"
@@ -106,3 +113,26 @@ def test_problemi_rileva_i_dati_personali():
     assert "dato personale dal file locale" in trovati
     assert any("intestazione non ammessa" in t for t in trovati)
     assert "link di tracciamento di Immobiliare.it" in problemi(HTML)
+
+
+def test_nomi_delle_ricerche_sostituiti_in_oggetto_e_corpo():
+    msg = _messaggio()
+    msg.replace_header("Subject", "Nuovo bilocale per la tua ricerca: Centro 250k!")
+    corpo = HTML.replace("<p>Scritto", "<b>Centro\n 250k</b><p>Scritto")
+    msg.get_payload()[1].set_content(corpo, subtype="html")
+    ricerche = Ricerche()
+    testo = sanifica_messaggio(msg, ricerche=ricerche).as_bytes().decode("utf-8")
+    assert "250k" not in testo and "Centro" not in testo
+    assert "per la tua ricerca: Ricerca A!" in testo and "<b>Ricerca A</b>" in testo
+    # Lo stesso lotto: la stessa ricerca ha lo stesso segnaposto, una nuova il successivo.
+    assert ricerche.segnaposto("centro  250K") == "Ricerca A"
+    assert ricerche.segnaposto("Lago 300k") == "Ricerca B"
+    assert ricerche.segnaposto("Ricerca B") == "Ricerca B"
+
+
+def test_sostituisci_ricerche_con_a_capo():
+    r = Ricerche()
+    assert sostituisci_ricerche("x Zona\n  1 y", ["Zona 1"], r) == "x Ricerca A y"
+    molte = Ricerche()
+    nomi = [molte.segnaposto(f"r{i}") for i in range(28)]
+    assert nomi[25:] == ["Ricerca Z", "Ricerca AA", "Ricerca AB"]

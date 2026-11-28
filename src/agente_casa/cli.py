@@ -35,17 +35,18 @@ def _sanifica(args: argparse.Namespace) -> int:
     from agente_casa.campioni import CASI, candidate, casi_scoperti, scegli
     from agente_casa.parsers import elabora
     from agente_casa.privacy import carica_dati_personali
-    from agente_casa.sanifica import sanifica_messaggio
+    from agente_casa.sanifica import Ricerche, sanifica_messaggio
     from agente_casa.sorgenti import leggi_email
 
     uscita = Path(args.uscita)
     dati_personali = carica_dati_personali(Path.cwd()) + list(args.nome)
+    ricerche = Ricerche()  # stessi segnaposto per tutto il lotto
     rifiutati = 0
     if not args.scegli:
         for i, (rif, msg) in enumerate(leggi_email(Path(args.sorgente))):
             esito = elabora(msg, rif)
             portale = esito.portale.value if esito.portale else "sconosciuto"
-            dati = sanifica_messaggio(msg, args.nome).as_bytes()
+            dati = sanifica_messaggio(msg, args.nome, ricerche).as_bytes()
             nome = f"{i:04d}-{esito.tipo.nome if esito.tipo else 'sconosciuto'}.eml"
             rifiutati += not _scrivi_esempio(dati, uscita / portale / nome, dati_personali)
         return 1 if rifiutati else 0
@@ -53,7 +54,7 @@ def _sanifica(args: argparse.Namespace) -> int:
     scelte = scegli(candidate(Path(args.sorgente)), massimo=args.massimo)
     indice = []
     for c in sorted(scelte, key=lambda c: (c.portale, c.nome_file)):
-        dati = sanifica_messaggio(c.msg, args.nome).as_bytes()
+        dati = sanifica_messaggio(c.msg, args.nome, ricerche).as_bytes()
         percorso = uscita / c.portale / f"{c.nome_file}.eml"
         if _scrivi_esempio(dati, percorso, dati_personali):
             casi = sorted(k for k in c.casi if k in CASI)
