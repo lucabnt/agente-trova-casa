@@ -6,8 +6,8 @@ campioni/grezzi/
 !tests/fixtures/**/*.eml
 *.zip
 
-# Dati ricavati dalle email: si committano solo con sync.yml e repository privato (D2, D4)
-/data/
+# data/, dossier/, bozze/, report/, config/*.yaml e decisioni.yaml NON sono ignorati: nella tua
+# copia privata li committano sync.yml, l'agente e tu. Nel repository pubblico ci.yml li blocca (D12).
 
 # Segreti locali
 .env

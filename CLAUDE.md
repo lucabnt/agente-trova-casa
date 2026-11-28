@@ -1,17 +1,27 @@
 # Agente Casa: istruzioni per Claude Code
 
 Agente che segue la ricerca della casa leggendo le email di avviso dei portali immobiliari.
-Questo repository è pubblico e contiene solo il codice: i dati stanno in un repository privato
-creato dal modello (D12).
-La documentazione di progetto è in `docs/`.
+Un solo repository (D12): codice, istruzioni per l'agente e, nella copia privata di ogni utente, i
+dati della sua ricerca. La documentazione di progetto è in `docs/`.
 
-## Regole del progetto
+Ci sono due ruoli, con regole diverse:
+
+- **Agente della ricerca** (routine pianificate, domande sui dati, dossier, bozze): segui
+  `AGENTS.md`, importato qui sotto. In questo ruolo non modifichi il codice.
+- **Sviluppo del codice** (parser, consolidamento, workflow): segui le regole di progetto qui sotto.
+
+@AGENTS.md
+
+## Regole del progetto (sviluppo)
 
 1. **Il doc 09 prevale.** Le decisioni in vigore sono in `docs/09-decisioni.md`: dove contraddicono
    i doc 01-08, vale il doc 09. La struttura delle email è in `docs/10-formato-email-avvisi.md`.
-2. **Nessun dato personale nei file committati.** Mai committare archivi `.mbox`/`.eml` non ripuliti,
-   nomi, indirizzi email, token delle ricerche, link di tracciamento, `utm_*`. Gli esempi di test
-   passano dal sanificatore (`agente-casa sanifica`) e `tests/test_privacy.py` deve restare verde.
+2. **Nessun dato personale nel repository pubblico.** Mai committare archivi `.mbox`/`.eml` non
+   ripuliti, nomi, indirizzi email, token delle ricerche, link di tracciamento, `utm_*`. Gli esempi
+   di test passano dal sanificatore (`agente-casa sanifica`) e `tests/test_privacy.py` deve restare
+   verde. `data/`, `dossier/`, `bozze/`, `report/`, `config/*.yaml` (non gli esempi) e
+   `decisioni.yaml` si committano solo nella copia privata: nel repository pubblico li blocca
+   `ci.yml`. Per provare il codice su dati veri usa `--dati` verso una cartella fuori dal repository.
 3. **L'LLM non scrive mai campi strutturati.** Prezzi, m², locali, piano, date e tutti i campi dei
    modelli li producono solo i parser deterministici. Un LLM (o l'agente) può scrivere testo libero
    (dossier, bozze, note) e proporre correzioni ai parser tramite PR con un nuovo esempio di test.
@@ -37,9 +47,10 @@ La documentazione di progetto è in `docs/`.
 - `src/agente_casa/doppioni.py`, `consolida.py`, `archivio.py`: da annunci a immobili in `data/`
   (regole sui doppioni, storico prezzi, eventi, indice). Rielaborare le stesse email non cambia nulla.
 - `tests/fixtures/<portale>/*.eml` + `*.expected.json`: golden test.
-- `src/agente_casa/modello/`: modello del repository privato dei dati (D12): istruzioni per
-  l'agente, prompt delle routine, config, `sync.yml`. Lo copia `agente-casa inizializza`; i suoi
-  `config/*.yaml` devono restare uguali a `config/*.example.yaml` (c'è un test).
+- `AGENTS.md`, `routine/`, `decisioni.example.yaml`, `config/*.example.yaml`: per l'agente e per
+  la copia privata. `agente-casa inizializza` crea `config/*.yaml` dagli esempi.
+- `.github/workflows/sync.yml`: giro orario, solo se il repository è privato. `ci.yml`: test, e
+  nel repository pubblico il blocco dei dati personali.
 
 ## Comandi
 
@@ -49,12 +60,13 @@ uv run pytest
 uv run ruff check . ; uv run ruff format --check .
 uv run agente-casa parse <file.mbox|.eml>
 uv run agente-casa copertura <file.mbox>
-uv run agente-casa consolida <file.mbox> --dati data --unioni 20   # oppure --gmail
+uv run agente-casa consolida <file.mbox> --dati <cartella> --unioni 20   # oppure --gmail
 uv run agente-casa gmail-token --client <client_oauth.json>   # consenso una tantum, scrive .env
 uv run agente-casa gmail-prova --massimo 50                    # sola lettura da casa/avvisi
-uv run agente-casa inizializza <cartella> --codice https://github.com/<utente>/agente-trova-casa
+uv run agente-casa inizializza                                 # config/*.yaml dagli esempi
 ```
 
 Gmail (`src/agente_casa/gmail.py`): solo richieste GET, nessun invio e nessuna modifica alle
-etichette finché non arriva `sync.yml`. Le credenziali stanno in `.env` (ignorato da git);
-etichette e filtri sono documentati in `config/gmail_filters.yaml`.
+etichette (anche `sync.yml` per ora legge soltanto). Le credenziali stanno in `.env` (ignorato da
+git) e, per `sync.yml`, nei segreti della copia privata; etichette e filtri sono documentati in
+`config/gmail_filters.yaml`.

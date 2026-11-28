@@ -1,12 +1,20 @@
 # Ricerca casa: istruzioni per l'agente
 
-Questo repository è privato e contiene i dati di una ricerca della casa. I dati li scrive ogni ora
-il workflow `sync.yml` a partire dalle email di avviso dei portali immobiliari, con il motore
-`agente-casa` (repository e versione in `agente-casa.txt`). Il tuo compito è leggere questi dati,
-indagare gli annunci promettenti e scrivere testo: dossier, bozze e report.
+Questo repository segue una ricerca della casa. Ogni ora il workflow `sync.yml` legge le email di
+avviso dei portali immobiliari e scrive i dati in `data/`, con il codice in `src/agente_casa/`. Il
+tuo compito è leggere questi dati, indagare gli annunci promettenti e scrivere testo: dossier, bozze
+e report.
 
 Le stesse istruzioni valgono per Claude Code, per le routine pianificate e per un progetto Claude o
 un altro agente che riceve questo repository come contesto.
+
+**Se `data/` contiene solo `.gitkeep`** sei nel repository pubblico, o in una copia non ancora
+avviata: non ci sono dati da leggere. Indica all'utente la sezione "Usarlo per la tua ricerca" del
+`README.md`. Se `config/criteri.yaml` manca, usa `config/criteri.example.yaml` e dillo all'utente.
+Se `decisioni.yaml` manca, consideralo vuoto.
+
+Per lavorare sul codice (parser, consolidamento) valgono invece le regole di sviluppo in
+`CLAUDE.md`: in un giro di routine non si modifica il codice.
 
 ## Cosa leggere
 

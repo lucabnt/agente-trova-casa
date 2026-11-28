@@ -1,4 +1,4 @@
-"""Nessun esempio di test e nessun file del modello dei dati contiene dati personali (D4, D12).
+"""Nessun esempio di test e nessun file pubblico per l'agente contiene dati personali (D4, D12).
 
 Oltre agli schemi generici, il test cerca i dati elencati nel file locale `.dati-personali.txt`
 (non committato), se esiste.
@@ -12,8 +12,15 @@ from agente_casa.privacy import carica_dati_personali, problemi
 
 RADICE = Path(__file__).parent.parent
 FIXTURES = RADICE / "tests" / "fixtures"
-MODELLO = RADICE / "src" / "agente_casa" / "modello"
-FILE = sorted(p for c in (FIXTURES, MODELLO) if c.exists() for p in c.rglob("*") if p.is_file())
+# Esempi di test e file pubblici pensati per l'agente: nessuno deve contenere dati veri.
+PUBBLICI = [
+    *(p for p in FIXTURES.rglob("*") if p.is_file()),
+    *(RADICE / "routine").glob("*.md"),
+    *(RADICE / "config").glob("*.example.yaml"),
+    RADICE / "AGENTS.md",
+    RADICE / "decisioni.example.yaml",
+]
+FILE = sorted(p for p in PUBBLICI if p.exists())
 DATI = carica_dati_personali(RADICE)
 
 

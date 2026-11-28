@@ -19,4 +19,5 @@ I file di questa cartella sono i prompt delle esecuzioni pianificate dell'agente
 - **Progetto Claude su claude.ai.** Collega questo repository con il connettore GitHub per fare
   domande sui dati o preparare bozze insieme. Non esegue nulla da solo.
 
-Le routine non conoscono i segreti di Gmail: leggono solo i file che `sync.yml` ha già scritto.
+Le routine vanno create sulla **tua copia privata**, non sul repository pubblico, che non ha dati.
+Non conoscono i segreti di Gmail: leggono solo i file che `sync.yml` ha già scritto.

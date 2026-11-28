@@ -1,10 +1,18 @@
-# Test dei parser sugli esempi, schemi JSON, modello del repository dei dati e ruff (D2, D7).
+# Test dei parser sugli esempi, schemi JSON e ruff (D2, D7).
+# Nel repository pubblico controlla anche che non contenga dati di una ricerca (D12).
 name: ci
 
 on:
   pull_request:
   push:
     branches: [main]
+    # I commit orari di sync.yml e quelli dell'agente non toccano il codice.
+    paths-ignore:
+      - "data/**"
+      - "dossier/**"
+      - "bozze/**"
+      - "report/**"
+      - "decisioni.yaml"
 
 permissions:
   contents: read
@@ -15,6 +23,20 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+
+      - name: Nessun dato personale nel repository pubblico
+        if: ${{ !github.event.repository.private }}
+        run: |
+          personali="$(git ls-files data dossier bozze report | grep -v '/\.gitkeep$' || true)"
+          for f in config/criteri.yaml config/criteri-aste.yaml config/ricerche.yaml decisioni.yaml .env; do
+            if git ls-files --error-unmatch "$f" > /dev/null 2>&1; then personali="$personali $f"; fi
+          done
+          if [ -n "$(echo "$personali" | tr -d '[:space:]')" ]; then
+            echo "::error::Il repository è pubblico ma contiene dati di una ricerca: $personali"
+            echo "Questi file vanno solo nella tua copia privata (README, 'Usarlo per la tua ricerca')."
+            exit 1
+          fi
+
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --locked
       - run: uv run ruff check .

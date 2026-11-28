@@ -1,6 +1,9 @@
 # Ogni ora: email di avviso da Gmail → estrazione → doppioni → commit di data/ (D2, D12).
-# Segreti richiesti: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN.
-# Versione del motore: agente-casa.txt.
+#
+# Gira solo nella tua copia privata del repository: nel repository pubblico il job viene saltato,
+# così nessun dato personale finisce in un repository visibile a tutti.
+# Segreti richiesti (Settings → Secrets and variables → Actions):
+# GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN.
 name: sync
 
 on:
@@ -22,31 +25,45 @@ concurrency:
 
 jobs:
   sync:
+    if: github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
     steps:
+      - name: Controlla i segreti
+        id: segreti
+        run: |
+          if [ -z "$GOOGLE_CLIENT_ID" ] || [ -z "$GOOGLE_CLIENT_SECRET" ] || [ -z "$GOOGLE_REFRESH_TOKEN" ]; then
+            echo "::notice::Segreti Gmail non configurati: vedi README, sezione 'Usarlo per la tua ricerca'."
+            echo "pronto=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "pronto=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.segreti.outputs.pronto == 'true'
 
       - uses: astral-sh/setup-uv@v6
+        if: steps.segreti.outputs.pronto == 'true'
 
       - name: Consolida le email di avviso
+        if: steps.segreti.outputs.pronto == 'true'
         env:
-          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           TUTTE: ${{ inputs.tutte }}
         run: |
-          motore="$(tr -d '[:space:]' < agente-casa.txt)"
           if [ "$TUTTE" = "true" ]; then
             filtro=(--massimo 0)
           else
             # Le email già elaborate si riconoscono e si saltano: 7 giorni coprono i giri saltati.
             filtro=(--query "newer_than:7d")
           fi
-          uvx --python 3.12 --from "agente-casa @ $motore" \
-            agente-casa consolida --gmail "${filtro[@]}" --dati data
+          uv run --locked agente-casa consolida --gmail "${filtro[@]}" --dati data
 
       - name: Commit di data/ se è cambiato qualcosa
+        if: steps.segreti.outputs.pronto == 'true'
         run: |
           git add data
           if git diff --cached --quiet; then

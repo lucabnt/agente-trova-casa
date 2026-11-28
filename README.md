@@ -4,6 +4,53 @@ Un agente che segue la ricerca della casa al posto tuo. Raccoglie gli annunci nu
 
 ![Schema architetturale](docs/architettura.svg)
 
+## Usarlo per la tua ricerca
+
+Questo repository è pubblico e non contiene dati di nessuno: codice, istruzioni per l'agente
+([AGENTS.md](AGENTS.md)), prompt delle routine ([routine/](routine/)) ed esempi di configurazione.
+Per seguire la tua ricerca ne fai una **copia privata**: lì il workflow orario scrive i dati in
+`data/`, e la copia intera diventa il contesto del tuo agente (Claude Code, un progetto Claude o un
+altro agente).
+
+> Una fork di un repository pubblico non può essere privata: crea la copia con i comandi qui sotto.
+> I dati della ricerca (indirizzi, prezzi, criteri, budget) non devono mai finire in un repository
+> pubblico. Per questo `sync.yml` non gira se il repository è pubblico, e `ci.yml` fallisce se nel
+> repository pubblico compaiono dati.
+
+1. **Copia privata.** Crea su GitHub un repository privato vuoto (per esempio `ricerca-casa`), poi:
+   ```powershell
+   git clone <URL di questo repository> ricerca-casa
+   cd ricerca-casa
+   git remote rename origin upstream
+   git remote add origin https://github.com/<tuo-utente>/ricerca-casa.git
+   git push -u origin main
+   ```
+2. **Configurazione.** `uv sync` e poi `uv run agente-casa inizializza`: crea `config/criteri.yaml`,
+   `config/criteri-aste.yaml` e `config/ricerche.yaml` dagli esempi. Modificali, crea
+   `decisioni.yaml` da `decisioni.example.yaml` e fai commit.
+3. **Gmail.** Account dedicato con le etichette e i filtri di
+   [config/gmail_filters.yaml](config/gmail_filters.yaml), progetto Google Cloud con la Gmail API e
+   un client OAuth di tipo "App desktop" ([doc 3](docs/03-account-e-sicurezza.md)). Poi
+   `uv run agente-casa gmail-token --client <file json del client>`, che scrive le credenziali in
+   `.env` (ignorato da git).
+4. **Token che non scade.** Con l'app OAuth in stato "Testing" il refresh token scade dopo 7 giorni.
+   Pubblica l'app (schermata di consenso OAuth → "Pubblica app"): per un uso personale basta
+   accettare l'avviso "app non verificata" al consenso, poi rifai il passo 3.
+5. **Segreti della copia privata** (Settings → Secrets and variables → Actions):
+   `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `GOOGLE_REFRESH_TOKEN`, con i valori del `.env`.
+6. **Prima esecuzione:** Actions → sync → Run workflow, con "Rileggi tutte le email" attivo. Dopo,
+   il workflow gira da solo ogni ora sulle email degli ultimi 7 giorni.
+7. **Agente:** dai la copia privata come contesto al tuo agente e imposta le routine pianificate
+   come spiegato in [routine/README.md](routine/README.md).
+
+**Aggiornamenti.** Nella copia privata, `git pull upstream main` porta le novità del codice. Non
+ci sono conflitti con i tuoi file, perché il repository pubblico non contiene `data/`, `dossier/`,
+`bozze/`, `report/`, `config/*.yaml` né `decisioni.yaml`.
+
+**Se qualcosa si ferma.** Se il workflow fallisce con "refresh token scaduto o revocato", rifai il
+passo 3 e aggiorna il segreto `GOOGLE_REFRESH_TOKEN`. GitHub ti avvisa per email quando un workflow
+fallisce, e la routine giornaliera segnala se `data/indice.json` non si aggiorna da più di 6 ore.
+
 ## Indice
 
 | # | Documento | Contenuto |
@@ -23,7 +70,7 @@ Esempi di configurazione: [config/criteri.example.yaml](config/criteri.example.y
 
 ## Le decisioni principali in breve
 
-> **Aggiornamento del 27/11/2026:** i punti 2, 3 e 4 sono cambiati. Il job gira su **GitHub Actions**, l'LLM è **Claude Code con il piano Pro** tramite routine pianificate, i dati stanno in **file nel repository privato**, Telegram funziona senza server e l'account Gmail serve solo a ricevere gli avvisi. I dettagli sono nel [registro delle decisioni](docs/09-decisioni.md); qui sotto c'è la versione iniziale.
+> **Aggiornamento del 27/11/2026:** i punti 2, 3 e 4 sono cambiati. Il job gira su **GitHub Actions**, l'LLM è **Claude Code con il piano Pro** tramite routine pianificate, i dati stanno in **file nella tua copia privata del repository**, Telegram funziona senza server e l'account Gmail serve solo a ricevere gli avvisi. I dettagli sono nel [registro delle decisioni](docs/09-decisioni.md); qui sotto c'è la versione iniziale.
 
 1. **Gli avvisi email ufficiali sono la fonte primaria.** L'agente non scansiona i portali: legge le email di avviso che arrivano all'account dedicato e, se serve, apre il singolo annuncio. È stabile, legale e non fa bloccare.
 2. **Un account Gmail dedicato agli agenti**, con un indirizzo "+" e un'etichetta per ogni progetto (`agenti+casa@…`, `agenti+bandi@…`). Una sola autorizzazione OAuth serve per Gmail, Sheets e Drive.
