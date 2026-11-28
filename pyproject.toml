@@ -10,6 +10,7 @@ dependencies = [
     "google-auth-oauthlib>=1.2",
     "lxml>=5.0",
     "pydantic>=2.7",
+    "pyyaml>=6.0",
     "requests>=2.31",
 ]
 
@@ -19,7 +20,6 @@ agente-casa = "agente_casa.cli:main"
 [dependency-groups]
 dev = [
     "pytest>=8.0",
-    "pyyaml>=6.0.4",
     "ruff>=0.6",
 ]
 

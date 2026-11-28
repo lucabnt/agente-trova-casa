@@ -60,7 +60,7 @@ def test_json_iso8601():
     assert '"ricevuto_il":"2026-11-27T09:00:00Z"' in _annuncio().model_dump_json()
 
 
-@pytest.mark.parametrize("nome", list(MODELLI_ESPORTATI))
+@pytest.mark.parametrize("nome", [*MODELLI_ESPORTATI, "criteri"])
 def test_schemi_aggiornati(nome):
     """Se fallisce: `uv run agente-casa schemi` e committa schemas/."""
     percorso = SCHEMI / f"{nome}.schema.json"

@@ -259,6 +259,47 @@ def _inizializza(args: argparse.Namespace) -> int:
     return 0
 
 
+def _punteggio(args: argparse.Namespace) -> int:
+    from agente_casa import archivio
+    from agente_casa.criteri import ErroreCriteri, carica
+    from agente_casa.model import Categoria
+    from agente_casa.punteggio import calcola
+
+    config = Path(args.config)
+    criteri = {}
+    try:
+        for categoria, nome in (
+            (Categoria.MERCATO, "criteri.yaml"),
+            (Categoria.ASTA, "criteri-aste.yaml"),
+        ):
+            percorso = config / nome
+            if percorso.exists():
+                crit, impronta = carica(percorso)
+                criteri[categoria] = (crit, impronta, percorso.as_posix())
+    except ErroreCriteri as e:
+        print(f"errore: {e}", file=sys.stderr)
+        return 1
+    if not criteri:
+        print(f"Nessun criterio in {config} (criteri.yaml, criteri-aste.yaml): punteggio saltato.")
+        print("Crea i file con `agente-casa inizializza` e modificali.")
+        return 0
+    if args.controlla:
+        print("Criteri validi: " + ", ".join(f for _, _, f in criteri.values()))
+        return 0
+
+    risultato = calcola(archivio.carica(Path(args.dati)).immobili, criteri)
+    uscita = Path(args.uscita) if args.uscita else Path(args.dati) / "punteggi.json"
+    cambiato = archivio.scrivi_se_diverso(uscita, archivio.in_json(risultato))
+    conteggi = ", ".join(f"{k} {v}" for k, v in risultato["conteggi"].items())
+    print(f"Punteggi in {uscita} ({'aggiornato' if cambiato else 'invariato'}): {conteggi}")
+    for riga in risultato["immobili"][: args.mostra]:
+        print(
+            f"{riga['punteggio']:>3} (max {riga['massimo']:>3}) {riga['esito']:<13} {riga['id']} · "
+            f"{riga['comune']} · {riga['prezzo']} € · {riga['mq']} m²"
+        )
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="agente-casa")
     sub = parser.add_subparsers(dest="comando")
@@ -343,6 +384,19 @@ def _parser() -> argparse.ArgumentParser:
     )
     p.add_argument("--cartella", default=".", help="radice del repository (default: qui)")
     p.set_defaults(func=_inizializza)
+
+    p = sub.add_parser(
+        "punteggio",
+        help="applica config/criteri*.yaml agli immobili e scrive data/punteggi.json",
+    )
+    p.add_argument("--dati", default="data", help="cartella dei dati")
+    p.add_argument(
+        "--config", default="config", help="cartella con criteri.yaml e criteri-aste.yaml"
+    )
+    p.add_argument("--uscita", help="file di uscita (default: <dati>/punteggi.json)")
+    p.add_argument("--mostra", type=int, default=10, help="mostra i primi N immobili")
+    p.add_argument("--controlla", action="store_true", help="valida i criteri senza calcolare")
+    p.set_defaults(func=_punteggio)
     return parser
 
 

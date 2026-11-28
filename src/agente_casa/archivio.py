@@ -28,11 +28,11 @@ def nome_file(id_immobile: str) -> str:
     return id_immobile.replace(":", "_") + ".json"
 
 
-def _json(dati) -> str:
+def in_json(dati) -> str:
     return json.dumps(dati, ensure_ascii=False, indent=2) + "\n"
 
 
-def _scrivi_se_diverso(percorso: Path, testo: str) -> bool:
+def scrivi_se_diverso(percorso: Path, testo: str) -> bool:
     if percorso.exists() and percorso.read_text(encoding="utf-8") == testo:
         return False
     percorso.parent.mkdir(parents=True, exist_ok=True)
@@ -84,8 +84,8 @@ def salva(cartella: Path, stato: StatoDati) -> dict[str, int]:
 
     for id_imm in sorted(stato.modificati):
         imm = stato.immobili[id_imm]
-        testo = _json(imm.model_dump(mode="json", exclude_none=True))
-        cambi["immobili"] += _scrivi_se_diverso(cartella / "immobili" / nome_file(id_imm), testo)
+        testo = in_json(imm.model_dump(mode="json", exclude_none=True))
+        cambi["immobili"] += scrivi_se_diverso(cartella / "immobili" / nome_file(id_imm), testo)
 
     if stato.nuovi_punti:
         percorso = cartella / "storico_prezzi.csv"
@@ -111,7 +111,7 @@ def salva(cartella: Path, stato: StatoDati) -> dict[str, int]:
         cambi["eventi"] += len(eventi)
 
     elaborate = "".join(f"{k}\n" for k in sorted(stato.email_elaborate))
-    _scrivi_se_diverso(cartella / "email_elaborate.txt", elaborate)
+    scrivi_se_diverso(cartella / "email_elaborate.txt", elaborate)
 
     attivi = [imm for imm in stato.immobili.values() if any(i.online for i in imm.inserzioni)]
     attivi.sort(key=lambda imm: (imm.ultima_vista, imm.id), reverse=True)
@@ -123,7 +123,7 @@ def salva(cartella: Path, stato: StatoDati) -> dict[str, int]:
         },
         "immobili": [riga_indice(imm) for imm in attivi],
     }
-    cambi["indice"] += _scrivi_se_diverso(cartella / "indice.json", _json(indice))
+    cambi["indice"] += scrivi_se_diverso(cartella / "indice.json", in_json(indice))
 
     stato.nuovi_punti.clear()
     stato.nuovi_eventi.clear()

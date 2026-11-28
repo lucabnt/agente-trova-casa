@@ -1,0 +1,673 @@
+{
+  "$defs": {
+    "Booleana": {
+      "additionalProperties": false,
+      "description": "Punti pieni se tutte le condizioni sono vere.",
+      "properties": {
+        "nome": {
+          "title": "Nome",
+          "type": "string"
+        },
+        "peso": {
+          "exclusiveMinimum": 0,
+          "title": "Peso",
+          "type": "number"
+        },
+        "tipo": {
+          "const": "bool",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "condizioni": {
+          "items": {
+            "$ref": "#/$defs/Condizione"
+          },
+          "minItems": 1,
+          "title": "Condizioni",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nome",
+        "peso",
+        "tipo",
+        "condizioni"
+      ],
+      "title": "Booleana",
+      "type": "object"
+    },
+    "Condizione": {
+      "additionalProperties": false,
+      "description": "Una sola verifica su un campo: ``uguale``, ``min``, ``max``, ``in``, ``non_in``,\n``contiene`` o ``non_contiene``.",
+      "properties": {
+        "campo": {
+          "enum": [
+            "categoria",
+            "tipologia",
+            "comune",
+            "zona",
+            "indirizzo",
+            "inserzionista",
+            "prezzo",
+            "prezzo_precedente",
+            "prezzo_mq",
+            "mq",
+            "locali",
+            "camere",
+            "bagni",
+            "piano",
+            "ascensore",
+            "box",
+            "classe_energetica",
+            "spese_condominiali_mese",
+            "numero_foto",
+            "visita_virtuale",
+            "testo",
+            "prezzo_mq_rel_zona",
+            "ribasso_pct",
+            "giorni_online",
+            "numero_portali",
+            "prezzo_base",
+            "offerta_minima",
+            "offerta_minima_mq_rel_zona",
+            "tentativo",
+            "occupazione",
+            "giorni_alla_scadenza_offerte"
+          ],
+          "title": "Campo",
+          "type": "string"
+        },
+        "uguale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uguale"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        },
+        "in": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In"
+        },
+        "non_in": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Non In"
+        },
+        "contiene": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contiene"
+        },
+        "non_contiene": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Non Contiene"
+        },
+        "se_mancante": {
+          "default": "da_verificare",
+          "enum": [
+            "da_verificare",
+            "scarta"
+          ],
+          "title": "Se Mancante",
+          "type": "string"
+        }
+      },
+      "required": [
+        "campo"
+      ],
+      "title": "Condizione",
+      "type": "object"
+    },
+    "Enum": {
+      "additionalProperties": false,
+      "description": "Frazione dei punti (da 0 a 1) per ogni valore del campo; un valore non elencato vale 0.",
+      "properties": {
+        "nome": {
+          "title": "Nome",
+          "type": "string"
+        },
+        "peso": {
+          "exclusiveMinimum": 0,
+          "title": "Peso",
+          "type": "number"
+        },
+        "tipo": {
+          "const": "enum",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "campo": {
+          "enum": [
+            "categoria",
+            "tipologia",
+            "comune",
+            "zona",
+            "indirizzo",
+            "inserzionista",
+            "prezzo",
+            "prezzo_precedente",
+            "prezzo_mq",
+            "mq",
+            "locali",
+            "camere",
+            "bagni",
+            "piano",
+            "ascensore",
+            "box",
+            "classe_energetica",
+            "spese_condominiali_mese",
+            "numero_foto",
+            "visita_virtuale",
+            "testo",
+            "prezzo_mq_rel_zona",
+            "ribasso_pct",
+            "giorni_online",
+            "numero_portali",
+            "prezzo_base",
+            "offerta_minima",
+            "offerta_minima_mq_rel_zona",
+            "tentativo",
+            "occupazione",
+            "giorni_alla_scadenza_offerte"
+          ],
+          "title": "Campo",
+          "type": "string"
+        },
+        "valori": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Valori",
+          "type": "object"
+        }
+      },
+      "required": [
+        "nome",
+        "peso",
+        "tipo",
+        "campo",
+        "valori"
+      ],
+      "title": "Enum",
+      "type": "object"
+    },
+    "Morbido": {
+      "additionalProperties": false,
+      "description": "Domanda per l'agente: la risposta va nel dossier, non nel punteggio.",
+      "properties": {
+        "nome": {
+          "title": "Nome",
+          "type": "string"
+        },
+        "domanda": {
+          "title": "Domanda",
+          "type": "string"
+        }
+      },
+      "required": [
+        "nome",
+        "domanda"
+      ],
+      "title": "Morbido",
+      "type": "object"
+    },
+    "ParoleChiave": {
+      "additionalProperties": false,
+      "description": "Bonus e malus per le parole nel titolo e nella descrizione.\n\nSenza nessuna parola trovata vale metà dei punti; i bonus la alzano e i malus la abbassano,\nfino a 0 o ai punti pieni.",
+      "properties": {
+        "nome": {
+          "title": "Nome",
+          "type": "string"
+        },
+        "peso": {
+          "exclusiveMinimum": 0,
+          "title": "Peso",
+          "type": "number"
+        },
+        "tipo": {
+          "const": "parole_chiave",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "bonus": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Bonus",
+          "type": "object"
+        },
+        "malus": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Malus",
+          "type": "object"
+        }
+      },
+      "required": [
+        "nome",
+        "peso",
+        "tipo"
+      ],
+      "title": "ParoleChiave",
+      "type": "object"
+    },
+    "Scala": {
+      "additionalProperties": false,
+      "description": "Lineare: 0 punti a ``da``, pieni ad ``a`` (vale anche con ``da`` > ``a``).",
+      "properties": {
+        "nome": {
+          "title": "Nome",
+          "type": "string"
+        },
+        "peso": {
+          "exclusiveMinimum": 0,
+          "title": "Peso",
+          "type": "number"
+        },
+        "tipo": {
+          "const": "scala",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "campo": {
+          "enum": [
+            "categoria",
+            "tipologia",
+            "comune",
+            "zona",
+            "indirizzo",
+            "inserzionista",
+            "prezzo",
+            "prezzo_precedente",
+            "prezzo_mq",
+            "mq",
+            "locali",
+            "camere",
+            "bagni",
+            "piano",
+            "ascensore",
+            "box",
+            "classe_energetica",
+            "spese_condominiali_mese",
+            "numero_foto",
+            "visita_virtuale",
+            "testo",
+            "prezzo_mq_rel_zona",
+            "ribasso_pct",
+            "giorni_online",
+            "numero_portali",
+            "prezzo_base",
+            "offerta_minima",
+            "offerta_minima_mq_rel_zona",
+            "tentativo",
+            "occupazione",
+            "giorni_alla_scadenza_offerte"
+          ],
+          "title": "Campo",
+          "type": "string"
+        },
+        "da": {
+          "title": "Da",
+          "type": "number"
+        },
+        "a": {
+          "title": "A",
+          "type": "number"
+        }
+      },
+      "required": [
+        "nome",
+        "peso",
+        "tipo",
+        "campo",
+        "da",
+        "a"
+      ],
+      "title": "Scala",
+      "type": "object"
+    },
+    "Soglia": {
+      "additionalProperties": false,
+      "description": "Punti pieni se il valore è almeno ``min`` (o al massimo ``max``), altrimenti 0.",
+      "properties": {
+        "nome": {
+          "title": "Nome",
+          "type": "string"
+        },
+        "peso": {
+          "exclusiveMinimum": 0,
+          "title": "Peso",
+          "type": "number"
+        },
+        "tipo": {
+          "const": "soglia",
+          "title": "Tipo",
+          "type": "string"
+        },
+        "campo": {
+          "enum": [
+            "categoria",
+            "tipologia",
+            "comune",
+            "zona",
+            "indirizzo",
+            "inserzionista",
+            "prezzo",
+            "prezzo_precedente",
+            "prezzo_mq",
+            "mq",
+            "locali",
+            "camere",
+            "bagni",
+            "piano",
+            "ascensore",
+            "box",
+            "classe_energetica",
+            "spese_condominiali_mese",
+            "numero_foto",
+            "visita_virtuale",
+            "testo",
+            "prezzo_mq_rel_zona",
+            "ribasso_pct",
+            "giorni_online",
+            "numero_portali",
+            "prezzo_base",
+            "offerta_minima",
+            "offerta_minima_mq_rel_zona",
+            "tentativo",
+            "occupazione",
+            "giorni_alla_scadenza_offerte"
+          ],
+          "title": "Campo",
+          "type": "string"
+        },
+        "min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min"
+        },
+        "max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max"
+        }
+      },
+      "required": [
+        "nome",
+        "peso",
+        "tipo",
+        "campo"
+      ],
+      "title": "Soglia",
+      "type": "object"
+    },
+    "Soglie": {
+      "additionalProperties": false,
+      "description": "Soglie sul punteggio (0-100): usate dal riepilogo, dall'agente e dalle notifiche.",
+      "properties": {
+        "riepilogo": {
+          "default": 60,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Riepilogo",
+          "type": "integer"
+        },
+        "indagine": {
+          "default": 70,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Indagine",
+          "type": "integer"
+        },
+        "notifica": {
+          "default": 85,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Notifica",
+          "type": "integer"
+        }
+      },
+      "title": "Soglie",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "versione_schema": {
+      "const": 1,
+      "default": 1,
+      "title": "Versione Schema",
+      "type": "integer"
+    },
+    "profilo": {
+      "title": "Profilo",
+      "type": "string"
+    },
+    "obbligatori": {
+      "items": {
+        "$ref": "#/$defs/Condizione"
+      },
+      "title": "Obbligatori",
+      "type": "array"
+    },
+    "punteggio": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "bool": "#/$defs/Booleana",
+            "enum": "#/$defs/Enum",
+            "parole_chiave": "#/$defs/ParoleChiave",
+            "scala": "#/$defs/Scala",
+            "soglia": "#/$defs/Soglia"
+          },
+          "propertyName": "tipo"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Scala"
+          },
+          {
+            "$ref": "#/$defs/Soglia"
+          },
+          {
+            "$ref": "#/$defs/Booleana"
+          },
+          {
+            "$ref": "#/$defs/Enum"
+          },
+          {
+            "$ref": "#/$defs/ParoleChiave"
+          }
+        ]
+      },
+      "title": "Punteggio",
+      "type": "array"
+    },
+    "soglie": {
+      "$ref": "#/$defs/Soglie"
+    },
+    "morbidi": {
+      "items": {
+        "$ref": "#/$defs/Morbido"
+      },
+      "title": "Morbidi",
+      "type": "array"
+    },
+    "indagine": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Indagine"
+    },
+    "notifiche": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notifiche"
+    },
+    "riepilogo": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Riepilogo"
+    },
+    "promemoria_scadenza_giorni": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Promemoria Scadenza Giorni"
+    }
+  },
+  "required": [
+    "profilo"
+  ],
+  "title": "Criteri",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agente-casa.local/schemas/criteri.schema.json"
+}
