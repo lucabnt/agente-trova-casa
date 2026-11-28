@@ -1,0 +1,11 @@
+# Segreti locali: le credenziali del workflow stanno nei segreti di GitHub
+.env
+client_secret*.json
+*.token.json
+
+# Email grezze: contengono token e link di tracciamento (D4)
+*.mbox
+*.eml
+*.zip
+
+__pycache__/

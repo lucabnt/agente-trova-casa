@@ -239,6 +239,27 @@ def _gmail_prova(args: argparse.Namespace) -> int:
     return 0
 
 
+def _inizializza(args: argparse.Namespace) -> int:
+    from agente_casa.inizializza import ErroreModello, inizializza
+
+    cartella = Path(args.cartella)
+    try:
+        esito = inizializza(cartella, args.codice, args.versione)
+    except ErroreModello as e:
+        print(f"errore: {e}", file=sys.stderr)
+        return 2
+    print(f"Repository dei dati in {cartella}")
+    print(f"File creati: {len(esito.creati)}")
+    for f in esito.creati:
+        print(f"  + {f}")
+    if esito.esistenti:
+        print(f"File già presenti, lasciati com'erano: {len(esito.esistenti)}")
+        for f in esito.esistenti:
+            print(f"  = {f}")
+    print("Passi successivi: README.md nella cartella (segreti Gmail, prima esecuzione, routine).")
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="agente-casa")
     sub = parser.add_subparsers(dest="comando")
@@ -316,6 +337,21 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--uscita", help="file in cui scrivere il report (default: a video)")
     p.add_argument("--max-righe", type=int, default=200, help="righe massime per elenco")
     p.set_defaults(func=_gmail_prova)
+
+    p = sub.add_parser(
+        "inizializza",
+        help="crea il repository dei dati dal modello; non sovrascrive i file esistenti",
+    )
+    p.add_argument("cartella", help="cartella del nuovo repository dei dati")
+    p.add_argument(
+        "--codice",
+        required=True,
+        help="URL di questo repository, per esempio https://github.com/<utente>/agente-trova-casa",
+    )
+    p.add_argument(
+        "--versione", help="tag del motore da installare in sync.yml (default: versione attuale)"
+    )
+    p.set_defaults(func=_inizializza)
     return parser
 
 

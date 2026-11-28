@@ -1,0 +1,61 @@
+# Ogni ora: email di avviso da Gmail → estrazione → doppioni → commit di data/ (D2, D12).
+# Segreti richiesti: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN.
+# Versione del motore: agente-casa.txt.
+name: sync
+
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+    inputs:
+      tutte:
+        description: "Rileggi tutte le email di casa/avvisi (prima esecuzione o recupero)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Consolida le email di avviso
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          TUTTE: ${{ inputs.tutte }}
+        run: |
+          motore="$(tr -d '[:space:]' < agente-casa.txt)"
+          if [ "$TUTTE" = "true" ]; then
+            filtro=(--massimo 0)
+          else
+            # Le email già elaborate si riconoscono e si saltano: 7 giorni coprono i giri saltati.
+            filtro=(--query "newer_than:7d")
+          fi
+          uvx --python 3.12 --from "agente-casa @ $motore" \
+            agente-casa consolida --gmail "${filtro[@]}" --dati data
+
+      - name: Commit di data/ se è cambiato qualcosa
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nessuna novità."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "sync: $(date -u +%Y-%m-%dT%H:%MZ)"
+          # Le routine scrivono solo dossier/, bozze/ e report/: il rebase non ha conflitti.
+          git pull --rebase
+          git push

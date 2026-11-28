@@ -1,0 +1,13 @@
+# Stato e note sugli immobili. È tuo: il workflow non lo tocca mai, e l'agente lo modifica
+# solo quando glielo chiedi esplicitamente.
+#
+# Chiave: l'ID dell'immobile come in data/indice.json (per esempio "idealista:12345678").
+# stato: nuovo | interessante | da_visitare | contattato | visitato | scartato
+#
+# immobili:
+#   "idealista:12345678":
+#     stato: interessante
+#     nota: "luminoso, ma chiedere delle spese di condominio"
+#     aggiornato_il: 2026-11-28
+
+immobili: {}
