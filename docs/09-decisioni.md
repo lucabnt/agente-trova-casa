@@ -220,7 +220,7 @@ repository privato e dà quella copia al proprio agente come contesto.
 
 - **Creazione:** clone e push in un repository privato nuovo (una fork di un repository pubblico
   non può essere privata). `agente-casa inizializza` crea `config/*.yaml` dagli esempi. I passi
-  sono nel README, sezione "Usarlo per la tua ricerca".
+  sono nella [guida alla configurazione](guida-configurazione.md).
 - **Istruzioni per l'agente:** `AGENTS.md`, letto da Claude Code tramite `CLAUDE.md` e utilizzabile
   da un progetto Claude o da un altro agente. I prompt delle esecuzioni pianificate sono in
   `routine/`.

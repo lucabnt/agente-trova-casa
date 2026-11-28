@@ -45,7 +45,7 @@ jobs:
         id: segreti
         run: |
           if [ -z "$GOOGLE_CLIENT_ID" ] || [ -z "$GOOGLE_CLIENT_SECRET" ] || [ -z "$GOOGLE_REFRESH_TOKEN" ]; then
-            echo "::notice::Segreti Gmail non configurati: vedi README, sezione 'Usarlo per la tua ricerca'."
+            echo "::notice::Segreti Gmail non configurati: vedi docs/guida-configurazione.md, passo 6."
             echo "pronto=false" >> "$GITHUB_OUTPUT"
           else
             echo "pronto=true" >> "$GITHUB_OUTPUT"

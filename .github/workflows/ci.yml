@@ -33,7 +33,7 @@ jobs:
           done
           if [ -n "$(echo "$personali" | tr -d '[:space:]')" ]; then
             echo "::error::Il repository è pubblico ma contiene dati di una ricerca: $personali"
-            echo "Questi file vanno solo nella tua copia privata (README, 'Usarlo per la tua ricerca')."
+            echo "Questi file vanno solo nella tua copia privata (docs/guida-configurazione.md)."
             exit 1
           fi
 

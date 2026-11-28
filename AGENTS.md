@@ -9,9 +9,9 @@ Le stesse istruzioni valgono per Claude Code, per le routine pianificate e per u
 un altro agente che riceve questo repository come contesto.
 
 **Se `data/` contiene solo `.gitkeep`** sei nel repository pubblico, o in una copia non ancora
-avviata: non ci sono dati da leggere. Indica all'utente la sezione "Usarlo per la tua ricerca" del
-`README.md`. Se `config/criteri.yaml` manca, non c'è `data/punteggi.json`: usa `config/criteri.example.yaml`
-come riferimento e dillo all'utente.
+avviata: non ci sono dati da leggere. Indica all'utente `docs/guida-configurazione.md`. Se
+`config/criteri.yaml` manca, non c'è `data/punteggi.json`: usa `config/criteri.example.yaml` come
+riferimento e dillo all'utente.
 Se `decisioni.yaml` manca, consideralo vuoto.
 
 Per lavorare sul codice (parser, consolidamento) valgono invece le regole di sviluppo in

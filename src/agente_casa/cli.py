@@ -304,7 +304,7 @@ def _punteggio(args: argparse.Namespace) -> int:
 
 _NON_CONFIGURATO = (
     "Telegram non configurato (TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID): notifiche saltate. "
-    "Per attivarle vedi README, sezione Telegram."
+    "Per attivarle vedi docs/guida-configurazione.md, passo 8."
 )
 
 
