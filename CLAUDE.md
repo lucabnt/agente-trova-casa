@@ -1,6 +1,8 @@
 # Agente Casa: istruzioni per Claude Code
 
 Agente che segue la ricerca della casa leggendo le email di avviso dei portali immobiliari.
+Questo repository è pubblico e contiene solo il codice: i dati stanno in un repository privato
+creato dal modello (D12).
 La documentazione di progetto è in `docs/`.
 
 ## Regole del progetto
@@ -35,6 +37,9 @@ La documentazione di progetto è in `docs/`.
 - `src/agente_casa/doppioni.py`, `consolida.py`, `archivio.py`: da annunci a immobili in `data/`
   (regole sui doppioni, storico prezzi, eventi, indice). Rielaborare le stesse email non cambia nulla.
 - `tests/fixtures/<portale>/*.eml` + `*.expected.json`: golden test.
+- `src/agente_casa/modello/`: modello del repository privato dei dati (D12): istruzioni per
+  l'agente, prompt delle routine, config, `sync.yml`. Lo copia `agente-casa inizializza`; i suoi
+  `config/*.yaml` devono restare uguali a `config/*.example.yaml` (c'è un test).
 
 ## Comandi
 
@@ -47,6 +52,7 @@ uv run agente-casa copertura <file.mbox>
 uv run agente-casa consolida <file.mbox> --dati data --unioni 20   # oppure --gmail
 uv run agente-casa gmail-token --client <client_oauth.json>   # consenso una tantum, scrive .env
 uv run agente-casa gmail-prova --massimo 50                    # sola lettura da casa/avvisi
+uv run agente-casa inizializza <cartella> --codice https://github.com/<utente>/agente-trova-casa
 ```
 
 Gmail (`src/agente_casa/gmail.py`): solo richieste GET, nessun invio e nessuna modifica alle
