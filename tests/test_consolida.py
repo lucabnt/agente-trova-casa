@@ -1,0 +1,170 @@
+"""Consolidamento: immobili, storico prezzi, eventi e ripetibilità."""
+
+from datetime import timedelta
+from email.message import EmailMessage
+from email.utils import format_datetime
+
+from agente_casa.consolida import Consolidatore, StatoDati
+from agente_casa.model import Categoria, Evento, Portale, Unione
+from agente_casa.parsers.base import Esito
+from fabbrica import ORA, annuncio
+
+_contatore = iter(range(10_000))
+
+
+def email(*annunci, ore=0, errore=None, portale=Portale.IDEALISTA):
+    """Coppia (esito, messaggio) con un Message-ID nuovo a ogni chiamata."""
+    msg = EmailMessage()
+    msg["Message-ID"] = f"<prova-{next(_contatore)}@example.invalid>"
+    msg["Date"] = format_datetime(ORA + timedelta(hours=ore))
+    return Esito("prova", portale, None, list(annunci), errore), msg
+
+
+def dopo(ore):
+    return ORA + timedelta(hours=ore)
+
+
+def consolida(*email_):
+    con = Consolidatore(StatoDati())
+    for esito, msg in email_:
+        con.elabora(esito, msg)
+    return con.stato
+
+
+def tipi(stato):
+    return [(e.tipo, e.immobile) for e in stato.nuovi_eventi]
+
+
+def test_nuovo_immobile():
+    s = consolida(email(annuncio("idealista:1", url="https://www.idealista.it/immobile/1/")))
+    imm = s.immobili["idealista:1"]
+    assert imm.prezzo.valore == 118_000
+    assert imm.inserzioni[0].unita_per == Unione.PRIMA
+    assert [p.prezzo for p in imm.storico_prezzi] == [118_000]
+    assert tipi(s) == [(Evento.NUOVO, "idealista:1")]
+
+
+def test_ribasso_e_prezzo_precedente_dallo_storico():
+    s = consolida(
+        email(annuncio("idealista:1", prezzo=136_000)),
+        email(annuncio("idealista:1", prezzo=118_000, ricevuto_il=dopo(5)), ore=5),
+    )
+    imm = s.immobili["idealista:1"]
+    assert imm.prezzo.valore == 118_000
+    assert imm.prezzo_precedente.valore == 136_000
+    assert imm.variazione_prezzo_pct.valore == -13.2
+    assert [p.prezzo for p in imm.storico_prezzi] == [136_000, 118_000]
+    assert tipi(s)[-1] == (Evento.RIBASSO, "idealista:1")
+    assert s.nuovi_eventi[-1].prezzo_precedente == 136_000
+
+
+def test_stessa_email_due_volte_non_cambia_nulla():
+    esito, msg = email(annuncio("idealista:1"))
+    con = Consolidatore(StatoDati())
+    assert con.elabora(esito, msg)
+    assert not con.elabora(esito, msg)
+    assert len(con.stato.nuovi_eventi) == 1
+    assert len(con.stato.immobili["idealista:1"].storico_prezzi) == 1
+
+
+def test_stesso_annuncio_senza_cambi_aggiorna_solo_ultima_vista():
+    s = consolida(
+        email(annuncio("idealista:1")),
+        email(annuncio("idealista:1", ricevuto_il=dopo(24)), ore=24),
+    )
+    imm = s.immobili["idealista:1"]
+    assert imm.ultima_vista == dopo(24)
+    assert len(imm.storico_prezzi) == 1
+    assert len(s.nuovi_eventi) == 1
+
+
+def test_caso_reale_due_portali_alla_stessa_ora():
+    """Doc 10 §10.5: il ribasso arriva da Immobiliare.it e Idealista, un solo immobile."""
+    s = consolida(
+        email(
+            annuncio(
+                "immobiliare:h-0123456789abcdef",
+                indirizzo="via Vecchia travata II 3",
+                prezzo_precedente=136_000,
+                evento=Evento.RIBASSO,
+            ),
+            portale=Portale.IMMOBILIARE,
+        ),
+        email(
+            annuncio(
+                "idealista:1",
+                indirizzo="via Vecchia Travata 2, 3",
+                prezzo_precedente=136_000,
+                evento=Evento.RIBASSO,
+            )
+        ),
+    )
+    assert list(s.immobili) == ["immobiliare:h-0123456789abcdef"]
+    imm = s.immobili["immobiliare:h-0123456789abcdef"]
+    assert [i.unita_per for i in imm.inserzioni] == [Unione.PRIMA, Unione.TOLLERANZE]
+    assert [e.tipo for e in s.nuovi_eventi] == [Evento.NUOVO, Evento.NUOVA_INSERZIONE]
+    assert imm.prezzo_precedente.valore == 136_000
+
+
+def test_nuova_inserzione_piu_economica_e_un_ribasso():
+    s = consolida(
+        email(annuncio("idealista:1", agenzia="Agenzia Lago", prezzo=120_000)),
+        email(annuncio("idealista:2", agenzia="Studio Seviano", prezzo=117_000)),
+    )
+    assert [e.tipo for e in s.nuovi_eventi] == [
+        Evento.NUOVO,
+        Evento.NUOVA_INSERZIONE,
+        Evento.RIBASSO,
+    ]
+
+
+def test_asta_con_base_ribassata_e_un_nuovo_tentativo():
+    s = consolida(
+        email(annuncio("idealista:1", categoria=Categoria.ASTA, prezzo=100_000)),
+        email(
+            annuncio("idealista:1", categoria=Categoria.ASTA, prezzo=75_000, ricevuto_il=dopo(900)),
+            ore=900,
+        ),
+    )
+    assert s.nuovi_eventi[-1].tipo == Evento.NUOVO_TENTATIVO
+    assert s.immobili["idealista:1"].categoria == Categoria.ASTA
+
+
+def test_non_online_e_riattivato():
+    s = consolida(
+        email(annuncio("idealista:1")),
+        email(annuncio("idealista:1", evento=Evento.NON_ONLINE, ricevuto_il=dopo(1)), ore=1),
+        email(annuncio("idealista:1", ricevuto_il=dopo(2)), ore=2),
+    )
+    assert [e.tipo for e in s.nuovi_eventi] == [Evento.NUOVO, Evento.NON_ONLINE, Evento.RIATTIVATO]
+    assert s.immobili["idealista:1"].inserzioni[0].online
+
+
+def test_email_piu_vecchia_riempie_ma_non_sovrascrive():
+    s = consolida(
+        email(annuncio("idealista:1", locali=3, ricevuto_il=dopo(10)), ore=10),
+        email(annuncio("idealista:1", locali=2, bagni=1, prezzo=130_000), ore=0),
+    )
+    imm = s.immobili["idealista:1"]
+    assert imm.locali.valore == 3
+    assert imm.bagni.valore == 1
+    assert imm.prezzo.valore == 118_000
+    assert imm.prima_vista == ORA
+    assert len(s.nuovi_eventi) == 1
+
+
+def test_errore_registrato_senza_immobile():
+    s = consolida(email(errore="nessun annuncio estratto"))
+    (evento,) = s.nuovi_eventi
+    assert evento.tipo == Evento.ERRORE
+    assert evento.immobile is None
+    assert evento.portale == Portale.IDEALISTA
+    assert evento.dettaglio == "nessun annuncio estratto"
+
+
+def test_fonti_e_ricerche_dell_inserzione():
+    s = consolida(
+        email(annuncio("idealista:1", ricerca="Ricerca B")),
+        email(annuncio("idealista:1", ricerca="Ricerca A", ricevuto_il=dopo(1)), ore=1),
+    )
+    assert s.immobili["idealista:1"].inserzioni[0].ricerche == ["Ricerca B", "Ricerca A"]

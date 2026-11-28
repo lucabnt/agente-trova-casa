@@ -1,7 +1,5 @@
 """Regole sui doppioni (doc 06, D11, doc 10 §10.5)."""
 
-from datetime import UTC, datetime
-
 import pytest
 
 from agente_casa.doppioni import (
@@ -11,74 +9,8 @@ from agente_casa.doppioni import (
     indirizzi_compatibili,
     normalizza_indirizzo,
 )
-from agente_casa.model import (
-    AnnuncioGrezzo,
-    Campo,
-    Categoria,
-    DatiAsta,
-    Evento,
-    Fonte,
-    Immobile,
-    Inserzione,
-    Piano,
-    Portale,
-    Provenienza,
-    Stato,
-    Unione,
-)
-
-ORA = datetime(2026, 11, 1, 15, 27, tzinfo=UTC)
-
-
-def c(valore):
-    return Campo(valore=valore, provenienza=Provenienza.EMAIL, stato=Stato.OK)
-
-
-def annuncio(id_="idealista:1", **campi) -> AnnuncioGrezzo:
-    portale = Portale(id_.split(":")[0])
-    base = {
-        "comune": "Arlo",
-        "mq": 40,
-        "prezzo": 118_000,
-        "indirizzo": None,
-        "piano": None,
-        "agenzia": None,
-    }
-    base.update(campi)
-    categoria = base.pop("categoria", Categoria.MERCATO)
-    asta = base.pop("asta", None)
-    return AnnuncioGrezzo(
-        id=id_,
-        portale=portale,
-        id_provvisorio=False,
-        evento=Evento.NUOVO,
-        fonte=Fonte.RICERCA,
-        tipo_email="prova",
-        ricevuto_il=ORA,
-        categoria=categoria,
-        asta=asta,
-        **{k: c(v) if v is not None else Campo() for k, v in base.items()},
-    )
-
-
-def immobile_da(a: AnnuncioGrezzo) -> Immobile:
-    dati = a.model_dump(include=set(Immobile.model_fields) - {"id", "inserzioni"})
-    return Immobile(
-        id=a.id,
-        prima_vista=ORA,
-        ultima_vista=ORA,
-        inserzioni=[
-            Inserzione(
-                id=a.id,
-                portale=a.portale,
-                agenzia=a.agenzia.valore,
-                prezzo=a.prezzo.valore,
-                prima_vista=ORA,
-                ultima_vista=ORA,
-            )
-        ],
-        **{k: v for k, v in dati.items() if k not in ("prima_vista", "ultima_vista")},
-    )
+from agente_casa.model import Categoria, DatiAsta, Piano, Unione
+from fabbrica import annuncio, c, immobile_da
 
 
 @pytest.mark.parametrize(
