@@ -21,6 +21,7 @@ Ultimo aggiornamento: 28/11/2026.
 | D11 | Le aste si tengono, come categoria separata con criteri propri | criterio `non_contiene: asta` dell'esempio (doc 5) |
 | D12 | Un repository pubblico, che ogni utente copia in privato e dà al proprio agente come contesto | repository privato unico di D2 |
 | D13 | Punteggio solo a regole, nel workflow; i criteri morbidi diventano domande per l'agente | criteri morbidi valutati dall'LLM nel punteggio (doc 5 §5.1) |
+| D14 | Notifiche Telegram facoltative, solo alla chat dell'utente, una per immobile e prezzo; i comandi da Telegram dopo | pulsanti di azione letti da `sync.yml` (D5) |
 
 ## D1. Fonte primaria: le email di avviso
 
@@ -102,6 +103,8 @@ Portali ─avvisi─▶ Gmail dedicato (casa/avvisi)
 Il Google Sheet diventa facoltativo, al massimo come vista in sola lettura.
 
 ## D5. Telegram senza server
+
+Dettagli in vigore in D14 (notifiche facoltative, registro, primo giro, silenzio notturno).
 
 - **Notifiche:** il workflow chiama `sendMessage`.
 - **Pulsanti con link** (apri annuncio, apri dossier su GitHub): funzionano senza backend.
@@ -264,6 +267,36 @@ strutturato scritto da un LLM (regola 3 di `CLAUDE.md`).
   questi campi pesano sul `massimo` più che sul punteggio;
 - sull'archivio di prova (1.564 immobili online) i dati delle aste (offerta minima, termine)
   mancano in quasi tutti i casi, finché non arriva l'arricchimento dalla pagina (D8).
+
+## D14. Notifiche Telegram facoltative
+
+Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEGRAM_BOT_TOKEN` e
+`TELEGRAM_CHAT_ID`; senza, i workflow saltano il passo senza errori.
+
+- **Da `sync.yml`:** dopo il punteggio, `agente-casa notifica` manda gli immobili con `notifica` in
+  `sopra_soglia` e non scartati. Il messaggio contiene punteggio, dati, ribasso, i motivi che hanno
+  dato punti e il pulsante "Apri su <portale>" (solo Idealista: per Immobiliare.it le email hanno
+  solo il link di tracciamento, che non si conserva).
+- **Una volta per immobile e prezzo:** il registro è `data/notifiche.jsonl`, solo aggiunte. Un
+  ribasso o un nuovo tentativo d'asta fanno tornare l'immobile; rielaborare le stesse email no.
+- **Primo giro:** senza registro, gli immobili già sopra soglia si registrano senza inviarli e
+  arriva un solo messaggio di riepilogo. Al massimo 10 messaggi per giro, poi uno con il numero
+  degli altri.
+- **Silenzio notturno:** `notifiche.silenzio_notturno` di `criteri.yaml`, ora italiana: i messaggi
+  arrivano senza suono.
+- **Da `notify.yml`:** al push di file in `dossier/` o `report/`, titolo e sezione "In breve" con
+  il link al file su GitHub. L'agente non conosce il token.
+- **Regola 4 di `CLAUDE.md`:** l'eccezione vale solo per la chat dell'utente, mai per agenzie o
+  terzi.
+
+**Cosa si accetta:**
+- un errore di Telegram non blocca il commit dei dati (`continue-on-error`): i messaggi mancanti
+  partono al giro successivo. Se invece fallisce il push dopo un invio, il messaggio può arrivare
+  due volte;
+- i messaggi passano dai server di Telegram: contengono dati degli annunci, non dell'utente.
+
+**Rimandato:** i comandi da Telegram (👍, `/scarta <id>`). Il codice non può scrivere
+`decisioni.yaml`, quindi andranno in un file a parte che l'agente propone di riportare.
 
 ## Domande aperte
 

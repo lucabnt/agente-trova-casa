@@ -1,0 +1,57 @@
+# Dossier e report scritti dall'agente → riassunto su Telegram (D5, D14). Facoltativo.
+#
+# Gira solo nella copia privata e solo se ci sono i segreti TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.
+# L'agente non conosce il token: scrive file, e il messaggio lo manda questo workflow.
+name: notify
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dossier/**.md"
+      - "report/**.md"
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - name: Controlla i segreti
+        id: segreti
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "::notice::Telegram non configurato: notifiche saltate."
+            echo "pronto=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "pronto=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.segreti.outputs.pronto == 'true'
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v6
+        if: steps.segreti.outputs.pronto == 'true'
+
+      - name: Manda i file nuovi o modificati
+        if: steps.segreti.outputs.pronto == 'true'
+        env:
+          PRIMA: ${{ github.event.before }}
+        run: |
+          if [ -z "$PRIMA" ] || [ "$PRIMA" = "0000000000000000000000000000000000000000" ]; then
+            PRIMA="$(git rev-parse HEAD~1)"
+          fi
+          mapfile -t file < <(git diff --name-only --diff-filter=AM "$PRIMA" "$GITHUB_SHA" -- 'dossier/*.md' 'report/*.md')
+          if [ "${#file[@]}" -eq 0 ]; then
+            echo "Nessun dossier o report nuovo."
+            exit 0
+          fi
+          uv run --locked agente-casa notifica-file "${file[@]}"             --link-base "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA"

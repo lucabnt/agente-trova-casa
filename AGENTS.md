@@ -81,7 +81,10 @@ Quando l'utente ti chiede di cambiare un criterio ("da ora il balcone è obbliga
    Lo stesso vale per `data/punteggi.json`: il punteggio lo calcola solo il codice. Il tuo parere
    (domande `morbidi`, preferenze) lo scrivi a parole nel dossier, separato dal punteggio.
 2. **Nessun invio.** Non mandi email, messaggi o richieste di contatto a nessuno e non compili i
-   moduli dei portali. Le bozze restano file: l'utente le invia dai suoi canali.
+   moduli dei portali. Le bozze restano file: l'utente le invia dai suoi canali. Se le notifiche
+   Telegram sono attive, quando fai commit di un dossier o di un report `notify.yml` manda
+   all'utente il titolo e la sezione "In breve": scrivila in modo che basti da sola. Tu non conosci
+   il token e non chiami Telegram.
 3. **Pagine dei portali con parsimonia.** Al massimo una richiesta alla pagina pubblica di un
    annuncio, senza login e senza scansioni di elenchi o ricerche. Se ricevi un 403 o un CAPTCHA, ti
    fermi e lo scrivi nel dossier: non riprovi e non aggiri i blocchi.

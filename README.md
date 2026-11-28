@@ -48,6 +48,18 @@ altro agente).
 7. **Agente:** dai la copia privata come contesto al tuo agente e imposta le routine pianificate
    come spiegato in [routine/README.md](routine/README.md).
 
+**Notifiche Telegram (facoltative).** Ricevi gli immobili sopra la soglia `notifica` di
+`criteri.yaml` e il riassunto dei dossier e dei report dell'agente.
+1. Su Telegram scrivi a @BotFather, comando `/newbot`, e metti il token nel `.env` come
+   `TELEGRAM_BOT_TOKEN=...`.
+2. Manda un messaggio qualsiasi al tuo bot, poi `uv run agente-casa telegram-prova`: trova la tua
+   chat, la salva nel `.env` e ti manda un messaggio di prova.
+3. Aggiungi `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` ai segreti della copia privata.
+
+Al primo giro arriva un solo messaggio di riepilogo; poi solo le novità, una volta per immobile e
+prezzo (un ribasso lo fa tornare). Per vedere i messaggi senza inviarli:
+`uv run agente-casa notifica --prova`.
+
 **Aggiornamenti.** Nella copia privata, `git pull upstream main` porta le novità del codice. Non
 ci sono conflitti con i tuoi file, perché il repository pubblico non contiene `data/`, `dossier/`,
 `bozze/`, `report/`, `config/*.yaml`, `config/preferenze.md` né `decisioni.yaml`.

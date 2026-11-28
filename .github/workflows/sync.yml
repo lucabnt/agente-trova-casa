@@ -5,6 +5,7 @@
 # così nessun dato personale finisce in un repository visibile a tutti.
 # Segreti richiesti (Settings → Secrets and variables → Actions):
 # GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN.
+# Facoltativi, per le notifiche: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID (D14).
 name: sync
 
 on:
@@ -73,6 +74,16 @@ jobs:
         if: steps.segreti.outputs.pronto == 'true'
         # Senza config/criteri.yaml il comando avvisa e non scrive nulla.
         run: uv run --locked agente-casa punteggio --dati data --config config
+
+      - name: Notifiche Telegram (facoltative)
+        if: steps.segreti.outputs.pronto == 'true'
+        # Senza i segreti Telegram il comando avvisa e non fa nulla. Un errore di Telegram non
+        # deve bloccare il commit dei dati: il giro successivo riprova i messaggi mancanti.
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: uv run --locked agente-casa notifica --dati data --config config
 
       - name: Commit di data/ se è cambiato qualcosa
         if: steps.segreti.outputs.pronto == 'true'

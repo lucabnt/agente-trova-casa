@@ -25,8 +25,10 @@ Ci sono due ruoli, con regole diverse:
 3. **L'LLM non scrive mai campi strutturati.** Prezzi, m², locali, piano, date e tutti i campi dei
    modelli li producono solo i parser deterministici. Un LLM (o l'agente) può scrivere testo libero
    (dossier, bozze, note) e proporre correzioni ai parser tramite PR con un nuovo esempio di test.
-4. **Nessun invio di messaggi.** Il codice non invia email, messaggi o richieste di contatto
-   a nessuno. Le bozze si scrivono su file; l'invio lo fa l'utente dai suoi canali (D6).
+4. **Nessun invio di messaggi ad altri.** Il codice non invia email, messaggi o richieste di
+   contatto ad agenzie o ad altre persone. Le bozze si scrivono su file; l'invio lo fa l'utente
+   dai suoi canali (D6). L'unica eccezione sono le notifiche Telegram facoltative, e solo verso la
+   chat dell'utente configurata in `TELEGRAM_CHAT_ID` (D14).
 5. **`decisioni.yaml` non va mai toccato dal codice.** È dell'utente: si legge, non si scrive.
 
 ## Convenzioni dei dati (D4)
@@ -47,6 +49,8 @@ Ci sono due ruoli, con regole diverse:
 - `src/agente_casa/doppioni.py`, `consolida.py`, `archivio.py`: da annunci a immobili in `data/`
   (regole sui doppioni, storico prezzi, eventi, indice). Rielaborare le stesse email non cambia nulla.
 - `tests/fixtures/<portale>/*.eml` + `*.expected.json`: golden test.
+- `src/agente_casa/telegram.py`: notifiche facoltative (D14), con registro in
+  `data/notifiche.jsonl`; `notify.yml` manda i riassunti di dossier e report.
 - `src/agente_casa/criteri.py`, `punteggio.py`: linguaggio dei criteri (validato, schema in
   `schemas/criteri.schema.json`) e punteggio a regole in `data/punteggi.json` (D13).
 - `AGENTS.md`, `routine/`, `decisioni.example.yaml`, `config/*.example.yaml`: per l'agente e per
@@ -67,6 +71,8 @@ uv run agente-casa gmail-token --client <client_oauth.json>   # consenso una tan
 uv run agente-casa gmail-prova --massimo 50                    # sola lettura da casa/avvisi
 uv run agente-casa inizializza                                 # config/ dagli esempi
 uv run agente-casa punteggio --dati <cartella> --mostra 20      # oppure --controlla
+uv run agente-casa telegram-prova                              # trova la chat, scrive .env
+uv run agente-casa notifica --dati <cartella> --prova          # messaggi senza inviarli
 ```
 
 Gmail (`src/agente_casa/gmail.py`): solo richieste GET, nessun invio e nessuna modifica alle
