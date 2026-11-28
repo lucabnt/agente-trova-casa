@@ -86,6 +86,13 @@ Idealista gli avvisi immediati). Il ritardo dell'agente dipende soprattutto da q
 5. **Pubblica l'app** (schermata di consenso → "Pubblica app"). In stato "Testing" il permesso
    scade dopo 7 giorni e il workflow si fermerebbe. Per un uso personale non serve la verifica di
    Google: al consenso vedrai l'avviso "app non verificata", da accettare con "Avanzate".
+   Il pulsante si attiva solo quando la pagina **Branding** è completa:
+   - home page: il link al repository pubblico del progetto;
+   - norme sulla privacy: il link a `PRIVACY.md` nello stesso repository;
+   - domini autorizzati: `github.com`;
+   - nessun logo: con un logo Google chiede la verifica;
+   - controlla gli indirizzi email: uno sbagliato (per esempio `.coom`) blocca la pubblicazione
+     senza dirlo.
 6. Sul tuo PC:
    ```powershell
    uv run agente-casa gmail-token --client <file json scaricato>
