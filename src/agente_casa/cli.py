@@ -138,13 +138,21 @@ def _consolida(args: argparse.Namespace) -> int:
         print("errore: indica un file .mbox/.eml oppure --gmail", file=sys.stderr)
         return 2
     if args.gmail:
+        from google.auth.exceptions import RefreshError
+
         from agente_casa import gmail
 
         try:
             client = gmail.ClientGmail(gmail.sessione(gmail.configurazione(Path(args.env))))
-            coppie = list(client.leggi(args.etichetta, args.massimo))
+            coppie = list(client.leggi(args.etichetta, args.massimo or None, args.query or None))
         except gmail.ErroreGmail as e:
             print(f"errore: {e}", file=sys.stderr)
+            return 1
+        except RefreshError:
+            print(
+                "errore: refresh token scaduto o revocato; rifai `agente-casa gmail-token`",
+                file=sys.stderr,
+            )
             return 1
     else:
         from agente_casa.sorgenti import leggi_email
@@ -277,7 +285,12 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("sorgente", nargs="?", help="file .mbox o .eml")
     p.add_argument("--gmail", action="store_true", help="legge da Gmail invece che da un file")
     p.add_argument("--etichetta", default="casa/avvisi", help="etichetta Gmail (con --gmail)")
-    p.add_argument("--massimo", type=int, default=500, help="email massime da Gmail")
+    p.add_argument(
+        "--massimo", type=int, default=500, help="email massime da Gmail (0 = nessun limite)"
+    )
+    p.add_argument(
+        "--query", help="filtro di ricerca Gmail, per esempio newer_than:7d (con --gmail)"
+    )
     p.add_argument("--env", default=".env", help="file con le credenziali Gmail")
     p.add_argument("--dati", default="data", help="cartella dei dati")
     p.add_argument(

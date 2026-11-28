@@ -138,12 +138,19 @@ class ClientGmail:
             f"etichetta {nome!r} non trovata in Gmail; etichette casa*: {', '.join(simili) or '-'}"
         )
 
-    def id_messaggi(self, id_etichetta: str, massimo: int | None = None) -> Iterator[str]:
-        """ID dei messaggi con l'etichetta, dal più recente."""
+    def id_messaggi(
+        self, id_etichetta: str, massimo: int | None = None, query: str | None = None
+    ) -> Iterator[str]:
+        """ID dei messaggi con l'etichetta, dal più recente.
+
+        ``query`` è un filtro di ricerca di Gmail, per esempio ``newer_than:7d``.
+        """
         pagina: str | None = None
         letti = 0
         while True:
             parametri: dict = {"labelIds": id_etichetta, "maxResults": 500}
+            if query:
+                parametri["q"] = query
             if massimo is not None:
                 parametri["maxResults"] = min(500, massimo - letti)
             if pagina:
@@ -164,11 +171,14 @@ class ClientGmail:
         return email.message_from_bytes(dati, policy=email.policy.default)
 
     def leggi(
-        self, etichetta: str = ETICHETTA_AVVISI, massimo: int | None = None
+        self,
+        etichetta: str = ETICHETTA_AVVISI,
+        massimo: int | None = None,
+        query: str | None = None,
     ) -> Iterator[tuple[str, EmailMessage]]:
         """Coppie (riferimento, messaggio) come ``sorgenti.leggi_email``.
 
         Il riferimento è ``gmail:<id del messaggio>``.
         """
-        for id_msg in self.id_messaggi(self.id_etichetta(etichetta), massimo):
+        for id_msg in self.id_messaggi(self.id_etichetta(etichetta), massimo, query):
             yield f"gmail:{id_msg}", self.messaggio(id_msg)

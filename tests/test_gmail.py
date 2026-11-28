@@ -75,6 +75,24 @@ def test_leggi_rispetta_il_massimo():
     assert [p["maxResults"] for u, p in sessione.richieste if u == "/messages"] == [2]
 
 
+def test_leggi_passa_il_filtro_di_ricerca():
+    sessione = SessioneFinta(ESEMPI, pagina=500)
+    list(gmail.ClientGmail(sessione).leggi(query="newer_than:7d"))
+    assert [p.get("q") for u, p in sessione.richieste if u == "/messages"] == ["newer_than:7d"]
+
+
+def test_cli_consolida_da_gmail(tmp_path, monkeypatch, capsys):
+    sessione = SessioneFinta(ESEMPI, pagina=500)
+    monkeypatch.setattr(gmail, "configurazione", lambda _: {})
+    monkeypatch.setattr(gmail, "sessione", lambda _: sessione)
+    dati = tmp_path / "data"
+    argomenti = ["consolida", "--gmail", "--query", "newer_than:7d", "--massimo", "0"]
+    assert main([*argomenti, "--dati", str(dati)]) == 0
+    assert "Email lette: 3" in capsys.readouterr().out
+    assert (dati / "indice.json").exists()
+    assert [p.get("q") for u, p in sessione.richieste if u == "/messages"] == ["newer_than:7d"]
+
+
 def test_etichetta_mancante():
     with pytest.raises(gmail.ErroreGmail, match="non trovata"):
         list(gmail.ClientGmail(SessioneFinta(ESEMPI)).leggi("casa/altro"))
