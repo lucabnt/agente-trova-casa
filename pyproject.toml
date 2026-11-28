@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Agente che segue la ricerca della casa a partire dalle email di avviso dei portali"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "beautifulsoup4>=4.12",
     "google-auth>=2.30",
