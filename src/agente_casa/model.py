@@ -41,6 +41,23 @@ class Evento(StrEnum):
     NON_ONLINE = "non_online"
     RIATTIVATO = "riattivato"
     NUOVE_FOTO = "nuove_foto"
+    NUOVA_INSERZIONE = "nuova_inserzione"
+    """Un immobile già noto compare su un altro portale o con un'altra agenzia."""
+    NUOVO_TENTATIVO = "nuovo_tentativo"
+    """Un'asta già nota torna con la base ribassata (D11)."""
+    ERRORE = "errore"
+    """Email non gestita dal parser (D7 punto 4)."""
+
+
+class Unione(StrEnum):
+    """Regola con cui un'inserzione è stata attribuita all'immobile (doppioni)."""
+
+    PRIMA = "prima"
+    """Prima inserzione: ha creato l'immobile."""
+    ASTA = "asta"
+    """Stessi tribunale, procedura e lotto (D11)."""
+    TOLLERANZE = "tolleranze"
+    """Stesso comune e categoria, m² ±3, prezzo ±3%, piano e indirizzo compatibili."""
 
 
 class Fonte(StrEnum):
@@ -183,6 +200,10 @@ class Inserzione(BaseModel):
     prima_vista: AwareDatetime
     ultima_vista: AwareDatetime
     online: bool = True
+    id_provvisorio: bool = False
+    unita_per: Unione = Unione.PRIMA
+    fonti: list[Fonte] = Field(default_factory=list)
+    ricerche: list[str] = Field(default_factory=list)
 
 
 class PuntoPrezzo(BaseModel):
@@ -191,6 +212,7 @@ class PuntoPrezzo(BaseModel):
     data: AwareDatetime
     prezzo: int
     portale: Portale
+    inserzione: str = Field(pattern=_ID_PATTERN)
 
 
 class Immobile(DatiImmobile):
@@ -203,7 +225,24 @@ class Immobile(DatiImmobile):
     ultima_vista: AwareDatetime
 
 
+class EventoRegistrato(BaseModel):
+    """Una riga di ``data/eventi/AAAA-MM/AAAA-MM-GG.jsonl``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    data: AwareDatetime
+    tipo: Evento
+    immobile: str | None = Field(default=None, pattern=_ID_PATTERN)
+    inserzione: str | None = Field(default=None, pattern=_ID_PATTERN)
+    portale: Portale | None = None
+    prezzo: int | None = None
+    prezzo_precedente: int | None = None
+    email: str = Field(description="impronta dell'email (hash del Message-ID), non l'email")
+    dettaglio: str | None = None
+
+
 MODELLI_ESPORTATI: dict[str, type[BaseModel]] = {
     "annuncio_grezzo": AnnuncioGrezzo,
     "immobile": Immobile,
+    "evento": EventoRegistrato,
 }

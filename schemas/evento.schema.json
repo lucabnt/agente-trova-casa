@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "Evento": {
+      "enum": [
+        "nuovo",
+        "ribasso",
+        "variazione_prezzo",
+        "non_online",
+        "riattivato",
+        "nuove_foto",
+        "nuova_inserzione",
+        "nuovo_tentativo",
+        "errore"
+      ],
+      "title": "Evento",
+      "type": "string"
+    },
+    "Portale": {
+      "enum": [
+        "immobiliare",
+        "idealista",
+        "casait",
+        "subito",
+        "wikicasa"
+      ],
+      "title": "Portale",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Una riga di ``data/eventi/AAAA-MM/AAAA-MM-GG.jsonl``.",
+  "properties": {
+    "data": {
+      "format": "date-time",
+      "title": "Data",
+      "type": "string"
+    },
+    "tipo": {
+      "$ref": "#/$defs/Evento"
+    },
+    "immobile": {
+      "anyOf": [
+        {
+          "pattern": "^(immobiliare|idealista|casait|subito|wikicasa):[A-Za-z0-9_-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Immobile"
+    },
+    "inserzione": {
+      "anyOf": [
+        {
+          "pattern": "^(immobiliare|idealista|casait|subito|wikicasa):[A-Za-z0-9_-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Inserzione"
+    },
+    "portale": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Portale"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "prezzo": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prezzo"
+    },
+    "prezzo_precedente": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prezzo Precedente"
+    },
+    "email": {
+      "description": "impronta dell'email (hash del Message-ID), non l'email",
+      "title": "Email",
+      "type": "string"
+    },
+    "dettaglio": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dettaglio"
+    }
+  },
+  "required": [
+    "data",
+    "tipo",
+    "email"
+  ],
+  "title": "EventoRegistrato",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agente-casa.local/schemas/evento.schema.json"
+}

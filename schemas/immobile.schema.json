@@ -415,6 +415,15 @@
       "title": "DatiAsta",
       "type": "object"
     },
+    "Fonte": {
+      "enum": [
+        "ricerca",
+        "suggerimento",
+        "preferito"
+      ],
+      "title": "Fonte",
+      "type": "string"
+    },
     "Inserzione": {
       "additionalProperties": false,
       "description": "Un link su un portale che pubblica l'immobile.",
@@ -477,6 +486,29 @@
           "default": true,
           "title": "Online",
           "type": "boolean"
+        },
+        "id_provvisorio": {
+          "default": false,
+          "title": "Id Provvisorio",
+          "type": "boolean"
+        },
+        "unita_per": {
+          "$ref": "#/$defs/Unione",
+          "default": "prima"
+        },
+        "fonti": {
+          "items": {
+            "$ref": "#/$defs/Fonte"
+          },
+          "title": "Fonti",
+          "type": "array"
+        },
+        "ricerche": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ricerche",
+          "type": "array"
         }
       },
       "required": [
@@ -558,12 +590,18 @@
         },
         "portale": {
           "$ref": "#/$defs/Portale"
+        },
+        "inserzione": {
+          "pattern": "^(immobiliare|idealista|casait|subito|wikicasa):[A-Za-z0-9_-]+$",
+          "title": "Inserzione",
+          "type": "string"
         }
       },
       "required": [
         "data",
         "prezzo",
-        "portale"
+        "portale",
+        "inserzione"
       ],
       "title": "PuntoPrezzo",
       "type": "object"
@@ -574,6 +612,16 @@
         "da_verificare"
       ],
       "title": "Stato",
+      "type": "string"
+    },
+    "Unione": {
+      "description": "Regola con cui un'inserzione è stata attribuita all'immobile (doppioni).",
+      "enum": [
+        "prima",
+        "asta",
+        "tolleranze"
+      ],
+      "title": "Unione",
       "type": "string"
     }
   },

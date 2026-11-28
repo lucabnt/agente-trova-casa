@@ -422,7 +422,10 @@
         "variazione_prezzo",
         "non_online",
         "riattivato",
-        "nuove_foto"
+        "nuove_foto",
+        "nuova_inserzione",
+        "nuovo_tentativo",
+        "errore"
       ],
       "title": "Evento",
       "type": "string"
