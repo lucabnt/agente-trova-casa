@@ -41,6 +41,48 @@ _ODONIMI = frozenset(
         "borgo",
     }
 )
+# Abbreviazioni frequenti negli indirizzi italiani, scritte senza punti: ``p.za`` → ``pza``.
+_ABBREVIAZIONI = {
+    "vle": "viale",
+    "pza": "piazza",
+    "pzza": "piazza",
+    "ple": "piazzale",
+    "pzle": "piazzale",
+    "lgo": "largo",
+    "vlo": "vicolo",
+    "vco": "vicolo",
+    "cso": "corso",
+    "str": "strada",
+    "loc": "localita",
+    "fraz": "frazione",
+    "bgo": "borgo",
+    "cda": "contrada",
+    "mons": "monsignore",
+    "card": "cardinale",
+    "dott": "dottor",
+    "prof": "professor",
+    "avv": "avvocato",
+    "ing": "ingegner",
+    "cav": "cavaliere",
+    "gen": "generale",
+    "ten": "tenente",
+    "sen": "senatore",
+    "on": "onorevole",
+    "flli": "fratelli",
+    "sta": "santa",
+    "sto": "santo",
+}
+# Parole italiane o sigle che diventano abbreviazioni solo se scritte con il punto.
+_SOLO_COL_PUNTO = frozenset({"str", "gen", "ten", "sen", "on", "sta", "sto"})
+_RE_PAROLA = re.compile(r"\b[a-z]+(?:\.[a-z]+)*\.?")
+
+
+def _espandi(m: re.Match[str]) -> str:
+    parola = m.group()
+    chiave = parola.replace(".", "")
+    if chiave not in _ABBREVIAZIONI or (chiave in _SOLO_COL_PUNTO and "." not in parola):
+        return parola
+    return _ABBREVIAZIONI[chiave] + " "
 
 
 def _romano(parola: str) -> str:
@@ -68,10 +110,12 @@ def normalizza_comune(testo: str | None) -> str | None:
 def normalizza_indirizzo(testo: str | None) -> str | None:
     """Forma confrontabile di un indirizzo (doc 10 §10.5).
 
-    Minuscole e senza accenti; numeri romani in arabi; tolti punteggiatura, "snc", iniziali
-    puntate (``G. Marconi``), tipo di strada (via, piazza, largo…) e CAP.
+    Minuscole e senza accenti; abbreviazioni sciolte (``P.za``, ``Mons.``, ``F.lli``); numeri
+    romani in arabi; tolti punteggiatura, "snc", iniziali puntate (``G. Marconi``), tipo di strada
+    (via, piazza, largo…) e CAP.
     """
     t = _senza_accenti(n.pulisci_testo(testo).lower())
+    t = _RE_PAROLA.sub(_espandi, t)
     t = _RE_INIZIALE.sub(" ", _RE_SNC.sub(" ", t))
     parole = [_romano(p) for p in re.sub(r"[^\w]+", " ", t).split()]
     parole = [

@@ -26,11 +26,33 @@ from fabbrica import annuncio, c, immobile_da
         ("Via Ai Bastià, 112", "ai bastia 112"),
         ("largo piazza vecchia 24", "vecchia 24"),
         ("via A. Gramsci, 99064 piazza Italia", "gramsci italia"),
+        ("P.za Garibaldi, 3", "garibaldi 3"),
+        ("V.le Italia 12", "italia 12"),
+        ("C.so Magenta", "magenta"),
+        ("Via Mons. G. Bonaventi, 4", "monsignore bonaventi 4"),
+        ("Via F.lli Rosselli", "fratelli rosselli"),
+        ("Via On. Matteotti", "onorevole matteotti"),
+        ("Via S.ta Maria", "santa maria"),
+        ("Via Sta Maria", "sta maria"),
         (None, None),
     ],
 )
 def test_normalizza_indirizzo(testo, atteso):
     assert normalizza_indirizzo(testo) == atteso
+
+
+@pytest.mark.parametrize(
+    ("a", "b"),
+    [
+        ("Via Mons. G. Bonaventi, 4", "Via Monsignore Bonaventi 4"),
+        ("P.zza Vittoria 1", "Piazza della Vittoria, 1"),
+        ("Via Card. Ferrari", "via Cardinale Ferrari"),
+        ("Via F.lli Bandiera 8", "Via Fratelli Bandiera, 8"),
+        ("Via Gen. Cantore", "Via Generale Cantore"),
+    ],
+)
+def test_abbreviazioni_compatibili(a, b):
+    assert indirizzi_compatibili(a, b)
 
 
 def test_indirizzi_compatibili():
