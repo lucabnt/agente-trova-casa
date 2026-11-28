@@ -1,4 +1,5 @@
-# Ogni ora: email di avviso da Gmail → estrazione → doppioni → commit di data/ (D2, D12).
+# Ogni ora: email di avviso da Gmail → estrazione → doppioni → punteggio → commit di data/
+# (D2, D12, D13).
 #
 # Gira solo nella tua copia privata del repository: nel repository pubblico il job viene saltato,
 # così nessun dato personale finisce in un repository visibile a tutti.
@@ -9,6 +10,12 @@ name: sync
 on:
   schedule:
     - cron: "5 * * * *"
+  # Criteri cambiati: ricalcola subito i punteggi, senza aspettare il giro orario (D13).
+  push:
+    branches: [main]
+    paths:
+      - config/criteri.yaml
+      - config/criteri-aste.yaml
   workflow_dispatch:
     inputs:
       tutte:
@@ -61,6 +68,11 @@ jobs:
             filtro=(--query "newer_than:7d")
           fi
           uv run --locked agente-casa consolida --gmail "${filtro[@]}" --dati data
+
+      - name: Punteggio a regole
+        if: steps.segreti.outputs.pronto == 'true'
+        # Senza config/criteri.yaml il comando avvisa e non scrive nulla.
+        run: uv run --locked agente-casa punteggio --dati data --config config
 
       - name: Commit di data/ se è cambiato qualcosa
         if: steps.segreti.outputs.pronto == 'true'

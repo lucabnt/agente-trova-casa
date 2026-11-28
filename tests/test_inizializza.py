@@ -44,6 +44,15 @@ def test_yaml_validi():
         assert yaml.safe_load(leggi(p)), p.name
 
 
+def test_sync_ricalcola_il_punteggio_quando_cambiano_i_criteri():
+    flusso = yaml.safe_load(leggi(WORKFLOW / "sync.yml"))
+    # PyYAML legge la chiave "on" come True.
+    eventi = flusso[True]
+    assert eventi["push"]["paths"] == ["config/criteri.yaml", "config/criteri-aste.yaml"]
+    passi = [p.get("run", "") for p in flusso["jobs"]["sync"]["steps"]]
+    assert any("agente-casa punteggio" in r for r in passi)
+
+
 def test_sync_solo_nella_copia_privata():
     testo = leggi(WORKFLOW / "sync.yml")
     flusso = yaml.safe_load(testo)
@@ -59,7 +68,15 @@ def test_ci_blocca_i_dati_nel_repository_pubblico():
     passi = flusso["jobs"]["test"]["steps"]
     controllo = next(p for p in passi if p.get("name", "").startswith("Nessun dato personale"))
     assert controllo["if"] == "${{ !github.event.repository.private }}"
-    for percorso in ("data", "dossier", "bozze", "report", "config/criteri.yaml", "decisioni.yaml"):
+    for percorso in (
+        "data",
+        "dossier",
+        "bozze",
+        "report",
+        "config/criteri.yaml",
+        "config/preferenze.md",
+        "decisioni.yaml",
+    ):
         assert percorso in controllo["run"]
 
 
@@ -73,8 +90,8 @@ def test_gitignore_lascia_committare_i_dati_nella_copia_privata():
 @pytest.fixture
 def copia(tmp_path):
     shutil.copytree(RADICE / "config", tmp_path / "config")
-    for vero in (tmp_path / "config").glob("*.yaml"):
-        if not vero.name.endswith(".example.yaml") and vero.name != "gmail_filters.yaml":
+    for vero in (tmp_path / "config").glob("*.*"):
+        if ".example." not in vero.name and vero.name != "gmail_filters.yaml":
             vero.unlink()
     return tmp_path
 
@@ -84,6 +101,7 @@ def test_inizializza_crea_dagli_esempi_e_non_sovrascrive(copia):
     assert esito.creati == [
         "config/criteri-aste.yaml",
         "config/criteri.yaml",
+        "config/preferenze.md",
         "config/ricerche.yaml",
     ]
     assert leggi(copia / "config/criteri.yaml") == leggi(copia / "config/criteri.example.yaml")

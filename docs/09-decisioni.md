@@ -20,6 +20,7 @@ Ultimo aggiornamento: 28/11/2026.
 | D10 | Costo obiettivo: 0 € oltre al piano Pro | stima di costo (doc 6) |
 | D11 | Le aste si tengono, come categoria separata con criteri propri | criterio `non_contiene: asta` dell'esempio (doc 5) |
 | D12 | Un repository pubblico, che ogni utente copia in privato e dà al proprio agente come contesto | repository privato unico di D2 |
+| D13 | Punteggio solo a regole, nel workflow; i criteri morbidi diventano domande per l'agente | criteri morbidi valutati dall'LLM nel punteggio (doc 5 §5.1) |
 
 ## D1. Fonte primaria: le email di avviso
 
@@ -237,6 +238,32 @@ repository pubblico.
 
 **Cosa si accetta:** nel contesto dell'agente c'è anche il codice. `AGENTS.md` dice cosa leggere
 e vieta di modificare il codice durante le routine.
+
+## D13. Punteggio solo a regole
+
+- **Calcolo:** `agente-casa punteggio` applica `config/criteri.yaml` (mercato) e
+  `config/criteri-aste.yaml` (aste) agli immobili online e scrive `data/punteggi.json`. Gira in
+  `sync.yml` a ogni giro e a ogni commit sui criteri. È deterministico e non usa nessun LLM (D7).
+- **Criteri morbidi:** restano in `criteri.yaml` come domande (`nome`, `domanda`). Risponde
+  l'agente, a parole, nel dossier; il punteggio non cambia. Le preferenze non misurabili stanno in
+  `config/preferenze.md`, che legge solo l'agente.
+- **Validazione:** i criteri hanno un modello (`src/agente_casa/criteri.py`) e uno schema
+  (`schemas/criteri.schema.json`). Un campo o un tipo sconosciuto è un errore con l'elenco di quelli
+  ammessi, e nella copia privata la CI controlla i criteri veri dell'utente.
+- **Dati mancanti:** una regola su un dato mancante vale 0 e compare in `da_verificare`, accanto al
+  punteggio `massimo` raggiungibile. L'esito dipende solo dagli obbligatori.
+- **Modifiche:** l'utente modifica il file e fa commit, oppure chiede all'agente, che apre una PR
+  con l'effetto misurato sui dati (quanti immobili cambiano esito).
+
+**Perché:** D3 e D7 escludono l'LLM dai workflow, e un numero prodotto dall'LLM sarebbe un campo
+strutturato scritto da un LLM (regola 3 di `CLAUDE.md`).
+
+**Cosa si accetta:**
+- la distanza dal lavoro aspetta la geocodifica degli indirizzi;
+- classe energetica e spese condominiali mancano quasi sempre nelle email, quindi le regole su
+  questi campi pesano sul `massimo` più che sul punteggio;
+- sull'archivio di prova (1.564 immobili online) i dati delle aste (offerta minima, termine)
+  mancano in quasi tutti i casi, finché non arriva l'arricchimento dalla pagina (D8).
 
 ## Domande aperte
 

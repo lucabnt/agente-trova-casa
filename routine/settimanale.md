@@ -14,8 +14,14 @@ Scrivi `report/settimana-AAAA-Wnn.md` (settimana ISO appena conclusa) con:
 5. **Salute delle fonti:** portali senza email da più di 4 giorni
    (`data/indice.json`, `fonti.<portale>.ultimo_avviso`), eventi `errore` della settimana, campi
    spesso `da_verificare` per portale.
-6. **Proposte sui criteri:** se dai dati e dalle decisioni dell'utente emerge che un criterio
+6. **Punteggio e scelte dell'utente:** confronta `data/punteggi.json` con `decisioni.yaml`. Gli
+   immobili `interessante` hanno punteggi alti? Quelli `scartato` hanno punteggi bassi?
+7. **Proposte sui criteri:** se dai dati e dalle decisioni dell'utente emerge che un criterio
    scarta troppo o troppo poco, descrivi la modifica. Se è chiara, apri una pull request su
-   `config/` con la spiegazione; non applicarla da solo.
+   `config/` con la spiegazione; non applicarla da solo. Nella PR riporta l'effetto, misurato così:
+   copia `config/` in una cartella temporanea, applica lì la modifica e lancia
+   `uv run agente-casa punteggio --config <cartella> --uscita <cartella>/punteggi.json`; poi
+   confronta con `data/punteggi.json` quanti immobili cambiano esito e quali tra quelli segnati
+   in `decisioni.yaml`.
 
 Fai commit del report.

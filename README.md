@@ -26,8 +26,13 @@ altro agente).
    git push -u origin main
    ```
 2. **Configurazione.** `uv sync` e poi `uv run agente-casa inizializza`: crea `config/criteri.yaml`,
-   `config/criteri-aste.yaml` e `config/ricerche.yaml` dagli esempi. Modificali, crea
-   `decisioni.yaml` da `decisioni.example.yaml` e fai commit.
+   `config/criteri-aste.yaml`, `config/ricerche.yaml` e `config/preferenze.md` dagli esempi.
+   - `criteri*.yaml`: le regole del **punteggio**, applicate dal codice a ogni giro
+     ([linguaggio](docs/05-motore-priorita.md#58-linguaggio-in-vigore-d13)). Controlla le modifiche
+     con `uv run agente-casa punteggio --controlla`.
+   - `preferenze.md`: quello che conta per te ma non si misura, scritto a parole; lo legge l'agente.
+
+   Crea anche `decisioni.yaml` da `decisioni.example.yaml`, poi fai commit.
 3. **Gmail.** Account dedicato con le etichette e i filtri di
    [config/gmail_filters.yaml](config/gmail_filters.yaml), progetto Google Cloud con la Gmail API e
    un client OAuth di tipo "App desktop" ([doc 3](docs/03-account-e-sicurezza.md)). Poi
@@ -45,7 +50,7 @@ altro agente).
 
 **Aggiornamenti.** Nella copia privata, `git pull upstream main` porta le novità del codice. Non
 ci sono conflitti con i tuoi file, perché il repository pubblico non contiene `data/`, `dossier/`,
-`bozze/`, `report/`, `config/*.yaml` né `decisioni.yaml`.
+`bozze/`, `report/`, `config/*.yaml`, `config/preferenze.md` né `decisioni.yaml`.
 
 **Se qualcosa si ferma.** Se il workflow fallisce con "refresh token scaduto o revocato", rifai il
 passo 3 e aggiorna il segreto `GOOGLE_REFRESH_TOKEN`. GitHub ti avvisa per email quando un workflow

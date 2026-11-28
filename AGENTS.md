@@ -10,7 +10,8 @@ un altro agente che riceve questo repository come contesto.
 
 **Se `data/` contiene solo `.gitkeep`** sei nel repository pubblico, o in una copia non ancora
 avviata: non ci sono dati da leggere. Indica all'utente la sezione "Usarlo per la tua ricerca" del
-`README.md`. Se `config/criteri.yaml` manca, usa `config/criteri.example.yaml` e dillo all'utente.
+`README.md`. Se `config/criteri.yaml` manca, non c'è `data/punteggi.json`: usa `config/criteri.example.yaml`
+come riferimento e dillo all'utente.
 Se `decisioni.yaml` manca, consideralo vuoto.
 
 Per lavorare sul codice (parser, consolidamento) valgono invece le regole di sviluppo in
@@ -24,7 +25,9 @@ Per lavorare sul codice (parser, consolidamento) valgono invece le regole di svi
 | `data/immobili/<portale>_<id>.json` | scheda completa: dati, inserzioni sui portali, storico dei prezzi |
 | `data/eventi/AAAA-MM/AAAA-MM-GG.jsonl` | un evento per riga, giorno in UTC |
 | `data/storico_prezzi.csv` | tutti i prezzi visti, solo aggiunte |
-| `config/criteri.yaml`, `config/criteri-aste.yaml` | cosa cerca l'utente: requisiti obbligatori e pesi |
+| `data/punteggi.json` | punteggio a regole degli immobili online, già ordinato: `esito` (`ok`, `da_verificare`, `scartato`), `punteggio` e `massimo` (0-100), `motivi`, `da_verificare`, `scartato_da`, `sopra_soglia` |
+| `config/criteri.yaml`, `config/criteri-aste.yaml` | cosa cerca l'utente: requisiti obbligatori, regole con pesi, soglie e domande `morbidi` per te |
+| `config/preferenze.md` | preferenze dell'utente scritte a parole: usale nei dossier |
 | `config/ricerche.yaml` | le ricerche salvate sui portali |
 | `decisioni.yaml` | stato e note dell'utente su ogni immobile |
 | `dossier/`, `report/` | quello che hai già scritto: rileggilo prima di ripeterti |
@@ -61,12 +64,22 @@ bassa), `non_online`, `riattivato`, `nuove_foto`, `errore` (email che il parser 
 
 `decisioni.yaml` lo modifichi solo quando l'utente te lo chiede esplicitamente. Le modifiche a
 `config/` le proponi con una pull request, spiegando il perché; non le applichi da solo.
+Quando l'utente ti chiede di cambiare un criterio ("da ora il balcone è obbligatorio"):
+1. modifica una copia di `config/` in una cartella temporanea;
+2. controllala con `uv run agente-casa punteggio --config <cartella> --controlla`;
+3. misura l'effetto con `uv run agente-casa punteggio --config <cartella> --uscita
+   <cartella>/punteggi.json` e confrontalo con `data/punteggi.json` ("7 immobili verrebbero
+   scartati, 2 li avevi segnati come interessanti");
+4. apri la pull request con la modifica e l'effetto. I campi e i tipi di regola ammessi sono in
+   `schemas/criteri.schema.json` e in `docs/05-motore-priorita.md`.
 
 ## Regole
 
 1. **Non modificare `data/`.** Lo scrive solo `sync.yml`. Tu non scrivi mai campi strutturati
    (prezzi, m², locali, piano, date): se in una pagina trovi un valore diverso, lo riporti nel
    dossier citando la fonte.
+   Lo stesso vale per `data/punteggi.json`: il punteggio lo calcola solo il codice. Il tuo parere
+   (domande `morbidi`, preferenze) lo scrivi a parole nel dossier, separato dal punteggio.
 2. **Nessun invio.** Non mandi email, messaggi o richieste di contatto a nessuno e non compili i
    moduli dei portali. Le bozze restano file: l'utente le invia dai suoi canali.
 3. **Pagine dei portali con parsimonia.** Al massimo una richiesta alla pagina pubblica di un
@@ -87,7 +100,8 @@ bassa), `non_online`, `riattivato`, `nuove_foto`, `errore` (email che il parser 
 ID: <id> · Portali: <portali con link> · Prima vista: <data> · Stato: <da decisioni.yaml>
 
 ## In breve
-Tre righe: perché è interessante o no rispetto a config/criteri.yaml.
+Tre righe: punteggio e motivi da data/punteggi.json, poi il tuo parere rispetto a
+config/preferenze.md e alle domande `morbidi` di config/criteri.yaml.
 
 ## Dati
 Prezzo, €/m², m², locali, piano, ascensore, classe energetica, spese. Segna da_verificare.

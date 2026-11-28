@@ -28,7 +28,7 @@ jobs:
         if: ${{ !github.event.repository.private }}
         run: |
           personali="$(git ls-files data dossier bozze report | grep -v '/\.gitkeep$' || true)"
-          for f in config/criteri.yaml config/criteri-aste.yaml config/ricerche.yaml decisioni.yaml .env; do
+          for f in config/criteri.yaml config/criteri-aste.yaml config/ricerche.yaml \n                   config/preferenze.md decisioni.yaml .env; do
             if git ls-files --error-unmatch "$f" > /dev/null 2>&1; then personali="$personali $f"; fi
           done
           if [ -n "$(echo "$personali" | tr -d '[:space:]')" ]; then

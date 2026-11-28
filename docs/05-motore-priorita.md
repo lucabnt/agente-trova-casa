@@ -1,5 +1,7 @@
 # 5. Motore di priorità
 
+> **Superato in parte da [doc 9, D13](09-decisioni.md) (28/11/2026).** Il punteggio è solo a regole: i criteri morbidi non lo modificano, sono domande a cui l'agente risponde nel dossier. Il linguaggio in vigore, con i campi e i tipi di regola ammessi, è nella [sezione 5.8](#58-linguaggio-in-vigore-d13).
+
 > **Ruolo del motore:** i criteri e il punteggio fanno la **selezione rapida**: decidono in pochi secondi dove l'agente deve concentrarsi. Il giudizio finale sugli annunci promettenti lo dà l'**agente investigatore** ([doc 8](08-tempo-reale-e-agente.md)), che usa i criteri come bussola e può discostarsene spiegando perché.
 
 ## 5.1 Le tre fasi della valutazione
@@ -103,3 +105,35 @@ Gli stati che assegni sono un segnale: `scartato` contro `interessante`. Periodi
 ## 5.7 Contesto della zona
 
 `prezzo_mq_rel_zona` si calcola dalla mediana del prezzo al m² degli annunci visti negli ultimi 90 giorni nella stessa zona canonica, quando sono almeno 8. Sotto quella soglia si usa un valore di riferimento in `config/zone/<comune>.yaml` (es. le quotazioni OMI dell'Agenzia delle Entrate, inserite a mano).
+
+## 5.8 Linguaggio in vigore (D13)
+
+Esempi completi: [config/criteri.example.yaml](../config/criteri.example.yaml) e [config/criteri-aste.example.yaml](../config/criteri-aste.example.yaml). Lo schema JSON è in [schemas/criteri.schema.json](../schemas/criteri.schema.json). Per controllare un file: `uv run agente-casa punteggio --controlla`.
+
+**Obbligatori.** Ogni voce ha un `campo` e un solo operatore: `uguale`, `min` e/o `max`, `in`, `non_in`, `contiene`, `non_contiene`. Con `se_mancante: scarta` un dato mancante scarta l'immobile; altrimenti lo segna `da_verificare`.
+
+**Regole del punteggio.** Ognuna ha `nome`, `tipo` e `peso`; il totale è normalizzato a 100.
+
+| `tipo` | Parametri | Punti |
+|--------|-----------|-------|
+| `scala` | `campo`, `da`, `a` | 0 a `da`, pieni ad `a`, lineare in mezzo (vale anche con `da` > `a`) |
+| `soglia` | `campo`, `min` oppure `max` | pieni se rispettata, altrimenti 0 |
+| `bool` | `condizioni` (come gli obbligatori) | pieni se tutte vere |
+| `enum` | `campo`, `valori` (da 0 a 1) | la frazione del valore; un valore non elencato vale 0 |
+| `parole_chiave` | `bonus`, `malus` | metà senza parole trovate; i bonus alzano, i malus abbassano |
+
+Una regola su un dato mancante vale 0 e compare in `da_verificare`; `massimo` dice quanto varrebbe il punteggio se quei dati fossero favorevoli. L'esito (`ok`, `da_verificare`, `scartato`) dipende solo dagli obbligatori.
+
+**Campi.**
+
+| Gruppo | Campi |
+|--------|-------|
+| Immobile | `categoria`, `tipologia`, `comune`, `zona`, `indirizzo`, `inserzionista`, `prezzo`, `prezzo_precedente`, `prezzo_mq`, `mq`, `locali`, `camere`, `bagni`, `piano` (terra e rialzato = 0, seminterrato = -1), `ascensore`, `box`, `classe_energetica`, `spese_condominiali_mese`, `numero_foto`, `visita_virtuale`, `testo` (titolo e descrizione) |
+| Calcolati | `prezzo_mq_rel_zona` (1,0 = mediana della zona negli ultimi 90 giorni, con almeno 8 immobili; altrimenti del comune), `ribasso_pct`, `giorni_online`, `numero_portali` |
+| Aste | `prezzo_base`, `offerta_minima`, `offerta_minima_mq_rel_zona`, `tentativo`, `occupazione` (`libero`, `occupato`), `giorni_alla_scadenza_offerte` |
+
+**Non ancora disponibili:** `distanza` (servono le coordinate, che le email non hanno), `contratto` (le ricerche sono di vendita), `esterno` (per balcone e terrazzo usa `parole_chiave`).
+
+**Altre sezioni.** `soglie` (`riepilogo`, `indagine`, `notifica`) finisce in `sopra_soglia` di `data/punteggi.json`. `morbidi` (`nome`, `domanda`), `notifiche`, `riepilogo`, `indagine` e `promemoria_scadenza_giorni` li leggono l'agente e i workflow futuri.
+
+**Uscita.** `data/punteggi.json`, con gli immobili online ordinati per esito e punteggio; si ricalcola a ogni giro di `sync.yml` e a ogni commit su `config/criteri.yaml` o `config/criteri-aste.yaml`. La data di riferimento è l'ultima email elaborata, quindi stessi dati e stessi criteri danno lo stesso file.
