@@ -11,6 +11,7 @@ Regole, in quest'ordine:
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import defaultdict
 
 from agente_casa import normalizza as n
@@ -19,57 +20,88 @@ from agente_casa.model import AnnuncioGrezzo, DatiImmobile, Immobile, Unione
 TOLLERANZA_MQ = 3
 TOLLERANZA_PREZZO = 0.03
 
-_ROMANI = {
-    r: str(i)
-    for i, r in enumerate(
-        [
-            "i",
-            "ii",
-            "iii",
-            "iv",
-            "v",
-            "vi",
-            "vii",
-            "viii",
-            "ix",
-            "x",
-            "xi",
-            "xii",
-            "xiii",
-            "xiv",
-            "xv",
-            "xvi",
-            "xvii",
-            "xviii",
-            "xix",
-            "xx",
-        ],
-        start=1,
-    )
-}
 _RE_SNC = re.compile(r"\bs\.?\s*n\.?\s*c\.?(?=\s|$)|\bsenza\s+numero\b|\bcivico\b|\bn\.(?=\s*\d)")
+_RE_INIZIALE = re.compile(r"\b[a-z]\.")
+_RE_ROMANO = re.compile(r"^x{0,3}(ix|iv|v?i{0,3})$")
+_ODONIMI = frozenset(
+    {
+        "via",
+        "viale",
+        "piazza",
+        "piazzale",
+        "largo",
+        "vicolo",
+        "corso",
+        "strada",
+        "localita",
+        "loc",
+        "contrada",
+        "frazione",
+        "fraz",
+        "borgo",
+    }
+)
+
+
+def _romano(parola: str) -> str:
+    """``xxv`` → ``25``; le parole che non sono numeri romani restano come sono."""
+    if not parola or not _RE_ROMANO.match(parola):
+        return parola
+    valori = {"i": 1, "v": 5, "x": 10}
+    totale = 0
+    for i, c in enumerate(parola):
+        v = valori[c]
+        totale += -v if i + 1 < len(parola) and valori[parola[i + 1]] > v else v
+    return str(totale)
+
+
+def _senza_accenti(testo: str) -> str:
+    scomposto = unicodedata.normalize("NFKD", testo)
+    return "".join(c for c in scomposto if not unicodedata.combining(c))
 
 
 def normalizza_comune(testo: str | None) -> str | None:
-    t = n.pulisci_testo(testo).lower()
-    return re.sub(r"[^\w']+", " ", t).strip() or None
+    t = _senza_accenti(n.pulisci_testo(testo).lower())
+    return re.sub(r"[^\w]+", " ", t).strip() or None
 
 
 def normalizza_indirizzo(testo: str | None) -> str | None:
-    """Minuscole, numeri romani in arabi, virgole e "snc" tolti (doc 10 §10.5)."""
-    t = _RE_SNC.sub(" ", n.pulisci_testo(testo).lower())
-    parole = re.sub(r"[^\w']+", " ", t).split()
-    t = " ".join(_ROMANI.get(p, p) for p in parole)
-    return t or None
+    """Forma confrontabile di un indirizzo (doc 10 §10.5).
+
+    Minuscole e senza accenti; numeri romani in arabi; tolti punteggiatura, "snc", iniziali
+    puntate (``G. Marconi``), tipo di strada (via, piazza, largo…) e CAP.
+    """
+    t = _senza_accenti(n.pulisci_testo(testo).lower())
+    t = _RE_INIZIALE.sub(" ", _RE_SNC.sub(" ", t))
+    parole = [_romano(p) for p in re.sub(r"[^\w]+", " ", t).split()]
+    parole = [
+        p
+        for p in parole
+        if p not in _ODONIMI
+        and not (p.isdigit() and len(p) == 5)
+        and not (len(p) == 1 and p.isalpha())
+    ]
+    return " ".join(parole) or None
 
 
 def indirizzi_compatibili(a: str | None, b: str | None) -> bool:
-    """Compatibili se uno manca, o se uno è l'inizio dell'altro (``via roma`` e ``via roma 10``)."""
+    """Compatibili se uno manca, o se parole e numeri dell'uno sono contenuti nell'altro.
+
+    ``via Roma`` e ``via Roma 10`` sono compatibili; ``via Roma 10`` e ``via Roma 12`` no;
+    ``via Pascoli Giovanni 2`` e ``via Giovanni Pascoli 2`` sì.
+    """
     pa, pb = (normalizza_indirizzo(a) or "").split(), (normalizza_indirizzo(b) or "").split()
     if not pa or not pb:
         return True
-    corto, lungo = sorted((pa, pb), key=len)
-    return lungo[: len(corto)] == corto
+
+    def contenuti(x: set[str], y: set[str]) -> bool:
+        return x <= y or y <= x
+
+    parole_a = {p for p in pa if not p.isdigit()}
+    parole_b = {p for p in pb if not p.isdigit()}
+    numeri_a = {p for p in pa if p.isdigit()}
+    numeri_b = {p for p in pb if p.isdigit()}
+    return contenuti(parole_a, parole_b) and contenuti(numeri_a, numeri_b)
 
 
 def chiave_asta(dati: DatiImmobile) -> tuple[str, str, str] | None:

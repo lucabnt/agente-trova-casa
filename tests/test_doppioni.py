@@ -16,11 +16,16 @@ from fabbrica import annuncio, c, immobile_da
 @pytest.mark.parametrize(
     ("testo", "atteso"),
     [
-        ("via Vecchia travata II 3", "via vecchia travata 2 3"),
-        ("via Vecchia Travata 2, 3", "via vecchia travata 2 3"),
-        ("Via De Gasperi s.n.c", "via de gasperi"),
-        ("Via Pablo Neruda, 1 a", "via pablo neruda 1 a"),
-        ("Via Sant'Andrea snc", "via sant'andrea"),
+        ("via Vecchia travata II 3", "vecchia travata 2 3"),
+        ("via Vecchia Travata 2, 3", "vecchia travata 2 3"),
+        ("Via De Gasperi s.n.c", "de gasperi"),
+        ("Via Pablo Neruda, 1 a", "pablo neruda 1"),
+        ("Via Sant'Andrea snc", "sant andrea"),
+        ("Via XXV Aprile, 11", "25 aprile 11"),
+        ("Via G. Marconi, 11", "marconi 11"),
+        ("Via Ai Bastià, 112", "ai bastia 112"),
+        ("largo piazza vecchia 24", "vecchia 24"),
+        ("via A. Gramsci, 99064 piazza Italia", "gramsci italia"),
         (None, None),
     ],
 )
@@ -33,6 +38,13 @@ def test_indirizzi_compatibili():
     assert indirizzi_compatibili(None, "via Roma 10")
     assert not indirizzi_compatibili("via Roma 10", "via Roma 12")
     assert not indirizzi_compatibili("via Roma", "via Milano")
+    assert indirizzi_compatibili("Via XXV Aprile", "via 25 Aprile 24")
+    assert indirizzi_compatibili("Via Tito Sereni", "Tito Sereni")
+    assert indirizzi_compatibili("Via Pascoli Giovanni, 2", "via Giovanni Pascoli 2")
+    assert indirizzi_compatibili("Via Ai Bastià, 112", "via Bastia' 112")
+    assert indirizzi_compatibili("Piazza Vecchia, 24", "largo piazza vecchia 24")
+    assert not indirizzi_compatibili("Via XXV Aprile, 11", "via XXV Aprile 7")
+    assert not indirizzi_compatibili("via San Filiberto, 5", "via Diaz 20")
 
 
 def test_caso_reale_stesso_monolocale_sui_due_portali():
