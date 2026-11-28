@@ -127,6 +127,9 @@ Crea dagli esempi `config/criteri.yaml`, `config/criteri-aste.yaml`, `config/ric
   per esempio un prezzo al m² molto sotto la zona. L'agente deve allora capire il perché e dirti
   se l'immobile fa per te. Puoi anche chiederlo all'agente a parole ("un prezzo troppo basso mi
   insospettisce"): propone lui dove scriverlo, con una pull request.
+- **`ricerche.yaml`:** le tue ricerche salvate, per l'agente. In `nome` scrivi il nome della
+  ricerca esattamente come compare nelle email di avviso ("Centro 250k"): è così che l'agente
+  collega gli immobili alla ricerca giusta.
 - **`decisioni.yaml`:** copialo da `decisioni.example.yaml`. Qui segni lo stato degli immobili
   (interessante, contattato, scartato…); puoi farlo anche da Telegram.
 

@@ -6,6 +6,7 @@ from agente_casa.doppioni import (
     IndiceDoppioni,
     chiave_asta,
     distanza,
+    distanza_asta,
     indirizzi_compatibili,
     normalizza_indirizzo,
 )
@@ -149,3 +150,69 @@ def test_indice_regole_in_ordine():
     )
     assert indice.cerca(altra_asta, immobili) == (asta.id, Unione.ASTA)
     assert indice.cerca(annuncio("idealista:3", comune="Parvedo"), immobili) is None
+
+
+def _asta_tipo(id_="immobiliare:h-1", **campi):
+    base = {
+        "comune": "Avro",
+        "indirizzo": "via Roma, 16",
+        "prezzo": 77_250,
+        "mq": 84,
+        "categoria": Categoria.ASTA,
+    }
+    return annuncio(id_, **{**base, **campi})
+
+
+def test_prezzo_asta_caso_reale_stessa_asta_da_agenzie_diverse():
+    """Stessa asta ripubblicata su Immobiliare.it: m² e locali cambiano, la base no (D18)."""
+    imm = immobile_da(_asta_tipo())
+    for campi in (
+        {"indirizzo": "via Roma 16", "mq": 85},
+        {"indirizzo": "via Roma, 16, 25030 Torbiato Italia", "mq": 81, "locali": 4},
+        {"mq": 1459, "prezzo": 77_240},
+    ):
+        assert distanza_asta(_asta_tipo("immobiliare:h-2", **campi), imm) is not None, campi
+
+
+def test_prezzo_asta_unisce_l_annuncio_di_mercato_della_stessa_asta():
+    """Caso reale: "Trilocale via Roma 16", "€ 77.250" senza "all'asta" né "Da"."""
+    imm = immobile_da(_asta_tipo())
+    mercato = _asta_tipo("immobiliare:h-2", categoria=Categoria.MERCATO, mq=83)
+    assert distanza_asta(mercato, imm) is not None
+    assert distanza_asta(_asta_tipo(categoria=Categoria.MERCATO), immobile_da(mercato)) is None
+
+
+@pytest.mark.parametrize(
+    ("modifiche", "motivo"),
+    [
+        ({"prezzo": 77_000}, "prezzo tondo, anche se uguale"),
+        ({"indirizzo": "via Roma, 18"}, "civico diverso"),
+        ({"indirizzo": None}, "indirizzo mancante"),
+        ({"comune": "Valdora"}, "comune diverso"),
+    ],
+)
+def test_prezzo_asta_non_unisce(modifiche, motivo):
+    imm = immobile_da(_asta_tipo(prezzo=modifiche.get("prezzo", 77_250)))
+    assert distanza_asta(_asta_tipo("immobiliare:h-2", **modifiche), imm) is None, motivo
+
+
+def test_prezzo_asta_oltre_lo_0_02_per_cento():
+    imm = immobile_da(_asta_tipo())
+    assert distanza_asta(_asta_tipo("immobiliare:h-2", prezzo=77_266), imm) is None
+
+
+def test_prezzo_asta_lotti_diversi_dello_stesso_indirizzo():
+    """Caso reale: due lotti nello stesso indirizzo a 99.226 e 97.201 € restano separati."""
+    imm = immobile_da(_asta_tipo(comune="Ervasco", indirizzo="Via Verdi", prezzo=99_226))
+    altro = _asta_tipo("idealista:2", comune="Ervasco", indirizzo="Verdi", prezzo=97_201)
+    assert distanza_asta(altro, imm) is None
+    stesso = _asta_tipo("idealista:3", comune="Ervasco", indirizzo="Verdi", prezzo=99_227)
+    assert distanza_asta(stesso, imm) is not None
+
+
+def test_indice_prezzo_asta_prima_delle_tolleranze():
+    indice = IndiceDoppioni()
+    imm = immobile_da(_asta_tipo())
+    indice.aggiungi(imm)
+    trovato = indice.cerca(_asta_tipo("immobiliare:h-2", mq=85), {imm.id: imm})
+    assert trovato == (imm.id, Unione.PREZZO_ASTA)

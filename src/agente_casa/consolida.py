@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from email.message import Message
 
-from agente_casa.doppioni import IndiceDoppioni
+from agente_casa.doppioni import TOLLERANZA_PREZZO_ASTA, IndiceDoppioni
 from agente_casa.model import (
     AnnuncioGrezzo,
     Campo,
@@ -165,7 +165,12 @@ class Consolidatore:
             self._punto(imm, ins, a, prezzo)
             # L'email dice "ribasso" su un'inserzione nuova di un immobile già noto (§10.5):
             # è un ribasso solo se l'immobile costava di più.
-            if ins.unita_per != Unione.PRIMA and prezzo_prima and prezzo < prezzo_prima:
+            if (
+                ins.unita_per != Unione.PRIMA
+                and prezzo_prima
+                and prezzo < prezzo_prima
+                and not _arrotondamento(imm, prezzo, prezzo_prima)
+            ):
                 tipo = Evento.NUOVO_TENTATIVO if imm.categoria == Categoria.ASTA else Evento.RIBASSO
                 self._evento(
                     tipo, a.ricevuto_il, email, imm=imm, ins=ins, prezzo=prezzo,
@@ -176,7 +181,7 @@ class Consolidatore:
         if prezzo == ins.prezzo or not piu_recente:
             return
         self._punto(imm, ins, a, prezzo)
-        if ins.prezzo is not None:
+        if ins.prezzo is not None and not _arrotondamento(imm, prezzo, ins.prezzo):
             if prezzo > ins.prezzo:
                 tipo = Evento.VARIAZIONE_PREZZO
             elif imm.categoria == Categoria.ASTA or a.categoria == Categoria.ASTA:
@@ -280,6 +285,12 @@ class Consolidatore:
             )
         )
         self.stato.conteggi[f"evento {tipo.value}"] += 1
+
+
+def _arrotondamento(imm: Immobile, prezzo: int, altro: int) -> bool:
+    """Per un'asta, pochi euro di differenza (77.240 e 77.250) sono un refuso o un arrotondamento
+    dell'agenzia, non un nuovo tentativo: il prezzo va nello storico, ma senza evento (D18)."""
+    return imm.categoria == Categoria.ASTA and abs(prezzo - altro) <= altro * TOLLERANZA_PREZZO_ASTA
 
 
 def _campo(valore) -> Campo:

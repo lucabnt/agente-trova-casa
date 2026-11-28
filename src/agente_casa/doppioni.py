@@ -3,7 +3,13 @@
 Regole, in quest'ordine:
 1. stesso ID di inserzione;
 2. aste con tribunale, procedura e lotto uguali;
-3. tolleranze: stesso comune e categoria, m² ±3, prezzo ±3%; piano e indirizzo, se presenti su
+3. prezzo d'asta (D18): almeno uno dei due è un'asta, stesso comune, indirizzo presente su
+   entrambi e compatibile, prezzo uguale entro lo 0,02% e non tondo (non multiplo di 1.000 €).
+   La base d'asta è un numero preciso (77.250, 81.928,12) che le agenzie copiano uguale, mentre
+   m², locali, piano e tipologia cambiano da un'agenzia all'altra: per questo qui non contano, né
+   conta il portale. Così si uniscono le ripubblicazioni della stessa asta e gli annunci di
+   un'asta pubblicati come vendita normale, senza "all'asta" né "Da";
+4. tolleranze: stesso comune e categoria, m² ±3, prezzo ±3%; piano e indirizzo, se presenti su
    entrambi, devono essere compatibili. Sullo stesso portale si unisce solo se le due agenzie
    sono note e diverse: due annunci della stessa agenzia sono di solito unità diverse.
 """
@@ -15,10 +21,11 @@ import unicodedata
 from collections import defaultdict
 
 from agente_casa import normalizza as n
-from agente_casa.model import AnnuncioGrezzo, DatiImmobile, Immobile, Unione
+from agente_casa.model import AnnuncioGrezzo, Categoria, DatiImmobile, Immobile, Unione
 
 TOLLERANZA_MQ = 3
 TOLLERANZA_PREZZO = 0.03
+TOLLERANZA_PREZZO_ASTA = 0.0002
 
 _RE_SNC = re.compile(r"\bs\.?\s*n\.?\s*c\.?(?=\s|$)|\bsenza\s+numero\b|\bcivico\b|\bn\.(?=\s*\d)")
 _RE_INIZIALE = re.compile(r"\b[a-z]\.")
@@ -161,8 +168,35 @@ def _agenzia(testo: str | None) -> str | None:
     return n.pulisci_testo(testo).lower() or None
 
 
+def _prezzi(immobile: Immobile) -> set[int]:
+    return {i.prezzo for i in immobile.inserzioni if i.prezzo} | (
+        {immobile.prezzo.valore} if immobile.prezzo.valore else set()
+    )
+
+
+def distanza_asta(annuncio: AnnuncioGrezzo, immobile: Immobile) -> float | None:
+    """Scarto di prezzo secondo la regola del prezzo d'asta (3), ``None`` se non si applica."""
+    if Categoria.ASTA not in (annuncio.categoria, immobile.categoria):
+        return None
+    comune = normalizza_comune(annuncio.comune.valore)
+    if comune is None or comune != normalizza_comune(immobile.comune.valore):
+        return None
+    ind_a, ind_i = annuncio.indirizzo.valore, immobile.indirizzo.valore
+    if not normalizza_indirizzo(ind_a) or not normalizza_indirizzo(ind_i):
+        return None
+    if not indirizzi_compatibili(ind_a, ind_i):
+        return None
+    prezzo = annuncio.prezzo.valore
+    if not prezzo or prezzo % 1000 == 0:
+        return None
+    scarti = [abs(prezzo - p) / max(prezzo, p) for p in _prezzi(immobile)]
+    if not scarti or min(scarti) > TOLLERANZA_PREZZO_ASTA:
+        return None
+    return min(scarti)
+
+
 def distanza(annuncio: AnnuncioGrezzo, immobile: Immobile) -> float | None:
-    """Distanza secondo le tolleranze (regola 3), ``None`` se non sono lo stesso immobile."""
+    """Distanza secondo le tolleranze (regola 4), ``None`` se non sono lo stesso immobile."""
     if annuncio.categoria != immobile.categoria:
         return None
     comune = normalizza_comune(annuncio.comune.valore)
@@ -173,10 +207,7 @@ def distanza(annuncio: AnnuncioGrezzo, immobile: Immobile) -> float | None:
         return None
 
     prezzi_a = {p for p in (annuncio.prezzo.valore, annuncio.prezzo_precedente.valore) if p}
-    prezzi_i = {i.prezzo for i in immobile.inserzioni if i.prezzo} | (
-        {immobile.prezzo.valore} if immobile.prezzo.valore else set()
-    )
-    scarti = [abs(a - b) / max(a, b) for a in prezzi_a for b in prezzi_i]
+    scarti = [abs(a - b) / max(a, b) for a in prezzi_a for b in _prezzi(immobile)]
     if not scarti or min(scarti) > TOLLERANZA_PREZZO:
         return None
 
@@ -223,11 +254,16 @@ class IndiceDoppioni:
         chiave = chiave_asta(annuncio)
         if chiave is not None and chiave in self._aste:
             return self._aste[chiave], Unione.ASTA
-        candidati = []
-        for id_imm in sorted(self._comuni.get(normalizza_comune(annuncio.comune.valore), ())):
-            d = distanza(annuncio, immobili[id_imm])
-            if d is not None:
-                candidati.append((d, id_imm))
-        if candidati:
-            return min(candidati)[1], Unione.TOLLERANZE
+        stesso_comune = sorted(self._comuni.get(normalizza_comune(annuncio.comune.valore), ()))
+        for regola, misura in (
+            (Unione.PREZZO_ASTA, distanza_asta),
+            (Unione.TOLLERANZE, distanza),
+        ):
+            candidati = []
+            for id_imm in stesso_comune:
+                d = misura(annuncio, immobili[id_imm])
+                if d is not None:
+                    candidati.append((d, id_imm))
+            if candidati:
+                return min(candidati)[1], regola
         return None

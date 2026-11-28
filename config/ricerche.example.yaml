@@ -3,6 +3,10 @@
 
 ricerche:
   - id: milano-sud-acquisto
+    # Il nome della ricerca salvata sul portale, uguale a come compare nelle email di avviso e in
+    # `ricerche` delle inserzioni in data/ (per esempio "Centro 250k"). Se lo cambi sul portale,
+    # cambialo anche qui: è il solo modo per l'agente di collegare un immobile a questa ricerca.
+    nome: Milano sud 350k
     profilo: casa_acquisto
     contratto: vendita
     tipologie: [appartamento, attico]

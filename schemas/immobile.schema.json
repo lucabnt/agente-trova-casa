@@ -619,6 +619,7 @@
       "enum": [
         "prima",
         "asta",
+        "prezzo_asta",
         "tolleranze"
       ],
       "title": "Unione",

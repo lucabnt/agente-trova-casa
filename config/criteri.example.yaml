@@ -21,8 +21,10 @@ obbligatori:
   - campo: piano            # terra e rialzato = 0, seminterrato e interrato = -1
     min: 1
     se_mancante: da_verificare
-  - campo: testo            # titolo e descrizione
-    non_contiene: ["nuda proprietà", "rent to buy", "occupato"]
+  - campo: testo            # titolo e descrizione; cerca il testo esatto, senza maiuscole e accenti
+    # "a reddito" e "affittato" sono il modo in cui le agenzie scrivono "occupato da un inquilino".
+    # Evita parole corte che stanno dentro altre: "locato" è anche in "collocato".
+    non_contiene: ["nuda proprietà", "rent to buy", "occupato", "a reddito", "affittato", "con inquilino"]
 
 # Somma pesata, normalizzata a 100. Ogni regola dice quanti punti ha preso e perché.
 punteggio:

@@ -385,6 +385,31 @@ diventare uno scarto automatico che toglierebbe anche i casi buoni.
 descrizione completa, un "da ristrutturare" può sfuggire alla condizione `testo` e restare
 compito dell'agente.
 
+## D18. Stessa asta da agenzie diverse
+
+I portali ricevono la stessa asta da più agenzie, ognuna con i suoi m², locali, piano e titolo
+(caso reale: un'asta pubblicata sei volte, con 81, 84, 85, 86 e 1459 m² e una
+volta come "Trilocale" a "€ 77.250", senza "all'asta" né "Da"). Senza tribunale e procedura nelle
+email, le tolleranze non bastano: i m² sono troppo diversi e sullo stesso portale l'agenzia non è
+nota.
+
+- **Regola `prezzo_asta`** (dopo `asta`, prima di `tolleranze`): almeno uno dei due è un'asta,
+  stesso comune, indirizzo presente su entrambi e compatibile, prezzo uguale entro lo 0,02% e non
+  multiplo di 1.000 €. m², locali, piano, tipologia e portale non contano.
+- **Categoria:** se un annuncio di mercato si unisce a un'asta, l'immobile resta un'asta (e lo
+  diventa se l'asta arriva dopo).
+- **Arrotondamenti:** tra le inserzioni di un'asta, una differenza entro lo 0,02% (77.240 e
+  77.250) va nello storico dei prezzi ma non crea `nuovo_tentativo` né `variazione_prezzo`.
+
+**Perché:** la base d'asta è un numero preciso che deriva dalla perizia e che le agenzie copiano
+uguale; due lotti diversi dello stesso stabile hanno basi diverse (caso reale: 99.226 e 97.201 € allo
+stesso indirizzo).
+
+**Cosa si accetta:** due lotti con la stessa base allo stesso indirizzo verrebbero uniti; il
+prezzo tondo esclude i casi più probabili (box e cantine a 10.000 €), il resto lo segnala l'agente
+nel dossier. I dati già in `data/` non cambiano da soli: le email già elaborate si saltano, quindi
+per unire i doppioni vecchi serve ricostruire `data/` dalle email.
+
 ## Domande aperte
 
 | Domanda | Come si chiude |

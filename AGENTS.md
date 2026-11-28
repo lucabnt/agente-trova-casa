@@ -44,9 +44,15 @@ diventa `_`. Ogni campo ha questa forma:
 - `stato: da_verificare` vuol dire che il dato manca o non è certo: non indovinarlo, trasformalo in
   una domanda per l'agenzia.
 - `inserzioni` elenca gli annunci dello stesso immobile su portali o agenzie diverse. `unita_per`
-  dice con quale regola sono stati uniti (`prima`, `asta`, `tolleranze`). Un'unione per
-  `tolleranze` può essere sbagliata: se nelle descrizioni vedi che sono immobili diversi,
-  scrivilo nel dossier.
+  dice con quale regola sono stati uniti (`prima`, `asta`, `prezzo_asta`, `tolleranze`).
+  `prezzo_asta` unisce le aste allo stesso indirizzo con la stessa base d'asta, anche se m²,
+  locali e piano non coincidono (le agenzie li copiano male), e un annuncio di mercato con quel
+  prezzo diventa parte dell'asta. Un'unione per `prezzo_asta` o `tolleranze` può essere sbagliata
+  (due lotti con la stessa base, due appartamenti simili): se nelle descrizioni vedi che sono
+  immobili diversi, scrivilo nel dossier.
+- `inserzioni[].ricerche` contiene il nome della ricerca salvata come lo scrive il portale
+  nell'email; in `config/ricerche.yaml` lo trovi nel campo `nome`. Se un nome non c'è in
+  `ricerche.yaml`, dillo all'utente nel report invece di indovinare a quale ricerca appartiene.
 - Prezzi in euro interi, date ISO 8601 con fuso orario.
 - **Suggerimenti dei portali.** Nei riepiloghi i portali aggiungono annunci fuori dai filtri della
   ricerca ("Raccomandazione", "Consiglio"), soprattutto quando non ci sono novità. Questi immobili

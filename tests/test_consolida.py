@@ -184,3 +184,33 @@ def test_suggerimento_resta_a_parte_finche_non_arriva_da_una_ricerca():
     imm = s.immobili["idealista:1"]
     assert imm.inserzioni[0].fonti == [Fonte.SUGGERIMENTO, Fonte.RICERCA]
     assert not imm.solo_suggerimenti and riga_indice(imm)["suggerimento"] is False
+
+
+def test_annuncio_di_mercato_della_stessa_asta_diventa_asta():
+    """Prima arriva l'annuncio senza "all'asta", poi l'asta: l'immobile diventa un'asta (D18)."""
+    campi = {"comune": "Avro", "indirizzo": "via Roma 16", "prezzo": 77_250}
+    s = consolida(
+        email(annuncio("immobiliare:h-1", mq=83, **campi), portale=Portale.IMMOBILIARE),
+        email(
+            annuncio(
+                "immobiliare:h-2", mq=85, categoria=Categoria.ASTA, ricevuto_il=dopo(1), **campi
+            ),
+            ore=1,
+            portale=Portale.IMMOBILIARE,
+        ),
+    )
+    assert list(s.immobili) == ["immobiliare:h-1"]
+    imm = s.immobili["immobiliare:h-1"]
+    assert imm.categoria == Categoria.ASTA
+    assert [i.unita_per for i in imm.inserzioni] == [Unione.PRIMA, Unione.PREZZO_ASTA]
+
+
+def test_pochi_euro_di_differenza_su_un_asta_non_sono_un_nuovo_tentativo():
+    campi = {"comune": "Avro", "indirizzo": "via Roma 16", "categoria": Categoria.ASTA}
+    s = consolida(
+        email(annuncio("idealista:1", prezzo=77_250, **campi)),
+        email(annuncio("idealista:2", prezzo=77_240, ricevuto_il=dopo(1), **campi), ore=1),
+        email(annuncio("idealista:2", prezzo=77_250, ricevuto_il=dopo(2), **campi), ore=2),
+    )
+    assert [e.tipo for e in s.nuovi_eventi] == [Evento.NUOVO, Evento.NUOVA_INSERZIONE]
+    assert [p.prezzo for p in s.immobili["idealista:1"].storico_prezzi] == [77_250, 77_240, 77_250]

@@ -56,6 +56,9 @@ class Unione(StrEnum):
     """Prima inserzione: ha creato l'immobile."""
     ASTA = "asta"
     """Stessi tribunale, procedura e lotto (D11)."""
+    PREZZO_ASTA = "prezzo_asta"
+    """Asta (almeno una delle due) nello stesso comune e indirizzo, con lo stesso prezzo non tondo
+    entro lo 0,02%; m², locali, piano e portale non contano (D18)."""
     TOLLERANZE = "tolleranze"
     """Stesso comune e categoria, m² ±3, prezzo ±3%, piano e indirizzo compatibili."""
 
