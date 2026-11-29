@@ -184,6 +184,52 @@ def test_messaggio_file():
     assert report.testo.startswith("🗒️ <b>Riepilogo</b>") and report.testo.endswith("…")
 
 
+def test_messaggio_file_usa_l_ultimo_in_breve():
+    testo = (
+        "# Riepilogo del 2026-11-29\n## 07:00\n### In breve\nPrimo giro.\n### Errori\nNessuno.\n"
+        "## 13:00\n### In breve\nSecondo **giro**.\n### Aste\nUna."
+    )
+    m = telegram.messaggio_file("report/2026-11-29.md", testo, None)
+    assert m.testo == "🗒️ <b>Riepilogo del 2026-11-29</b>\nSecondo <b>giro</b>."
+
+
+def test_markdown_in_html():
+    testo = (
+        "> **Attenzione:** `data/indice.json` è vecchio,\n"
+        "> controlla la sincronizzazione.\n"
+        "\n"
+        "## Immobili da approfondire\n"
+        "Nessuno: nessun immobile ha\n"
+        "`indagine` in `sopra_soglia`.\n"
+        "- `idealista:1` Trilocale · 90.000 € · 48/68 · *sotto soglia*\n"
+        "  indagine.\n"
+        "- [dossier](https://github.com/x/blob/y/dossier/idealista_1.md) a < b & c\n"
+        "\n"
+        "| Portale | Email |\n"
+        "|---|---:|\n"
+        "| idealista | 3 |\n"
+    )
+    assert telegram.markdown_in_html(testo) == (
+        "<blockquote><b>Attenzione:</b> <code>data/indice.json</code> è vecchio, "
+        "controlla la sincronizzazione.</blockquote>\n"
+        "\n"
+        "<b>Immobili da approfondire</b>\n"
+        "Nessuno: nessun immobile ha <code>indagine</code> in <code>sopra_soglia</code>.\n"
+        "• <code>idealista:1</code> Trilocale · 90.000 € · 48/68 · <i>sotto soglia</i> indagine.\n"
+        '• <a href="https://github.com/x/blob/y/dossier/idealista_1.md">dossier</a> '
+        "a &lt; b &amp; c\n"
+        "\n"
+        "Portale · Email\n"
+        "idealista · 3"
+    )
+
+
+def test_markdown_in_html_lascia_gli_underscore():
+    assert telegram.markdown_in_html("file idealista_1_2.md e 2 * 3 * 4") == (
+        "file idealista_1_2.md e 2 * 3 * 4"
+    )
+
+
 def test_cli_senza_configurazione(tmp_path, monkeypatch, capsys):
     for v in telegram.VARIABILI:
         monkeypatch.delenv(v, raising=False)

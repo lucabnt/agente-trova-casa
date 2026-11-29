@@ -20,7 +20,10 @@ Segui le istruzioni di `AGENTS.md` in questo repository (Claude Code le legge tr
    - se l'immobile è davvero in linea con i criteri e con `config/preferenze.md`, scrivi
      `bozze/<portale>_<id>.md` con la richiesta all'agenzia, partendo dalle domande del dossier.
      Se il tuo parere è "probabilmente non adatto", niente bozza.
-5. Scrivi `report/AAAA-MM-GG.md` (aggiungi una sezione con l'ora se il file esiste già):
+5. Scrivi `report/AAAA-MM-GG.md` (se il file esiste già, aggiungi in fondo una sezione
+   `## HH:MM` con le sue sottosezioni). Comincia con `In breve`: due o tre righe che bastano da
+   sole (quanti immobili da approfondire, l'avviso sulla sincronizzazione se c'è), perché su
+   Telegram arriva solo l'ultima. Poi:
    - per ogni immobile: punteggio, i due motivi principali, il prezzo, il link al dossier e il
      tuo parere in una riga (separa "probabilmente non adatti", con il motivo);
    - a parte gli eventi `errore`, con il numero di email non gestite;

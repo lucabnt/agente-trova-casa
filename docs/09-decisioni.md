@@ -295,8 +295,11 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   degli altri.
 - **Silenzio notturno:** `notifiche.silenzio_notturno` di `criteri.yaml`, ora italiana: i messaggi
   arrivano senza suono.
-- **Da `notify.yml`:** al push di file in `dossier/` o `report/`, titolo e sezione "In breve" con
-  il link al file su GitHub. L'agente non conosce il token.
+- **Da `notify.yml`:** al push di file in `dossier/` o `report/`, titolo e ultima sezione "In breve"
+  (di qualsiasi livello) con il link al file su GitHub (senza "In breve", l'inizio del file, tagliato a 900 caratteri).
+  Telegram non legge il Markdown: il codice lo converte nel suo HTML (grassetto, corsivo con `*`,
+  codice, link, citazioni, elenchi, tabelle come righe) e riunisce le righe spezzate a capo.
+  L'agente non conosce il token.
 - **Regola 4 di `CLAUDE.md`:** l'eccezione vale solo per la chat dell'utente, mai per agenzie o
   terzi.
 

@@ -18,6 +18,7 @@ from __future__ import annotations
 import html
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, time
 from pathlib import Path
@@ -316,20 +317,24 @@ def notifica(
 def messaggio_file(relativo: str, testo: str, link: str | None, massimo: int = 900) -> Messaggio:
     """Avviso per un dossier o un report appena scritto dall'agente.
 
-    Il titolo è la prima intestazione; il riassunto è la sezione "In breve" se c'è, altrimenti
-    l'inizio del file.
+    Il titolo è la prima intestazione; il riassunto è l'ultima sezione "In breve" (di qualsiasi
+    livello: un report con più giri al giorno ne ha una per giro), altrimenti l'inizio del file.
     """
     righe = testo.splitlines()
     titolo = next((r.lstrip("# ").strip() for r in righe if r.startswith("#")), relativo)
     corpo: list[str] = []
-    dentro = False
+    livello = 0
     for r in righe:
-        if r.startswith("## "):
-            if dentro:
-                break
-            dentro = r[3:].strip().lower() == "in breve"
+        intestazione = re.match(r"(#+)\s+(.*)", r)
+        if intestazione:
+            n = len(intestazione[1])
+            if intestazione[2].strip().lower() == "in breve":
+                livello, corpo = n, []
+                continue
+            if livello and n <= livello:
+                livello = 0
             continue
-        if dentro:
+        if livello:
             corpo.append(r)
     if not any(r.strip() for r in corpo):
         corpo = [r for r in righe if not r.startswith("# ")]
@@ -337,5 +342,89 @@ def messaggio_file(relativo: str, testo: str, link: str | None, massimo: int = 9
     if len(riassunto) > massimo:
         riassunto = riassunto[:massimo].rsplit(" ", 1)[0] + " …"
     icona = "📄" if relativo.startswith("dossier/") else "🗒️"
-    testo_html = f"{icona} <b>{html.escape(titolo)}</b>\n{html.escape(riassunto)}"
+    titolo_html = _in_linea(re.sub(r"[*_`]", "", titolo))
+    testo_html = f"{icona} <b>{titolo_html}</b>\n{markdown_in_html(riassunto)}"
     return Messaggio(testo_html, [("Apri su GitHub", link)] if link else [])
+
+
+_CODICE = re.compile(r"`([^`\n]+)`")
+_LINK = re.compile(r"\[([^\]\n]+)\]\((https?://[^)\s]+)\)")
+_GRASSETTO = re.compile(r"\*\*(?=\S)(.+?)(?<=\S)\*\*")
+_CORSIVO = re.compile(r"(?<![\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])")
+_ELENCO = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
+
+
+def _in_linea(testo: str) -> str:
+    """Grassetto, corsivo con ``*``, codice e link di una riga, in HTML di Telegram.
+
+    Il corsivo con ``_`` non si converte: negli ID e nei nomi dei file è un carattere normale.
+    """
+    pezzi: list[str] = []
+
+    def segnaposto(html_pezzo: str) -> str:
+        pezzi.append(html_pezzo)
+        return f"\x00{len(pezzi) - 1}\x00"
+
+    testo = _CODICE.sub(
+        lambda m: segnaposto(f"<code>{html.escape(m[1], quote=False)}</code>"), testo
+    )
+    testo = _LINK.sub(
+        lambda m: segnaposto(f'<a href="{html.escape(m[2])}">{_in_linea(m[1])}</a>'),
+        testo,
+    )
+    testo = html.escape(testo, quote=False)
+    testo = _GRASSETTO.sub(r"<b>\1</b>", testo)
+    testo = _CORSIVO.sub(r"<i>\1</i>", testo)
+    return re.sub("\x00(\\d+)\x00", lambda m: pezzi[int(m[1])], testo)
+
+
+def markdown_in_html(testo: str) -> str:
+    """Markdown dei file dell'agente in HTML di Telegram, che non legge il Markdown.
+
+    Intestazioni in grassetto, citazioni in ``<blockquote>``, elenchi con il pallino, tabelle con
+    le celle separate da ``·``. Le righe spezzate a capo dentro un paragrafo o una voce
+    d'elenco si riuniscono, perché nel telefono vanno a capo da sole.
+    """
+    blocchi: list[str] = []
+    paragrafo: list[str] = []
+    citazione: list[str] = []
+
+    def chiudi_paragrafo() -> None:
+        if paragrafo:
+            blocchi.append(_in_linea(" ".join(paragrafo)))
+            paragrafo.clear()
+
+    def chiudi_citazione() -> None:
+        if citazione:
+            blocchi.append(f"<blockquote>{markdown_in_html(chr(10).join(citazione))}</blockquote>")
+            citazione.clear()
+
+    for riga in testo.splitlines():
+        r = riga.strip()
+        if r.startswith(">"):
+            chiudi_paragrafo()
+            citazione.append(r[1:].removeprefix(" "))
+            continue
+        chiudi_citazione()
+        if not r:
+            chiudi_paragrafo()
+            if blocchi and blocchi[-1] != "":
+                blocchi.append("")
+        elif r.startswith("#"):
+            chiudi_paragrafo()
+            blocchi.append(f"<b>{_in_linea(r.lstrip('#').strip())}</b>")
+        elif r.startswith("|"):
+            chiudi_paragrafo()
+            celle = [c.strip() for c in r.strip("|").split("|")]
+            if not all(re.fullmatch(r":?-+:?", c) for c in celle if c):
+                blocchi.append(" · ".join(_in_linea(c) for c in celle if c))
+        elif _ELENCO.match(riga):
+            chiudi_paragrafo()
+            paragrafo.append("• " + _ELENCO.sub("", riga, count=1).strip())
+        else:
+            paragrafo.append(r)
+    chiudi_paragrafo()
+    chiudi_citazione()
+    while blocchi and blocchi[-1] == "":
+        blocchi.pop()
+    return "\n".join(blocchi)

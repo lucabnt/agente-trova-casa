@@ -2,7 +2,8 @@
 
 Segui le istruzioni di `AGENTS.md` in questo repository (Claude Code le legge tramite `CLAUDE.md`).
 
-Scrivi `report/settimana-AAAA-Wnn.md` (settimana ISO appena conclusa) con:
+Scrivi `report/settimana-AAAA-Wnn.md` (settimana ISO appena conclusa). Comincia con
+`## In breve`, due o tre righe che bastano da sole (su Telegram arriva solo quella), poi:
 
 1. **Numeri della settimana:** nuovi immobili, ribassi, immobili tornati online o tolti, per
    portale e per ricerca (`inserzioni[].ricerche`). Conta a parte i suggerimenti dei portali
