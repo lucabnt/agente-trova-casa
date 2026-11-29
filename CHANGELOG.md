@@ -1,0 +1,63 @@
+# Novità
+
+Le modifiche di ogni versione, dalla più recente. Il formato segue
+[Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/) e i numeri di versione
+[Semantic Versioning](https://semver.org/lang/it/).
+
+Finché la versione è `0.x`:
+
+- il numero di mezzo sale (`0.2.0`) quando un aggiornamento chiede qualcosa alla tua copia privata:
+  criteri, formato di `data/`, segreti o workflow;
+- l'ultimo numero sale (`0.1.1`) per correzioni e novità che non chiedono nulla.
+
+**Prima di aggiornare la copia privata** (`git pull upstream main`, passo 9 della
+[guida](docs/guida-configurazione.md#9-aggiornamenti)) leggi la sezione **Da fare nella tua copia**
+di ogni versione nuova.
+
+## [Non ancora rilasciato]
+
+## [0.1.0] - 2026-11-29
+
+Prima versione pubblica.
+
+### Da fare nella tua copia
+
+Niente: è la prima versione. Per partire segui la [guida alla configurazione](docs/guida-configurazione.md).
+
+### Cosa c'è
+
+- **Lettura degli avvisi** di Immobiliare.it e Idealista da un Gmail dedicato, etichetta
+  `casa/avvisi`, con sole richieste di lettura (D1, D6). Parser deterministici, verificati su email
+  reali ripulite dal sanificatore (D7).
+- **Archivio in file** nella copia privata: schede degli immobili, eventi, storico dei prezzi e
+  indice in `data/`. Rielaborare le stesse email non cambia nulla (D4).
+- **Doppioni**: le inserzioni dello stesso immobile su portali e agenzie diversi diventano un solo
+  immobile. Le aste hanno una categoria a parte (D11), e quelle con lo stesso indirizzo e la stessa
+  base d'asta si uniscono (D18).
+- **Eventi**: nuovo immobile, nuova inserzione, ribasso, variazione di prezzo, nuovo tentativo
+  d'asta, non più online, riattivato, nuove foto.
+- **Punteggio a regole** da `config/criteri.yaml` e `config/criteri-aste.yaml`: requisiti
+  obbligatori, pesi, soglie e motivi, in `data/punteggi.json` (D13).
+- **Suggerimenti dei portali** tenuti a parte dai risultati delle tue ricerche (D16). **Segnali**:
+  domande che l'agente deve chiarire nel dossier (D17).
+- **Agente**: istruzioni in `AGENTS.md` e routine giornaliera e settimanale in `routine/`, per
+  dossier, bozze per le agenzie e report. Le bozze restano file: il progetto non invia nulla ad
+  altri (D3, D6).
+- **Telegram, facoltativo**: novità e ribassi, riassunti di dossier e report, pulsanti 👍 / 👎 e
+  comandi come `/scarta` e `/nota`, solo verso la tua chat (D5, D14, D15).
+- **GitHub Actions**: `sync.yml` ogni ora e a ogni commit sui criteri, solo nei repository privati;
+  `notify.yml` per i riassunti; `ci.yml` con test, ruff e blocco dei dati personali nel repository
+  pubblico (D2, D12).
+- **Comandi** `agente-casa`: `inizializza`, `consolida`, `punteggio`, `parse`, `copertura`,
+  `sanifica`, `gmail-token`, `gmail-prova`, `telegram-prova`, `notifica`, `notifica-file`, `comandi`, `schemi`.
+
+### Limiti noti
+
+- Solo Immobiliare.it e Idealista.
+- Gli annunci di Immobiliare.it restano senza link: le email hanno solo un link di tracciamento.
+- Classe energetica, spese condominiali e spesso il piano non sono nelle email: restano
+  `da_verificare`.
+- Nessuna distanza dal lavoro e nessun dato dalla pagina dell'annuncio.
+
+[Non ancora rilasciato]: https://github.com/lucabnt/agente-trova-casa/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/lucabnt/agente-trova-casa/releases/tag/v0.1.0

@@ -250,7 +250,9 @@ accetta comandi solo dalla tua chat.
 
 ## 9. Aggiornamenti
 
-Nella copia privata:
+Prima di aggiornare leggi il [CHANGELOG](../CHANGELOG.md): per ogni versione nuova la sezione
+**Da fare nella tua copia** dice se devi cambiare criteri, segreti o workflow. Poi, nella copia
+privata:
 
 ```powershell
 git pull upstream main

@@ -77,6 +77,7 @@ privata, e solo quella, al tuo agente come contesto (passo 7 della guida).
 | Documento | Contenuto |
 |-----------|-----------|
 | [Guida alla configurazione](docs/guida-configurazione.md) | **da qui si parte** |
+| [Novità](CHANGELOG.md) | le versioni e cosa fare nella tua copia privata quando aggiorni |
 | [Registro delle decisioni](docs/09-decisioni.md) | le scelte in vigore: prevale sui documenti 1-8 |
 | [Motore di priorità](docs/05-motore-priorita.md) | criteri e punteggio; il linguaggio in vigore è nella sezione 5.8 |
 | [Struttura delle email di avviso](docs/10-formato-email-avvisi.md) | tipi di email, campi e marcatori di Immobiliare.it e Idealista |
