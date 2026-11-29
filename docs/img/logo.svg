@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Agente Casa</title>
+  <!-- Sfondo pieno: Telegram ritaglia l'immagine in un cerchio, il disegno sta nel cerchio centrale -->
+  <rect width="512" height="512" fill="#1F5F6B"/>
+  <!-- Casa -->
+  <path d="M256 132 L384 244 L352 244 L352 378 L160 378 L160 244 L128 244 Z"
+        fill="#FFFFFF" stroke="#FFFFFF" stroke-width="20" stroke-linejoin="round"/>
+  <!-- Lente: la ricerca -->
+  <circle cx="246" cy="298" r="40" fill="none" stroke="#1F5F6B" stroke-width="18"/>
+  <line x1="275" y1="327" x2="308" y2="360" stroke="#1F5F6B" stroke-width="20" stroke-linecap="round"/>
+  <!-- Puntino: un avviso nuovo -->
+  <circle cx="362" cy="152" r="28" fill="#F2A541"/>
+</svg>

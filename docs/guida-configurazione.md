@@ -238,6 +238,8 @@ bozze per le agenzie le mandi tu.
    ```
    Trova la tua chat, la salva nel `.env` e ti manda un messaggio di prova.
 3. Aggiungi `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` ai segreti della copia privata.
+4. Facoltativo: per l'icona del bot scrivi `/setuserpic` a **@BotFather**, scegli il bot e manda
+   [`docs/img/logo-telegram.png`](img/logo-telegram.png) come foto.
 
 Ricevi gli immobili sopra la soglia `notifica` di `criteri.yaml` (una volta per immobile e prezzo;
 al primo giro un solo riepilogo) e il riassunto dei dossier e dei report dell'agente. Arrivano

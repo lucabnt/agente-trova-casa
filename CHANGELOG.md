@@ -16,6 +16,11 @@ di ogni versione nuova.
 
 ## [Non ancora rilasciato]
 
+### Cosa c'è
+
+- **Logo** in `docs/img/`: `logo.svg` e `logo-telegram.png` (640×640) da usare come icona del bot
+  Telegram con `/setuserpic` di @BotFather ([guida](docs/guida-configurazione.md#8-telegram-facoltativo)).
+
 ## [0.1.0] - 2026-11-29
 
 Prima versione pubblica.
