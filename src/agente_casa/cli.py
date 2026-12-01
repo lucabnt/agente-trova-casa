@@ -469,7 +469,7 @@ def _notifica_file(args: argparse.Namespace) -> int:
             m = telegram.messaggio_file(
                 relativo, percorso.read_text(encoding="utf-8"), link, dati=Path(args.dati)
             )
-            client.invia(conf["TELEGRAM_CHAT_ID"], m.testo, m.pulsanti)
+            client.invia(conf["TELEGRAM_CHAT_ID"], m.testo, m.pulsanti, azioni=m.azioni)
             print(f"inviato: {relativo}")
     except telegram.ErroreTelegram as e:
         print(f"errore: {e}", file=sys.stderr)

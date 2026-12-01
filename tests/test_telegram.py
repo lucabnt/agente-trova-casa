@@ -188,20 +188,47 @@ def test_messaggio_file():
 def test_messaggio_file_di_un_dossier_ha_i_link_agli_annunci(tmp_path):
     url = "https://www.idealista.it/immobile/1/"
     immobile = {
+        "id": "idealista:1",
         "inserzioni": [
             {"portale": "idealista", "online": True, "url": url},
             {"portale": "casait", "online": False, "url": "https://www.casa.it/immobili/2/"},
             {"portale": "immobiliare", "online": True, "url": None},
-        ]
+        ],
     }
     (tmp_path / "immobili").mkdir()
     (tmp_path / "immobili" / "idealista_1.json").write_text(json.dumps(immobile), encoding="utf-8")
     github = ("Apri su GitHub", "https://github.com/x")
     m = telegram.messaggio_file("dossier/idealista_1.md", "# T", github[1], dati=tmp_path)
     assert m.pulsanti == [("Apri su idealista", url), github]
+    assert m.azioni == [
+        ("👍 Interessa", "stato:interessante:idealista:1"),
+        ("👎 Scarta", "stato:scartato:idealista:1"),
+    ]
     # Scheda assente: resta il link al file.
     m = telegram.messaggio_file("dossier/idealista_9.md", "# T", github[1], dati=tmp_path)
-    assert m.pulsanti == [github]
+    assert m.pulsanti == [github] and m.azioni == []
+    # Un report non riguarda un solo immobile.
+    assert telegram.messaggio_file("report/idealista_1.md", "# T", None, dati=tmp_path).azioni == []
+
+
+def test_cli_notifica_file_manda_i_pulsanti_del_dossier(tmp_path, monkeypatch):
+    for v in telegram.VARIABILI:
+        monkeypatch.delenv(v, raising=False)
+    monkeypatch.chdir(tmp_path)
+    Path(".env").write_text(f"TELEGRAM_BOT_TOKEN={TOKEN}\nTELEGRAM_CHAT_ID=42\n", encoding="utf-8")
+    Path("data/immobili").mkdir(parents=True)
+    scheda = {"id": "idealista:1", "inserzioni": []}
+    Path("data/immobili/idealista_1.json").write_text(json.dumps(scheda), encoding="utf-8")
+    Path("dossier").mkdir()
+    Path("dossier/idealista_1.md").write_text("# T\n\n## In breve\nOk.", encoding="utf-8")
+    post = PostFinto({"sendMessage": {}})
+    monkeypatch.setattr("requests.post", post)
+    assert main(["notifica-file", "dossier/idealista_1.md"]) == 0
+    righe = post.chiamate[-1][1]["reply_markup"]["inline_keyboard"]
+    assert [p["callback_data"] for p in righe[0]] == [
+        "stato:interessante:idealista:1",
+        "stato:scartato:idealista:1",
+    ]
 
 
 def test_messaggio_file_usa_l_ultimo_in_breve():

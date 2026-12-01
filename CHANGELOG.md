@@ -45,6 +45,10 @@ di ogni versione nuova.
   immobili citati in "In breve" hanno il link. Per Immobiliare.it, se lo attivi
   (`notifiche.link_email`), le notifiche hanno il link personale dell'email, che non si salva nei
   dati.
+- **Telegram**: anche i messaggi dei dossier hanno 👍 / 👎. Il riepilogo arriva una volta al giorno,
+  al primo giro della routine con novità; i dossier continuano ad arrivare a ogni giro.
+- **Comandi**: un pulsante vale dal momento in cui si legge, non dall'invio del messaggio: cambiare
+  idea su un messaggio vecchio ora funziona.
 - **Ritardi di `sync`**: stime corrette nella documentazione.
 - **Correzioni**: `schemas/` sempre con fine riga LF; un `\n` di troppo in `ci.yml`.
 - **Casa.it**: parser degli avvisi di nuovi annunci e dei riepiloghi giornalieri (aste comprese), con ID

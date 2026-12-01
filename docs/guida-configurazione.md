@@ -319,11 +319,12 @@ bozze per le agenzie le mandi tu.
    [`docs/img/logo-telegram.png`](img/logo-telegram.png) come foto.
 
 Ricevi gli immobili sopra la soglia `notifica` di `criteri.yaml` (una volta per immobile e prezzo;
-al primo giro un solo riepilogo) e il riassunto dei dossier e dei report dell'agente. Arrivano
+al primo giro un solo riepilogo) e il riassunto dei dossier dell'agente, a ogni giro della
+routine, e del report, una volta al giorno (al primo giro con novità). Arrivano
 solo gli immobili delle tue ricerche: i suggerimenti che i portali aggiungono fuori dai filtri
-("Raccomandazione", "Consiglio") non si notificano, e l'agente li elenca a parte nei report. Ogni notifica
-ha i pulsanti 👍 Interessa e 👎 Scarta e, per Idealista e Casa.it, "Apri su <portale>" con il link
-all'annuncio (c'è anche nei messaggi dei dossier); al bot puoi scrivere `/scarta <id> [motivo]`,
+("Raccomandazione", "Consiglio") non si notificano, e l'agente li elenca a parte nei report. Le notifiche e i
+messaggi dei dossier hanno i pulsanti 👍 Interessa e 👎 Scarta e, per Idealista e Casa.it, "Apri su
+<portale>" con il link all'annuncio; al bot puoi scrivere `/scarta <id> [motivo]`,
 `/interessa <id>`, `/davisitare <id>`, `/contattato <id>`, `/visitato <id>`, `/nota <id> <testo>` e
 `/aiuto`. I comandi si leggono a ogni giro; l'agente li riporta in `decisioni.yaml`. Il bot
 accetta comandi solo dalla tua chat.

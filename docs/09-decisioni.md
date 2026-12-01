@@ -56,7 +56,7 @@ Portali ─avvisi─▶ Gmail dedicato (casa/avvisi)
 | Workflow | Trigger | Compito |
 |----------|---------|---------|
 | `sync.yml` | cron `5 * * * *` (UTC), push su `config/criteri.yaml` o `config/criteri-aste.yaml`, avvio manuale (con "rileggi tutte le email") o da cron-job.org, facoltativo, con lo stesso `workflow_dispatch` | Gmail (email degli ultimi 7 giorni) → estrazione → doppioni → comandi Telegram (D15) → punteggio a regole (D13) → notifiche Telegram (D14) → commit di `data/` solo se cambia qualcosa. Gira solo nella copia privata (D12) |
-| `notify.yml` | push su `dossier/**.md` o `report/**.md` | invio su Telegram di titolo e "In breve" di dossier e report, con i pulsanti verso gli annunci nei dossier (D14) |
+| `notify.yml` | push su `dossier/**.md` o `report/**.md` | invio su Telegram di titolo e "In breve" dei dossier, con 👍 / 👎 e i pulsanti verso gli annunci, e dei report nuovi, una volta al giorno (D14, D15) |
 | `ci.yml` | pull request e push su `main` (esclusi i commit di dati) | ruff, test dei parser sugli esempi, schemi JSON aggiornati; nel repository pubblico il blocco dei dati personali (D12) |
 
 Rispetto al disegno iniziale: il ricalcolo dopo una modifica dei criteri è nel trigger di
@@ -303,12 +303,15 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   degli altri.
 - **Silenzio notturno:** `notifiche.silenzio_notturno` di `criteri.yaml`, ora italiana: i messaggi
   arrivano senza suono.
-- **Da `notify.yml`:** al push di file in `dossier/` o `report/`, titolo e ultima sezione "In breve"
-  (di qualsiasi livello) con il link al file su GitHub e, per i dossier, i pulsanti verso gli
-  annunci online con un link (senza "In breve", l'inizio del file, tagliato a 900 caratteri).
+- **Da `notify.yml`:** al push di un dossier nuovo o aggiornato, o di un report nuovo, titolo e
+  ultima sezione "In breve" (di qualsiasi livello) con il link al file su GitHub e, per i dossier,
+  i pulsanti 👍 / 👎 (D15) e quelli verso gli annunci online con un link (senza "In breve", l'inizio del file, tagliato a 900 caratteri).
   Telegram non legge il Markdown: il codice lo converte nel suo HTML (grassetto, corsivo con `*`,
   codice, link, citazioni, elenchi, tabelle come righe) e riunisce le righe spezzate a capo.
   L'agente non conosce il token.
+- **Un riepilogo al giorno:** un report si manda solo quando il file nasce. Il primo giro del giorno
+  lo crea, con un "In breve" che copre tutto dal riepilogo precedente; i giri successivi aggiungono
+  sezioni che non arrivano su Telegram. I dossier arrivano a ogni giro.
 - **Regola 4 di `CLAUDE.md`:** l'eccezione vale solo per la chat dell'utente, mai per agenzie o
   terzi.
 
@@ -324,7 +327,9 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 
 ## D15. Comandi da Telegram
 
-- **Pulsanti:** ogni notifica ha 👍 Interessa e 👎 Scarta.
+- **Pulsanti:** ogni notifica e ogni messaggio di un dossier hanno 👍 Interessa e 👎 Scarta.
+  Telegram non dice quando si preme un pulsante: vale l'ora di lettura (o quella del primo messaggio
+  scritto dopo, se è nella stessa lettura), così conta sempre l'ultima scelta.
 - **Comandi:** `/interessa`, `/scarta [motivo]`, `/davisitare`, `/contattato`, `/visitato`,
   `/nota <testo>`, seguiti dall'id dell'immobile (`idealista:123`, `idealista_123`, o solo il
   numero se non è ambiguo; vale anche l'id di un'inserzione unita), più `/aiuto`.

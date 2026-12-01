@@ -2,6 +2,7 @@
 #
 # Gira solo nella copia privata e solo se ci sono i segreti TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID.
 # L'agente non conosce il token: scrive file, e il messaggio lo manda questo workflow.
+# I report si mandano solo quando nascono: uno al giorno, anche se i giri dopo li allungano.
 name: notify
 
 on:
@@ -49,7 +50,8 @@ jobs:
           if [ -z "$PRIMA" ] || [ "$PRIMA" = "0000000000000000000000000000000000000000" ]; then
             PRIMA="$(git rev-parse HEAD~1)"
           fi
-          mapfile -t file < <(git diff --name-only --diff-filter=AM "$PRIMA" "$GITHUB_SHA" -- 'dossier/*.md' 'report/*.md')
+          mapfile -t file < <(git diff --name-only --diff-filter=AM "$PRIMA" "$GITHUB_SHA" -- 'dossier/*.md'
+            git diff --name-only --no-renames --diff-filter=A "$PRIMA" "$GITHUB_SHA" -- 'report/*.md')
           if [ "${#file[@]}" -eq 0 ]; then
             echo "Nessun dossier o report nuovo."
             exit 0

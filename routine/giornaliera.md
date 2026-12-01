@@ -30,11 +30,18 @@ solo lì: trovali con `git ls-tree -r --name-only origin/<branch> report dossier
    - se l'immobile è davvero in linea con i criteri e con `config/preferenze.md`, scrivi
      `bozze/<portale>_<id>.md` con la richiesta all'agenzia, partendo dalle domande del dossier.
      Se il tuo parere è "probabilmente non adatto", niente bozza.
-5. Scrivi `report/AAAA-MM-GG.md` (se il file esiste già, aggiungi in fondo una sezione
-   `## HH:MM` con le sue sottosezioni). Comincia con `In breve`: due o tre righe che bastano da
-   sole (quanti immobili da approfondire, l'avviso sulla sincronizzazione se c'è, quanti
-   branch con report non uniti ci sono), perché su
-   Telegram arriva solo l'ultima. Se citi un immobile, metti il link all'annuncio se c'è. Poi:
+5. Scrivi `report/AAAA-MM-GG.md`. Su Telegram il riepilogo arriva una volta al giorno, quando il
+   file nasce:
+   - **primo giro del giorno** (il file non esiste): comincia con `## In breve`, due o tre righe che
+     bastano da sole e coprono tutto dal riepilogo precedente, compresi i giri successivi di quel
+     giorno: quanti immobili nuovi, quali da approfondire, l'avviso sulla sincronizzazione se c'è,
+     quanti branch con report non uniti ci sono. Se citi un immobile, metti il link all'annuncio se
+     c'è;
+   - **giri successivi** (il file esiste): aggiungi in fondo una sezione `## HH:MM` con le sue
+     sottosezioni, senza `In breve`. Non arriva su Telegram: rientra nel riepilogo di domani. I
+     dossier invece arrivano a ogni giro.
+
+   Nel report, poi:
    - per ogni immobile: punteggio, i due motivi principali, il prezzo, il link all'annuncio
      (se c'è) e al dossier e il tuo parere in una riga (separa "probabilmente non adatti", con il motivo);
    - a parte gli eventi `errore`, con il numero di email non gestite;
@@ -44,4 +51,6 @@ solo lì: trovali con `git ls-tree -r --name-only origin/<branch> report dossier
      link, senza dossier né bozza. Se ci sono solo suggerimenti, scrivi che dalle ricerche non è
      arrivato nulla.
 6. Fai commit dei file scritti e il push come indicato in `AGENTS.md` ("Commit"). Se non c'è nessuna
-   novità né un immobile da indagare del punto 3, non scrivere niente e non fare commit.
+   novità né un immobile da indagare del punto 3, non scrivere niente e non fare commit. Eccezione:
+   al primo giro del giorno scrivi comunque il report se l'ultimo ha sezioni `## HH:MM` aggiunte
+   dopo il suo `In breve`, perché non sono ancora arrivate su Telegram.

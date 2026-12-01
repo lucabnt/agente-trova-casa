@@ -4,7 +4,7 @@ I file di questa cartella sono i prompt delle esecuzioni pianificate dell'agente
 
 | File | Quando | Cosa produce |
 |------|--------|--------------|
-| `giornaliera.md` | 07:00, 13:00, 19:00 | dossier e bozze degli immobili nuovi o ribassati, `report/AAAA-MM-GG.md` |
+| `giornaliera.md` | 07:00, 13:00, 19:00 | dossier e bozze degli immobili nuovi o ribassati, `report/AAAA-MM-GG.md` (su Telegram una volta al giorno) |
 | `settimanale.md` | domenica | `report/settimana-AAAA-Wnn.md`, proposte sui criteri |
 
 ## Dove farle girare

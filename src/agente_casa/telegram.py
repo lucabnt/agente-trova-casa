@@ -220,6 +220,14 @@ def pulsanti_email(immobile: dict | None, link_email: dict[str, str]) -> list[tu
     ]
 
 
+def azioni_stato(id_immobile: str) -> list[tuple[str, str]]:
+    """Pulsanti 👍 / 👎, letti da ``agente-casa comandi`` (D15)."""
+    return [
+        ("👍 Interessa", f"stato:interessante:{id_immobile}"),
+        ("👎 Scarta", f"stato:scartato:{id_immobile}"),
+    ]
+
+
 def messaggio(
     riga: dict, immobile: dict | None, link_email: dict[str, str] | None = None
 ) -> Messaggio:
@@ -246,11 +254,7 @@ def messaggio(
     righe.append(f"<code>{e(riga['id'])}</code>")
 
     pulsanti = (pulsanti_annunci(immobile) + pulsanti_email(immobile, link_email or {}))[:3]
-    azioni = [
-        ("👍 Interessa", f"stato:interessante:{riga['id']}"),
-        ("👎 Scarta", f"stato:scartato:{riga['id']}"),
-    ]
-    return Messaggio("\n".join(righe), pulsanti, azioni)
+    return Messaggio("\n".join(righe), pulsanti, azioni_stato(riga["id"]))
 
 
 def riepilogo_primo_giro(n: int) -> str:
@@ -357,7 +361,7 @@ def messaggio_file(
 
     Il titolo è la prima intestazione; il riassunto è l'ultima sezione "In breve" (di qualsiasi
     livello: un report con più giri al giorno ne ha una per giro), altrimenti l'inizio del file.
-    Con ``dati``, un dossier ha anche i link alle inserzioni del suo immobile.
+    Con ``dati``, un dossier ha anche 👍 / 👎 e i link alle inserzioni del suo immobile.
     """
     righe = testo.splitlines()
     titolo = next((r.lstrip("# ").strip() for r in righe if r.startswith("#")), relativo)
@@ -383,12 +387,16 @@ def messaggio_file(
     icona = "📄" if relativo.startswith("dossier/") else "🗒️"
     titolo_html = _in_linea(re.sub(r"[*_`]", "", titolo))
     testo_html = f"{icona} <b>{titolo_html}</b>\n{markdown_in_html(riassunto)}"
-    pulsanti = []
+    pulsanti: list[tuple[str, str]] = []
+    azioni: list[tuple[str, str]] = []
     if dati is not None and relativo.startswith("dossier/"):
-        pulsanti = pulsanti_annunci(_immobile(dati, Path(relativo).stem))
+        immobile = _immobile(dati, Path(relativo).stem)
+        pulsanti = pulsanti_annunci(immobile)
+        if immobile:
+            azioni = azioni_stato(immobile["id"])
     if link:
         pulsanti.append(("Apri su GitHub", link))
-    return Messaggio(testo_html, pulsanti)
+    return Messaggio(testo_html, pulsanti, azioni)
 
 
 _CODICE = re.compile(r"`([^`\n]+)`")

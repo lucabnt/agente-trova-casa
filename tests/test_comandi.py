@@ -88,6 +88,28 @@ def test_interpreta_comandi_e_pulsanti():
     assert "666" not in json.dumps(righe)
 
 
+def test_data_dei_pulsanti():
+    ora = datetime(2026, 11, 28, 15, 0, tzinfo=UTC)
+    # Da solo vale l'ora di lettura, non l'invio del messaggio (le 10:00).
+    esito = comandi.interpreta([pulsante(5, "stato:scartato:idealista:1")], CHAT, IDS, ora)
+    assert esito.comandi[0].data == ora
+    decisioni = {"idealista:1": {"stato": "interessante", "aggiornato_il": "2026-11-28T12:00:00Z"}}
+    registro = [c.riga() for c in esito.comandi]
+    assert comandi.stati_effettivi(decisioni, registro) == {"idealista:1": "scartato"}
+    # Un comando scritto dopo, nella stessa lettura, prevale.
+    esito = comandi.interpreta(
+        [pulsante(5, "stato:scartato:idealista:1"), messaggio(6, "/interessa 1")], CHAT, IDS, ora
+    )
+    registro = [c.riga() for c in esito.comandi]
+    assert comandi.stati_effettivi({}, registro) == {"idealista:1": "interessante"}
+    # E viceversa.
+    esito = comandi.interpreta(
+        [messaggio(5, "/interessa 1"), pulsante(6, "stato:scartato:idealista:1")], CHAT, IDS, ora
+    )
+    registro = [c.riga() for c in esito.comandi]
+    assert comandi.stati_effettivi({}, registro) == {"idealista:1": "scartato"}
+
+
 def test_registra_senza_doppioni(tmp_path):
     esito = comandi.interpreta([messaggio(5, "/scarta 1")], CHAT, IDS)
     comandi.registra(tmp_path, esito.comandi)

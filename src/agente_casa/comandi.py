@@ -116,10 +116,30 @@ def _data(secondi: int | None) -> datetime:
     return datetime.fromtimestamp(secondi or 0, UTC)
 
 
-def interpreta(aggiornamenti: list[dict], chat_id: str, ids: dict[str, str]) -> EsitoLettura:
+def _date_pulsanti(ordinati: list[dict], ora: datetime) -> dict[int, datetime]:
+    """Telegram non dice quando si preme un pulsante (``message.date`` è l'invio del messaggio).
+
+    Vale l'ora di lettura, o quella del primo messaggio scritto dopo, se è nella stessa lettura:
+    così i comandi restano in ordine e cambiare idea su un messaggio vecchio funziona.
+    """
+    date_pulsanti: dict[int, datetime] = {}
+    limite = ora
+    for a in reversed(ordinati):
+        if "callback_query" in a:
+            date_pulsanti[a["update_id"]] = limite
+        elif (a.get("message") or {}).get("date"):
+            limite = min(limite, _data(a["message"]["date"]))
+    return date_pulsanti
+
+
+def interpreta(
+    aggiornamenti: list[dict], chat_id: str, ids: dict[str, str], ora: datetime | None = None
+) -> EsitoLettura:
     """Trasforma gli aggiornamenti di ``getUpdates`` in comandi e risposte da mandare."""
     esito = EsitoLettura()
-    for a in sorted(aggiornamenti, key=lambda x: x["update_id"]):
+    ordinati = sorted(aggiornamenti, key=lambda x: x["update_id"])
+    date_pulsanti = _date_pulsanti(ordinati, ora or datetime.now(UTC))
+    for a in ordinati:
         esito.ultimo_update_id = a["update_id"]
         if "callback_query" in a:
             q = a["callback_query"]
@@ -133,7 +153,7 @@ def interpreta(aggiornamenti: list[dict], chat_id: str, ids: dict[str, str]) -> 
                 esito.comandi.append(
                     Comando(
                         a["update_id"],
-                        _data(msg.get("date")),
+                        date_pulsanti[a["update_id"]],
                         "stato",
                         immobile,
                         stato=parti[1],
