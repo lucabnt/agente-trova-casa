@@ -26,8 +26,21 @@ di ogni versione nuova.
 - Facoltativo: se i giri di `sync` arrivano in ritardo, falli avviare da cron-job.org
   ([guida, passo 6](docs/guida-configurazione.md#cadenza-regolare-con-cron-joborg-facoltativo)).
 
+- Aggiungi "e fai push su `main`" ai prompt delle routine e unisci i report rimasti sui branch
+  ([guida, passo 7](docs/guida-configurazione.md#routine-in-cloud-di-claude-code)).
+- Lancia `uv run agente-casa punteggio`: se avvisa che le soglie sono irraggiungibili, tarale
+  ([guida, passo 6](docs/guida-configurazione.md#tarare-le-soglie)). I tuoi criteri non cambiano da
+  soli.
+
 ### Cosa c'è
 
+- **Soglie**: `agente-casa punteggio` avvisa se nessun immobile delle ricerche arriva a `indagine` o
+  `notifica`. Le soglie di mercato dell'esempio scendono a 30, 40 e 50: con i dati delle email quella
+  di notifica (85) non era raggiungibile.
+- **Routine**: guardano anche i report e i dossier sui branch non uniti, così non ripetono le stesse
+  novità, e indagano gli immobili sopra `indagine` che non hanno ancora un dossier.
+- **Ritardi di `sync`**: stime corrette nella documentazione.
+- **Correzioni**: `schemas/` sempre con fine riga LF; un `\n` di troppo in `ci.yml`.
 - **Casa.it**: parser degli avvisi di nuovi annunci, con ID e link all'annuncio. I codici di
   accesso senza password si ignorano; gli altri tipi di email del portale sono eventi `errore`
   finché non ci sono esempi.

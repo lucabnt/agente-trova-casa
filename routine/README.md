@@ -12,7 +12,8 @@ I file di questa cartella sono i prompt delle esecuzioni pianificate dell'agente
 - **Routine di Claude Code in cloud (consigliato).** Girano anche a PC spento, su una copia di
   questo repository, e possono fare commit o aprire una pull request. Si creano dall'app web di
   Claude Code o con il comando `/schedule` in una sessione aperta su questo repository; come prompt
-  scrivi: "Esegui le istruzioni di `routine/giornaliera.md`". Controlla nell'app quante esecuzioni
+  scrivi: "Esegui le istruzioni di `routine/giornaliera.md` e fai push su `main`" (senza l'ultima
+  parte i report restano su un branch finché non li unisci). Controlla nell'app quante esecuzioni
   al giorno permette il tuo piano.
 - **Task pianificati dell'app desktop.** Stesso prompt, ma girano solo con il PC acceso e l'app
   aperta: vanno bene come riserva.

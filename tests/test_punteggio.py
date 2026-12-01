@@ -12,7 +12,7 @@ from pydantic import ValidationError
 from agente_casa.cli import main
 from agente_casa.criteri import Criteri, ErroreCriteri, carica
 from agente_casa.model import Categoria, DatiAsta, Fonte, Piano
-from agente_casa.punteggio import Zone, calcola, valori, valuta
+from agente_casa.punteggio import Zone, avvisi_soglie, calcola, valori, valuta
 from fabbrica import ORA, annuncio, c, immobile_da
 
 RADICE = Path(__file__).parent.parent
@@ -333,3 +333,33 @@ def test_segnale_senza_condizioni_non_valido():
         Criteri.model_validate(
             {"profilo": "x", "morbidi": [{"nome": "a", "domanda": "?", "quando": []}]}
         )
+
+
+def test_avvisi_soglie():
+    def riga(punteggio, massimo, **altro):
+        base = {"categoria": "mercato", "suggerimento": False, "esito": "ok"}
+        return base | {"punteggio": punteggio, "massimo": massimo} | altro
+
+    def avvisi(righe, indagine=70, notifica=85):
+        crit = Criteri.model_validate(
+            {
+                "profilo": "x",
+                "punteggio": [
+                    {"nome": "prezzo", "tipo": "soglia", "campo": "prezzo", "max": 1, "peso": 1}
+                ],
+                "soglie": {"indagine": indagine, "notifica": notifica},
+            }
+        )
+        return avvisi_soglie(righe, {Categoria.MERCATO: (crit, "abc", "criteri.yaml")})
+
+    # Il massimo è 85 perché mancano dati per 20 punti: il tetto vero è 80.
+    irraggiungibile, vuota = avvisi([riga(65, 85)])
+    assert "irraggiungibili" in irraggiungibile and "notifica 85 (al massimo 80" in irraggiungibile
+    assert "nessun immobile arriva a indagine 70 (il migliore ha 65" in vuota
+    assert avvisi([riga(90, 90)]) == []
+    assert avvisi([riga(70, 70)], notifica=70) == []
+    # Suggerimenti, scartati e altre categorie non contano.
+    assert len(avvisi([riga(10, 10), riga(95, 95, suggerimento=True)])) == 1
+    assert len(avvisi([riga(10, 10), riga(95, 95, esito="scartato")])) == 1
+    assert avvisi([riga(10, 10, categoria="asta")]) == []
+    assert avvisi([]) == []

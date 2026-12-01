@@ -18,6 +18,9 @@ Scrivi `report/settimana-AAAA-Wnn.md` (settimana ISO appena conclusa). Comincia 
    spesso `da_verificare` per portale.
 6. **Punteggio e scelte dell'utente:** confronta `data/punteggi.json` con `decisioni.yaml`. Gli
    immobili `interessante` hanno punteggi alti? Quelli `scartato` hanno punteggi bassi?
+   Se nessun immobile delle ricerche arriva a `indagine` o a `notifica` (lo dice anche
+   `agente-casa punteggio`, con "attenzione"), scrivilo con il punteggio migliore e proponi soglie
+   tarate sui punteggi reali.
 7. **Proposte sui criteri:** se dai dati e dalle decisioni dell'utente emerge che un criterio
    scarta troppo o troppo poco, descrivi la modifica. Se nei dossier ricorre lo stesso motivo di
    "probabilmente non adatto" (per esempio prezzi bassi che erano case da ristrutturare), proponi
@@ -28,4 +31,4 @@ Scrivi `report/settimana-AAAA-Wnn.md` (settimana ISO appena conclusa). Comincia 
    confronta con `data/punteggi.json` quanti immobili cambiano esito e quali tra quelli segnati
    in `decisioni.yaml`.
 
-Fai commit del report.
+Fai commit del report e il push come indicato in `AGENTS.md` ("Commit").

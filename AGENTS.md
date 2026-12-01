@@ -194,4 +194,7 @@ Elenco breve, partendo dai campi da_verificare.
 - Commit piccoli, con un messaggio in italiano che dice cosa hai scritto (per esempio
   `Dossier di idealista:12345678`).
 - Tocca solo `dossier/`, `bozze/` e `report/`, più `decisioni.yaml` quando richiesto.
-- Se lavori su un branch, apri una pull request invece di unire da solo.
+- Se il prompt ti chiede di fare push su `main`, fallo solo per questi file, con
+  `git pull --rebase origin main` prima del push (`sync.yml` scrive su `main` ogni ora). Le proposte
+  su `config/` restano sempre su un branch con una pull request.
+- Altrimenti, se lavori su un branch, apri una pull request invece di unire da solo.

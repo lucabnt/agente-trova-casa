@@ -75,10 +75,13 @@ punteggio:
     peso: 20
 
 # Soglie sul punteggio (0-100), per il riepilogo, le indagini dell'agente e le notifiche.
+# Un dato mancante vale 0 punti: le email non hanno mai classe energetica e spese, quindi con queste
+# regole un immobile non supera 80, e un annuncio nuovo senza box né ribasso non supera 60. Tarale
+# sui tuoi dati (guida, passo 6).
 soglie:
-  riepilogo: 60
-  indagine: 70
-  notifica: 85
+  riepilogo: 30
+  indagine: 40
+  notifica: 50
 
 # Domande per l'agente: risponde a parole nel dossier, il punteggio non cambia.
 # Con `quando` una domanda è un "segnale": scatta solo se tutte le condizioni sono vere (stesso

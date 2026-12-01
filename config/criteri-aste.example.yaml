@@ -44,6 +44,10 @@ punteggio:
     malus: {"difformità": -5, "abuso": -8, "non agibile": -8, "quota": -10, "nuda proprietà": -10}
     peso: 20
 
+# Con le sole email queste soglie sono di solito irraggiungibili: offerta minima, termine e tentativo
+# mancano quasi sempre, un dato mancante vale 0 punti e restano le parole chiave (20 punti). Se vuoi
+# dossier e notifiche delle aste abbassale, o dai peso a regole sui dati che ci sono (prezzo_base,
+# mq, piano, parole_chiave): guida, passo 6.
 soglie:
   riepilogo: 55
   indagine: 65

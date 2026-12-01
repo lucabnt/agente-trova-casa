@@ -154,9 +154,31 @@ Fai commit e push di questi file nella copia privata.
    ultimi 7 giorni, e ricalcola i punteggi a ogni commit sui criteri. Rielaborare le stesse email
    non cambia nulla.
 
+### Tarare le soglie
+
+Un dato mancante vale 0 punti, e le email non hanno mai classe energetica e spese condominiali (per
+le aste quasi mai offerta minima, termine e tentativo): una soglia alta può essere irraggiungibile.
+Dopo il primo giro, e quando cambi le regole, aggiorna la copia sul tuo PC con `git pull` e lancia:
+
+```powershell
+uv run agente-casa punteggio --mostra 30
+```
+
+- "attenzione: … soglie irraggiungibili": nemmeno se tutti i dati presenti fossero favorevoli un
+  immobile ci arriverebbe. Abbassa la soglia, o togli peso alle regole su dati che mancano sempre.
+- "attenzione: … nessun immobile arriva a": la soglia è possibile, ma oggi nessuno la supera. Se
+  resta così per giorni, abbassala.
+- Non scegliere in base al `max` accanto al punteggio: considera favorevoli i dati mancanti.
+- Guarda i punteggi reali e metti `indagine` poco sotto quelli degli immobili che vorresti
+  approfondire (l'agente ne indaga al massimo 5 per giro) e `notifica` uguale o più alta.
+
+Al giro successivo l'agente indaga anche gli immobili che ora superano `indagine` e non hanno un
+dossier.
+
 ### Cadenza regolare con cron-job.org (facoltativo)
 
-Il cron di GitHub Actions non è garantito: può partire con molto ritardo o saltare dei giri. I dati
+Il cron di GitHub Actions non è garantito: può partire con molto ritardo o saltare dei giri. In una
+copia reale sono passate fino a 14 ore tra un commit di `sync` e il successivo. I dati
 non si perdono, perché il giro successivo rilegge gli ultimi 7 giorni, ma le notifiche arrivano
 tardi. Se ti succede, fai avviare `sync.yml` da [cron-job.org](https://cron-job.org/), un servizio
 gratuito che chiama un indirizzo a orari fissi.
@@ -170,7 +192,8 @@ gratuito che chiama un indirizzo a orari fissi.
 2. **Su cron-job.org** crea un cronjob:
    - URL: `https://api.github.com/repos/<tuo-utente>/ricerca-casa/actions/workflows/sync.yml/dispatches`;
    - orario: una volta all'ora, a un minuto lontano dal 5 del cron di GitHub, per esempio il **35**,
-     per ridurre il caso di due giri insieme;
+     per ridurre il caso di due giri insieme e avere i dati pronti prima delle routine delle 07:00,
+     13:00 e 19:00. Se sposti uno dei due orari, lascia almeno 10-15 minuti tra giro e routine;
    - metodo: **POST**;
    - header:
 
@@ -234,14 +257,18 @@ Girano anche a PC spento, su una copia fresca del repository a ogni esecuzione. 
    routine non vede il repository o non può fare push.
 2. **Crea le routine** dall'app web di Claude Code, oppure con `/schedule` in una sessione aperta
    sulla copia privata:
-   - "Esegui le istruzioni di `routine/giornaliera.md`", alle 07:00, 13:00 e 19:00;
-   - "Esegui le istruzioni di `routine/settimanale.md`", la domenica.
+   - "Esegui le istruzioni di `routine/giornaliera.md` e fai push su `main`", alle 07:00, 13:00 e
+     19:00;
+   - "Esegui le istruzioni di `routine/settimanale.md` e fai push su `main`", la domenica.
 
    Controlla nell'app quante esecuzioni al giorno permette il tuo piano.
-3. **Dove scrive:** se la routine può fare push su `main`, i dossier arrivano subito e
-   `notify.yml` ti manda il riassunto su Telegram. Se lavora su un branch, apre una pull request
-   (lo prevede `AGENTS.md`): il riassunto arriva quando la unisci. Puoi verificarlo dopo la prima
-   esecuzione, guardando i commit o le pull request della copia.
+3. **Dove scrive:** di norma Claude Code fa push su un branch `claude/…`, a meno che il prompt non ne
+   indichi un altro. Per questo è consigliato chiedere il push su `main`: dossier e report arrivano
+   subito e `notify.yml` ti manda il riassunto su Telegram. Non funziona se su GitHub una protezione
+   del branch `main` lo impedisce. Se preferisci un branch, togli "e fai push su `main`": la routine
+   apre una pull request (lo prevede `AGENTS.md`) e il riassunto arriva quando la unisci. Dopo la
+   prima esecuzione controlla i commit e i branch della copia. Le proposte sui criteri restano pull
+   request in ogni caso.
 4. **Segreti:** la routine non conosce i segreti di Gmail né di Telegram, e non le servono: legge i
    file che `sync.yml` ha già scritto.
 
@@ -322,6 +349,8 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
 | "Errore 403: access_denied" al consenso Google | l'account dedicato non è tra gli utenti di prova (passo 4.3) |
 | Il workflow fallisce con "refresh token scaduto o revocato" | app OAuth ancora in "Testing" (scade dopo 7 giorni) o permesso revocato: pubblica l'app (4.5), rifai `gmail-token` e aggiorna il segreto `GOOGLE_REFRESH_TOKEN` |
 | I giri di `sync` partono in ritardo o ne manca qualcuno | il cron di GitHub non è puntuale: usa cron-job.org (passo 6) |
+| I report ci sono ma su Telegram non arriva il riassunto, o le stesse novità tornano a ogni giro | la routine scrive su un branch non unito: unisci le pull request aperte e aggiungi "e fai push su `main`" al prompt (passo 7). Se il push viene rifiutato, controlla le protezioni di `main` su GitHub e i permessi dell'app di Claude |
+| `punteggio` dice "soglie irraggiungibili" o "nessun immobile arriva a" | le soglie sono troppo alte per i dati delle email: tarale (passo 6) |
 | cron-job.org riceve 401, 403 o 404 | 401: token scaduto, revocato o copiato male; 403 o 404: il token non ha Actions in scrittura sulla copia privata, o l'URL è sbagliato |
 | cron-job.org riceve 422 | corpo della richiesta sbagliato: dev'essere `{"ref": "main"}`, con un branch che esiste |
 | `sync` risulta "saltato" | il repository è pubblico: deve essere privato |
@@ -346,4 +375,5 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
 - Le etichette `casa/elaborata` e `casa/errore` non vengono ancora applicate: il workflow
   riconosce da solo le email già elaborate.
 - I comandi da Telegram si leggono al giro successivo: circa un'ora al massimo se i giri sono
-  regolari, di più se il cron di GitHub ritarda.
+  regolari, anche molte ore se il cron di GitHub ritarda. Telegram li conserva per 24 ore: oltre
+  si perdono.

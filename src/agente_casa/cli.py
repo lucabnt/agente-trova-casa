@@ -265,7 +265,7 @@ def _punteggio(args: argparse.Namespace) -> int:
     from agente_casa import archivio
     from agente_casa.criteri import ErroreCriteri, carica
     from agente_casa.model import Categoria
-    from agente_casa.punteggio import calcola
+    from agente_casa.punteggio import avvisi_soglie, calcola
 
     config = Path(args.config)
     criteri = {}
@@ -302,6 +302,8 @@ def _punteggio(args: argparse.Namespace) -> int:
             f"{riga['punteggio']:>3} (max {riga['massimo']:>3}) {riga['esito']:<13} {riga['id']} · "
             f"{riga['comune']} · {riga['prezzo']} € · {riga['mq']} m²"
         )
+    for avviso in avvisi_soglie(risultato["immobili"], criteri):
+        print(f"attenzione: {avviso}")
     return 0
 
 

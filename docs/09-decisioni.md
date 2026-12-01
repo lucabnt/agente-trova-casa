@@ -69,9 +69,9 @@ Gmail: le email già elaborate si riconoscono dall'impronta del Message-ID in
 **Perché:** costo zero, tutto versionato, un solo posto da guardare, e gli agenti (Claude Code, Claude Project con connettore GitHub) leggono il repository direttamente.
 
 **Cosa si accetta:**
-- il cron di GitHub può ritardare di parecchi minuti o saltare un giro: il giro successivo recupera tutto, perché rilegge le email degli ultimi 7 giorni e salta quelle già elaborate (`data/email_elaborate.txt`);
+- il cron di GitHub può ritardare di ore o saltare dei giri (in una copia reale, tra il 28/11 e l'1/12/2026, fino a 14 ore tra due commit di `sync.yml`; la causa non è verificata in Actions, e un giro senza novità non fa commit): il giro successivo recupera tutto, perché rilegge le email degli ultimi 7 giorni e salta quelle già elaborate (`data/email_elaborate.txt`);
 - per una cadenza regolare (1/12/2026) cron-job.org può avviare `sync.yml` con `workflow_dispatch` ([guida, passo 6](guida-configurazione.md#cadenza-regolare-con-cron-joborg-facoltativo)). È facoltativo, non tocca i dati e il cron di GitHub resta come riserva. In cambio un token GitHub, limitato ad Actions sulla copia privata, sta su un servizio esterno. I giri non si sovrappongono (`concurrency`) e quello in coda parte dall'ultimo commit del branch;
-- ritardo dell'avviso top: fino a circa un'ora dall'email, invece dei 75 minuti con dossier del disegno precedente;
+- ritardo dell'avviso top: fino a circa un'ora dall'email se i giri sono regolari (con il solo cron di GitHub anche molte ore), invece dei 75 minuti con dossier del disegno precedente;
 - il repository **deve essere privato**: sui repository privati GitHub Actions ha 2.000 minuti gratis al mese, e ne servono circa 720-1.000 (fino al doppio con cron-job.org e il cron di GitHub insieme).
 
 ## D3. LLM: Claude Code con il piano Pro
@@ -120,7 +120,7 @@ Dettagli in vigore in D14 (notifiche facoltative, registro, primo giro, silenzio
 
 - **Notifiche:** il workflow chiama `sendMessage`.
 - **Pulsanti con link** (apri annuncio, apri dossier su GitHub): funzionano senza backend.
-- **Pulsanti di azione e comandi** (👍, 👎, `/scarta <id>`, `/contattato <id>`): li legge `sync.yml` al giro successivo, con `getUpdates`. Telegram conserva gli aggiornamenti per 24 ore, quindi il ritardo massimo è di circa un'ora.
+- **Pulsanti di azione e comandi** (👍, 👎, `/scarta <id>`, `/contattato <id>`): li legge `sync.yml` al giro successivo, con `getUpdates`. Telegram conserva gli aggiornamenti per 24 ore, quindi il ritardo è di circa un'ora se i giri sono regolari, di più se il cron di GitHub ritarda; oltre le 24 ore i comandi si perdono.
 - **Token del bot:** sta solo nei segreti di GitHub. Le routine di Claude non lo conoscono: scrivono file, e `notify.yml` li invia.
 
 ## D6. Gmail dedicato solo in ingresso
@@ -319,8 +319,8 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   `/nota <testo>`, seguiti dall'id dell'immobile (`idealista:123`, `idealista_123`, o solo il
   numero se non è ambiguo; vale anche l'id di un'inserzione unita), più `/aiuto`.
 - **Lettura:** `agente-casa comandi` in `sync.yml`, prima del punteggio e delle notifiche, con
-  `getUpdates` dall'ultimo `update_id` letto (`data/telegram.json`). Ritardo massimo: un giro, circa
-  un'ora. La conferma arriva come messaggio silenzioso; quella sul pulsante, se Telegram la rifiuta
+  `getUpdates` dall'ultimo `update_id` letto (`data/telegram.json`). Ritardo: un giro, circa
+  un'ora se il cron è puntuale (D2). La conferma arriva come messaggio silenzioso; quella sul pulsante, se Telegram la rifiuta
   perché è passato troppo tempo, si salta.
 - **Registro:** `data/comandi.jsonl`, solo aggiunte, senza doppioni per `update_id`. Prima si
   registra e poi si conferma a Telegram, quindi un comando non si perde.
@@ -331,7 +331,7 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   dell'utente. Nel frattempo `stati_effettivi` unisce i due file, e uno scarto ferma subito le
   notifiche di quell'immobile.
 
-**Cosa si accetta:** un ritardo fino a un'ora tra il comando e la conferma (un workflow più frequente
+**Cosa si accetta:** un ritardo di un'ora o più (D2) tra il comando e la conferma (un workflow più frequente
 costerebbe troppi minuti di Actions, D2); se l'utente modifica a mano `decisioni.yaml` con una data
 senza ora, un comando dello stesso giorno può prevalere.
 

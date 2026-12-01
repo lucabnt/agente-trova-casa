@@ -74,7 +74,7 @@ Infine dai la copia privata, e solo quella, al tuo agente come contesto (passo 7
 - Classe energetica, spese condominiali e spesso il piano non ci sono nelle email: restano "da
   verificare". Per le aste mancano quasi sempre offerta minima e termine.
 - Nessuna distanza dal lavoro: le email non hanno le coordinate.
-- Il cron di GitHub non è puntuale: può ritardare di parecchi minuti o saltare un giro. Per una
+- Il cron di GitHub non è puntuale: può ritardare di ore o saltare dei giri. Per una
   cadenza regolare serve un avvio esterno ([cron-job.org](docs/guida-configurazione.md#cadenza-regolare-con-cron-joborg-facoltativo)).
 - I comandi da Telegram si leggono a ogni giro.
 - Nessun arricchimento dalla pagina dell'annuncio, per ora: i dati vengono solo dalle email.

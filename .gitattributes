@@ -4,5 +4,6 @@
 # File scritti dal codice o letti dai workflow: sempre LF, anche su Windows (D12)
 data/** text eol=lf
 .github/workflows/*.yml text eol=lf
+schemas/** text eol=lf
 config/*.yaml text eol=lf
 *.example.yaml text eol=lf

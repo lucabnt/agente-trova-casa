@@ -322,6 +322,44 @@ def valuta(imm: Immobile, criteri: Criteri, zone: Zone, riferimento: datetime) -
     )
 
 
+def avvisi_soglie(
+    righe: list[dict], criteri: dict[Categoria, tuple[Criteri, str, str]]
+) -> list[str]:
+    """Avvisi sulle soglie ``indagine`` e ``notifica`` a cui non arriva nessun immobile.
+
+    Conta gli immobili delle ricerche non scartati. ``massimo`` non basta: considera favorevoli i
+    dati mancanti, quindi resta alto proprio quando mancano. Il tetto di un immobile è invece il
+    punteggio che avrebbe con i soli dati presenti, tutti favorevoli: 100 meno il peso dei mancanti.
+    """
+    avvisi = []
+    for categoria, (crit, _, percorso) in sorted(criteri.items()):
+        validi = [
+            r
+            for r in righe
+            if r["categoria"] == categoria.value
+            and not r["suggerimento"]
+            and r["esito"] != "scartato"
+        ]
+        if not validi or not crit.punteggio:
+            continue
+        migliore = max(r["punteggio"] for r in validi)
+        tetto = max(100 - (r["massimo"] - r["punteggio"]) for r in validi)
+        soglie = (("indagine", crit.soglie.indagine), ("notifica", crit.soglie.notifica))
+        fuori = [f"{n} {s}" for n, s in soglie if tetto < s]
+        vuote = [f"{n} {s}" for n, s in soglie if migliore < s <= tetto]
+        if fuori:
+            avvisi.append(
+                f"{percorso}: soglie irraggiungibili con i dati presenti: {', '.join(fuori)} "
+                f"(al massimo {tetto}, il migliore ha {migliore}; immobili: {len(validi)})"
+            )
+        if vuote:
+            avvisi.append(
+                f"{percorso}: nessun immobile arriva a {', '.join(vuote)} "
+                f"(il migliore ha {migliore}; immobili: {len(validi)})"
+            )
+    return avvisi
+
+
 _ORDINE_ESITO = {"ok": 0, "da_verificare": 1, "scartato": 2}
 
 
