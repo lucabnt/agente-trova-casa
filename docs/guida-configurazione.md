@@ -322,7 +322,8 @@ Ricevi gli immobili sopra la soglia `notifica` di `criteri.yaml` (una volta per 
 al primo giro un solo riepilogo) e il riassunto dei dossier e dei report dell'agente. Arrivano
 solo gli immobili delle tue ricerche: i suggerimenti che i portali aggiungono fuori dai filtri
 ("Raccomandazione", "Consiglio") non si notificano, e l'agente li elenca a parte nei report. Ogni notifica
-ha i pulsanti 👍 Interessa e 👎 Scarta; al bot puoi scrivere `/scarta <id> [motivo]`,
+ha i pulsanti 👍 Interessa e 👎 Scarta e, per Idealista e Casa.it, "Apri su <portale>" con il link
+all'annuncio (c'è anche nei messaggi dei dossier); al bot puoi scrivere `/scarta <id> [motivo]`,
 `/interessa <id>`, `/davisitare <id>`, `/contattato <id>`, `/visitato <id>`, `/nota <id> <testo>` e
 `/aiuto`. I comandi si leggono a ogni giro; l'agente li riporta in `decisioni.yaml`. Il bot
 accetta comandi solo dalla tua chat.
@@ -336,8 +337,9 @@ notifiche:
 ```
 
 (se `notifiche:` c'è già, aggiungi solo la seconda riga). Il link passa dai server di Telegram e resta
-nella tua chat, ma non finisce in `data/`. Non inoltrare quei messaggi: il link è legato al tuo
-account. C'è solo per gli annunci nelle email degli ultimi 7 giorni, non nei dossier, e può scadere.
+nella tua chat, ma non finisce in `data/`. Non inoltrare quei messaggi: il link è personale.
+C'è solo per gli annunci nelle email degli ultimi 7 giorni, non nei dossier, e può scadere. Gli
+immobili già notificati non tornano solo perché attivi l'opzione.
 
 ## 9. Aggiornamenti
 

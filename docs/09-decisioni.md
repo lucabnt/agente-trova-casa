@@ -56,7 +56,7 @@ Portali ─avvisi─▶ Gmail dedicato (casa/avvisi)
 | Workflow | Trigger | Compito |
 |----------|---------|---------|
 | `sync.yml` | cron `5 * * * *` (UTC), push su `config/criteri.yaml` o `config/criteri-aste.yaml`, avvio manuale (con "rileggi tutte le email") o da cron-job.org, facoltativo, con lo stesso `workflow_dispatch` | Gmail (email degli ultimi 7 giorni) → estrazione → doppioni → comandi Telegram (D15) → punteggio a regole (D13) → notifiche Telegram (D14) → commit di `data/` solo se cambia qualcosa. Gira solo nella copia privata (D12) |
-| `notify.yml` | push su `dossier/**.md` o `report/**.md` | invio su Telegram di titolo e "In breve" di dossier e report (D14) |
+| `notify.yml` | push su `dossier/**.md` o `report/**.md` | invio su Telegram di titolo e "In breve" di dossier e report, con i pulsanti verso gli annunci nei dossier (D14) |
 | `ci.yml` | pull request e push su `main` (esclusi i commit di dati) | ruff, test dei parser sugli esempi, schemi JSON aggiornati; nel repository pubblico il blocco dei dati personali (D12) |
 
 Rispetto al disegno iniziale: il ricalcolo dopo una modifica dei criteri è nel trigger di
@@ -294,7 +294,8 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   raccoglie da tutte le email lette in un file temporaneo del runner (rifiuta percorsi in `data/` o
   dentro un repository), `notifica` lo usa e `sync.yml` elimina il file. Il codice non apre mai il
   link e non lo scrive in `data/` né nei log. Vale solo per i messaggi di `sync.yml`, non per i
-  dossier, e solo per gli annunci nelle email lette dal giro (7 giorni).
+  dossier, e solo per gli annunci nelle email lette dal giro (7 giorni, o tutte con
+  "rileggi tutte le email").
 - **Una volta per immobile e prezzo:** il registro è `data/notifiche.jsonl`, solo aggiunte. Un
   ribasso o un nuovo tentativo d'asta fanno tornare l'immobile; rielaborare le stesse email no.
 - **Primo giro:** senza registro, gli immobili già sopra soglia si registrano senza inviarli e
@@ -303,7 +304,8 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 - **Silenzio notturno:** `notifiche.silenzio_notturno` di `criteri.yaml`, ora italiana: i messaggi
   arrivano senza suono.
 - **Da `notify.yml`:** al push di file in `dossier/` o `report/`, titolo e ultima sezione "In breve"
-  (di qualsiasi livello) con il link al file su GitHub e, per i dossier, i pulsanti verso gli annunci (senza "In breve", l'inizio del file, tagliato a 900 caratteri).
+  (di qualsiasi livello) con il link al file su GitHub e, per i dossier, i pulsanti verso gli
+  annunci online con un link (senza "In breve", l'inizio del file, tagliato a 900 caratteri).
   Telegram non legge il Markdown: il codice lo converte nel suo HTML (grassetto, corsivo con `*`,
   codice, link, citazioni, elenchi, tabelle come righe) e riunisce le righe spezzate a capo.
   L'agente non conosce il token.

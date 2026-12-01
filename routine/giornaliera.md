@@ -34,9 +34,9 @@ solo lì: trovali con `git ls-tree -r --name-only origin/<branch> report dossier
    `## HH:MM` con le sue sottosezioni). Comincia con `In breve`: due o tre righe che bastano da
    sole (quanti immobili da approfondire, l'avviso sulla sincronizzazione se c'è, quanti
    branch con report non uniti ci sono), perché su
-   Telegram arriva solo l'ultima. Poi:
-   - per ogni immobile: punteggio, i due motivi principali, il prezzo, il link al dossier e il
-     tuo parere in una riga (separa "probabilmente non adatti", con il motivo);
+   Telegram arriva solo l'ultima. Se citi un immobile, metti il link all'annuncio se c'è. Poi:
+   - per ogni immobile: punteggio, i due motivi principali, il prezzo, il link all'annuncio
+     (se c'è) e al dossier e il tuo parere in una riga (separa "probabilmente non adatti", con il motivo);
    - a parte gli eventi `errore`, con il numero di email non gestite;
    - a parte le aste, con il termine per le offerte;
    - in fondo, sotto "Suggerimenti dei portali (fuori dalla ricerca)", gli immobili nuovi con

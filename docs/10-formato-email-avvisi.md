@@ -25,7 +25,7 @@ Le ricerche salvate erano due, in due zone diverse; negli esempi i loro nomi son
 
 | Campo | Immobiliare.it | Idealista |
 |-------|----------------|-----------|
-| ID annuncio / link canonico | ❌ (da ricavare dal redirect) | ✅ |
+| ID annuncio / link canonico | ❌ (solo link di tracciamento) | ✅ |
 | Tipologia | ✅ nel titolo | ✅ nel titolo e nell'oggetto |
 | Indirizzo e comune | ✅ nel titolo | ✅ nel titolo (a volte solo il comune) |
 | Zona o frazione | ✅ sottotitolo (non sempre) | ❌ |
@@ -94,8 +94,8 @@ https://clicks.immobiliare.it/f/a/<22 caratteri>~~/AAAHahA~/<payload>
 Il payload è cifrato e non si decodifica. **L'email non contiene l'ID dell'annuncio.** Lo stesso link si ripete su immagine, titolo e pulsante dello stesso annuncio.
 
 Conseguenze:
-- per l'ID canonico (`https://www.immobiliare.it/annunci/<id>/`) bisogna leggere l'intestazione `Location` del redirect, con una richiesta senza seguirlo. La prova dell'1/12/2026 non ha avuto risposta ([doc 9, domande chiuse](09-decisioni.md#domande-chiuse)). Il redirect registra un clic sul portale ed è probabile che scada dopo qualche settimana;
-- se il redirect non funziona, la chiave provvisoria è `immobiliare:h-<hash(titolo normalizzato, m², prezzo)>`, da unire in seguito con i doppioni;
+- per l'ID canonico (`https://www.immobiliare.it/annunci/<id>/`) servirebbe l'intestazione `Location` del redirect, ma non si usa. La prova dell'1/12/2026 non ha avuto risposta ([doc 9, domande chiuse](09-decisioni.md#domande-chiuse)). Il redirect registra un clic sul portale ed è probabile che scada dopo qualche settimana;
+- per questo l'ID è provvisorio, `immobiliare:h-<hash(titolo normalizzato, m²)>`, da unire in seguito con i doppioni;
 - **i link di tracciamento non vanno salvati né committati**: sono personali. Unico uso, facoltativo: il pulsante Telegram, con un file temporaneo fuori dal repository ([doc 9, D14](09-decisioni.md#d14-notifiche-telegram-facoltative)).
 
 ### Altri blocchi (da ignorare o usare come contesto)

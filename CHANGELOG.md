@@ -25,7 +25,6 @@ di ogni versione nuova.
   parser resta un errore e non viene rielaborata.
 - Facoltativo: se i giri di `sync` arrivano in ritardo, falli avviare da cron-job.org
   ([guida, passo 6](docs/guida-configurazione.md#cadenza-regolare-con-cron-joborg-facoltativo)).
-
 - Aggiungi "e fai push su `main`" ai prompt delle routine e unisci i report rimasti sui branch
   ([guida, passo 7](docs/guida-configurazione.md#routine-in-cloud-di-claude-code)).
 - Lancia `uv run agente-casa punteggio`: se avvisa che le soglie sono irraggiungibili, tarale
@@ -43,8 +42,9 @@ di ogni versione nuova.
 - **Routine**: guardano anche i report e i dossier sui branch non uniti, così non ripetono le stesse
   novità, e indagano gli immobili sopra `indagine` che non hanno ancora un dossier.
 - **Telegram**: anche i messaggi dei dossier hanno i pulsanti verso gli annunci, e nei report gli
-  immobili citati in "In breve" hanno il link. Per Immobiliare.it, se lo attivi (`notifiche.link_email`), le notifiche hanno il
-  link personale dell'email, che non si salva nei dati.
+  immobili citati in "In breve" hanno il link. Per Immobiliare.it, se lo attivi
+  (`notifiche.link_email`), le notifiche hanno il link personale dell'email, che non si salva nei
+  dati.
 - **Ritardi di `sync`**: stime corrette nella documentazione.
 - **Correzioni**: `schemas/` sempre con fine riga LF; un `\n` di troppo in `ci.yml`.
 - **Casa.it**: parser degli avvisi di nuovi annunci, con ID e link all'annuncio. I codici di
