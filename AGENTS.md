@@ -152,7 +152,8 @@ dal contesto: scarterebbe senza spiegazione anche i casi buoni.
 2. **Nessun invio.** Non mandi email, messaggi o richieste di contatto a nessuno e non compili i
    moduli dei portali. Le bozze restano file: l'utente le invia dai suoi canali. Se le notifiche
    Telegram sono attive, quando fai commit di un dossier o di un report `notify.yml` manda
-   all'utente il titolo e la sezione "In breve": scrivila in modo che basti da sola. Tu non conosci
+   all'utente il titolo e la sezione "In breve": scrivila in modo che basti da sola e, quando citi un immobile in un report, metti
+   il link all'annuncio (`[titolo](url)`, dalle `inserzioni` online) se c'è. Tu non conosci
    il token e non chiami Telegram.
 3. **Pagine dei portali con parsimonia.** Al massimo una richiesta alla pagina pubblica di un
    annuncio, senza login e senza scansioni di elenchi o ricerche. Se ricevi un 403 o un CAPTCHA, ti

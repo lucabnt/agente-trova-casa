@@ -453,7 +453,9 @@ def _notifica_file(args: argparse.Namespace) -> int:
                 continue
             relativo = percorso.as_posix()
             link = f"{args.link_base.rstrip('/')}/{relativo}" if args.link_base else None
-            m = telegram.messaggio_file(relativo, percorso.read_text(encoding="utf-8"), link)
+            m = telegram.messaggio_file(
+                relativo, percorso.read_text(encoding="utf-8"), link, dati=Path(args.dati)
+            )
             client.invia(conf["TELEGRAM_CHAT_ID"], m.testo, m.pulsanti)
             print(f"inviato: {relativo}")
     except telegram.ErroreTelegram as e:
@@ -595,6 +597,7 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("file", nargs="+", help="file Markdown in dossier/ o report/")
     p.add_argument("--link-base", help="URL della cartella del repository su GitHub")
     p.add_argument("--env", default=".env", help="file con le credenziali Telegram")
+    p.add_argument("--dati", default="data", help="cartella dei dati, per i link agli annunci")
     p.set_defaults(func=_notifica_file)
     return parser
 

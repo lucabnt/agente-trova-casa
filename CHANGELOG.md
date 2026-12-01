@@ -39,6 +39,8 @@ di ogni versione nuova.
   di notifica (85) non era raggiungibile.
 - **Routine**: guardano anche i report e i dossier sui branch non uniti, così non ripetono le stesse
   novità, e indagano gli immobili sopra `indagine` che non hanno ancora un dossier.
+- **Telegram**: anche i messaggi dei dossier hanno i pulsanti verso gli annunci, e nei report gli
+  immobili citati in "In breve" hanno il link. Per Immobiliare.it il link manca ancora.
 - **Ritardi di `sync`**: stime corrette nella documentazione.
 - **Correzioni**: `schemas/` sempre con fine riga LF; un `\n` di troppo in `ci.yml`.
 - **Casa.it**: parser degli avvisi di nuovi annunci, con ID e link all'annuncio. I codici di

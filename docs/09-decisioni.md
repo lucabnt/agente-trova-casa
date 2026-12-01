@@ -287,7 +287,7 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 
 - **Da `sync.yml`:** dopo il punteggio, `agente-casa notifica` manda gli immobili con `notifica` in
   `sopra_soglia` e non scartati. Il messaggio contiene punteggio, dati, ribasso, i motivi che hanno
-  dato punti e il pulsante "Apri su <portale>" (solo Idealista: per Immobiliare.it le email hanno
+  dato punti e il pulsante "Apri su <portale>" (Idealista e Casa.it: per Immobiliare.it le email hanno
   solo il link di tracciamento, che non si conserva).
 - **Una volta per immobile e prezzo:** il registro è `data/notifiche.jsonl`, solo aggiunte. Un
   ribasso o un nuovo tentativo d'asta fanno tornare l'immobile; rielaborare le stesse email no.
@@ -297,7 +297,7 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 - **Silenzio notturno:** `notifiche.silenzio_notturno` di `criteri.yaml`, ora italiana: i messaggi
   arrivano senza suono.
 - **Da `notify.yml`:** al push di file in `dossier/` o `report/`, titolo e ultima sezione "In breve"
-  (di qualsiasi livello) con il link al file su GitHub (senza "In breve", l'inizio del file, tagliato a 900 caratteri).
+  (di qualsiasi livello) con il link al file su GitHub e, per i dossier, i pulsanti verso gli annunci (senza "In breve", l'inizio del file, tagliato a 900 caratteri).
   Telegram non legge il Markdown: il codice lo converte nel suo HTML (grassetto, corsivo con `*`,
   codice, link, citazioni, elenchi, tabelle come righe) e riunisce le righe spezzate a capo.
   L'agente non conosce il token.

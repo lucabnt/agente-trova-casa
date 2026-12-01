@@ -184,6 +184,25 @@ def test_messaggio_file():
     assert report.testo.startswith("🗒️ <b>Riepilogo</b>") and report.testo.endswith("…")
 
 
+def test_messaggio_file_di_un_dossier_ha_i_link_agli_annunci(tmp_path):
+    url = "https://www.idealista.it/immobile/1/"
+    immobile = {
+        "inserzioni": [
+            {"portale": "idealista", "online": True, "url": url},
+            {"portale": "casait", "online": False, "url": "https://www.casa.it/immobili/2/"},
+            {"portale": "immobiliare", "online": True, "url": None},
+        ]
+    }
+    (tmp_path / "immobili").mkdir()
+    (tmp_path / "immobili" / "idealista_1.json").write_text(json.dumps(immobile), encoding="utf-8")
+    github = ("Apri su GitHub", "https://github.com/x")
+    m = telegram.messaggio_file("dossier/idealista_1.md", "# T", github[1], dati=tmp_path)
+    assert m.pulsanti == [("Apri su idealista", url), github]
+    # Scheda assente: resta il link al file.
+    m = telegram.messaggio_file("dossier/idealista_9.md", "# T", github[1], dati=tmp_path)
+    assert m.pulsanti == [github]
+
+
 def test_messaggio_file_usa_l_ultimo_in_breve():
     testo = (
         "# Riepilogo del 2026-11-29\n## 07:00\n### In breve\nPrimo giro.\n### Errori\nNessuno.\n"

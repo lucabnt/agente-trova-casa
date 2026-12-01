@@ -200,6 +200,15 @@ class Messaggio:
     azioni: list[tuple[str, str]] = field(default_factory=list)
 
 
+def pulsanti_annunci(immobile: dict | None) -> list[tuple[str, str]]:
+    """Link alle inserzioni online, al massimo tre. Quelle senza ``url`` (Immobiliare.it) mancano."""
+    return [
+        (f"Apri su {ins['portale']}", ins["url"])
+        for ins in (immobile or {}).get("inserzioni", [])
+        if ins.get("online") and ins.get("url")
+    ][:3]
+
+
 def messaggio(riga: dict, immobile: dict | None) -> Messaggio:
     """Testo HTML di un immobile: punteggio, dati principali, motivi e link all'annuncio."""
     e = html.escape
@@ -223,15 +232,11 @@ def messaggio(riga: dict, immobile: dict | None) -> Messaggio:
         righe.append("<i>Un requisito obbligatorio non si può ancora controllare.</i>")
     righe.append(f"<code>{e(riga['id'])}</code>")
 
-    pulsanti = []
-    for ins in (immobile or {}).get("inserzioni", []):
-        if ins.get("online") and ins.get("url"):
-            pulsanti.append((f"Apri su {ins['portale']}", ins["url"]))
     azioni = [
         ("👍 Interessa", f"stato:interessante:{riga['id']}"),
         ("👎 Scarta", f"stato:scartato:{riga['id']}"),
     ]
-    return Messaggio("\n".join(righe), pulsanti[:3], azioni)
+    return Messaggio("\n".join(righe), pulsanti_annunci(immobile), azioni)
 
 
 def riepilogo_primo_giro(n: int) -> str:
@@ -314,11 +319,18 @@ def notifica(
 # --- dossier e report ---------------------------------------------------------------------------
 
 
-def messaggio_file(relativo: str, testo: str, link: str | None, massimo: int = 900) -> Messaggio:
+def messaggio_file(
+    relativo: str,
+    testo: str,
+    link: str | None,
+    massimo: int = 900,
+    dati: Path | None = None,
+) -> Messaggio:
     """Avviso per un dossier o un report appena scritto dall'agente.
 
     Il titolo è la prima intestazione; il riassunto è l'ultima sezione "In breve" (di qualsiasi
     livello: un report con più giri al giorno ne ha una per giro), altrimenti l'inizio del file.
+    Con ``dati``, un dossier ha anche i link alle inserzioni del suo immobile.
     """
     righe = testo.splitlines()
     titolo = next((r.lstrip("# ").strip() for r in righe if r.startswith("#")), relativo)
@@ -344,7 +356,12 @@ def messaggio_file(relativo: str, testo: str, link: str | None, massimo: int = 9
     icona = "📄" if relativo.startswith("dossier/") else "🗒️"
     titolo_html = _in_linea(re.sub(r"[*_`]", "", titolo))
     testo_html = f"{icona} <b>{titolo_html}</b>\n{markdown_in_html(riassunto)}"
-    return Messaggio(testo_html, [("Apri su GitHub", link)] if link else [])
+    pulsanti = []
+    if dati is not None and relativo.startswith("dossier/"):
+        pulsanti = pulsanti_annunci(_immobile(dati, Path(relativo).stem))
+    if link:
+        pulsanti.append(("Apri su GitHub", link))
+    return Messaggio(testo_html, pulsanti)
 
 
 _CODICE = re.compile(r"`([^`\n]+)`")
