@@ -15,6 +15,8 @@ Cosa toglie:
 - i segmenti lunghi dei percorsi (token), tranne sugli host delle immagini degli annunci;
 - i link di tracciamento di Immobiliare.it, sostituiti da segnaposto numerati: lo stesso link
   originale dà lo stesso segnaposto, così si conserva il raggruppamento per annuncio;
+- i link di tracciamento di Wikicasa, che contengono l'indirizzo email: quelli agli annunci
+  diventano link diretti con il solo ``utm_campaign``, gli altri segnaposto;
 - i pixel di tracciamento;
 - i nomi delle ricerche salvate, che di solito dicono zona e budget ("Centro 250k"): diventano
   ``Ricerca A``, ``Ricerca B``…;
@@ -33,6 +35,9 @@ from email.message import EmailMessage, Message
 from email.utils import getaddresses, parseaddr
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from agente_casa.parsers.wikicasa import HOST_TRACCIAMENTO as HOST_TRACCIAMENTO_WIKICASA
+from agente_casa.parsers.wikicasa import annuncio_del_link
+
 NOME_SEGNAPOSTO = "Nome Cognome"
 EMAIL_SEGNAPOSTO = "utente@example.invalid"
 
@@ -40,6 +45,7 @@ MITTENTI_CONSENTITI = {
     "noreply@notifiche.immobiliare.it",
     "nonrispondere@idealista.it",
     "noreply@casa.it",
+    "noreply@notifiche.wikicasa.it",
 }
 
 INTESTAZIONI_TENUTE = ("From", "Subject", "Date")
@@ -48,6 +54,7 @@ INTESTAZIONI_TENUTE = ("From", "Subject", "Date")
 PARAMETRI_CONSENTITI: dict[str, set[str]] = {
     "www.idealista.it": {"utm_campaign", "utm_link"},
     "www.casa.it": {"utm_campaign", "utm_content"},
+    "www.wikicasa.it": {"utm_campaign"},
 }
 
 # Host delle immagini pubbliche degli annunci e dei loghi delle agenzie: il percorso resta.
@@ -61,7 +68,7 @@ HOST_PERCORSO_INTEGRO = {
 }
 
 HOST_PIXEL = {"s.ekbl.net", "col.idealista.it"}
-HOST_TRACCIAMENTO_IMMOBILIARE = "clicks.immobiliare.it"
+HOST_TRACCIAMENTO = {"clicks.immobiliare.it", HOST_TRACCIAMENTO_WIKICASA}
 
 _RE_URL = re.compile(r"https?://[^\s\"'<>()]+", re.IGNORECASE)
 _RE_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -89,9 +96,8 @@ class _Contesto:
 
     def segnaposto(self, url: str) -> str:
         if url not in self.tracciamento:
-            self.tracciamento[url] = (
-                f"https://{HOST_TRACCIAMENTO_IMMOBILIARE}/redatto/link-{len(self.tracciamento) + 1}"
-            )
+            host = urlsplit(url).netloc.lower()
+            self.tracciamento[url] = f"https://{host}/redatto/link-{len(self.tracciamento) + 1}"
         return self.tracciamento[url]
 
 
@@ -105,7 +111,9 @@ def _pulisci_url(url: str, ctx: _Contesto) -> str:
     host = parti.netloc.lower()
     if parti.path.startswith("/redatto"):  # già ripulito: l'operazione è idempotente
         return url + finale
-    if host == HOST_TRACCIAMENTO_IMMOBILIARE:
+    if host == HOST_TRACCIAMENTO_WIKICASA and (annuncio := annuncio_del_link(grezzo)):
+        return _pulisci_url(annuncio, ctx) + finale
+    if host in HOST_TRACCIAMENTO:
         return ctx.segnaposto(grezzo) + finale
     if host in HOST_PIXEL:
         return f"https://{host}/redatto.gif" + finale

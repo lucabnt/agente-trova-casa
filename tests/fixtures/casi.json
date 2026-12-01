@@ -341,6 +341,23 @@
         "immobiliare:logo_agenzia",
         "immobiliare:senza_sottotitolo"
       ]
+    },
+    {
+      "file": "wikicasa/20261201-solo-comune.eml",
+      "tipo": "nuovi_annunci",
+      "casi": [
+        "wikicasa:piu_annunci",
+        "wikicasa:solo_comune"
+      ]
+    },
+    {
+      "file": "wikicasa/20261201-titolo-troncato.eml",
+      "tipo": "nuovi_annunci",
+      "casi": [
+        "wikicasa:piu_annunci",
+        "wikicasa:solo_comune",
+        "wikicasa:titolo_troncato"
+      ]
     }
   ],
   "casi_non_presenti_nell_archivio": [

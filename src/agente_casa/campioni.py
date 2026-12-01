@@ -14,7 +14,7 @@ from pathlib import Path
 
 from agente_casa.model import Categoria, Evento, Fonte, Inserzionista
 from agente_casa.parsers import elabora
-from agente_casa.parsers.base import Esito, data_ricezione
+from agente_casa.parsers.base import Esito, data_ricezione, html_del_messaggio
 from agente_casa.parsers.idealista import formato_caratteristiche
 from agente_casa.sorgenti import leggi_email
 
@@ -37,6 +37,9 @@ CASI: dict[str, str] = {
     "casait:riepilogo": "riepilogo giornaliero con annunci simili",
     "casait:piu_annunci": "più annunci nella stessa email",
     "casait:asta": "un'asta",
+    "wikicasa:piu_annunci": "più annunci nella stessa email",
+    "wikicasa:solo_comune": "un annuncio senza indirizzo",
+    "wikicasa:titolo_troncato": "comune troncato nel testo, intero nella foto",
     "idealista:nuovo": "un annuncio nuovo (express)",
     "idealista:piu_annunci": "più annunci nella stessa email",
     "idealista:ribasso": "un ribasso (express)",
@@ -132,6 +135,9 @@ def casi_email(esito: Esito, msg: Message) -> set[str]:
                 casi.add("immobiliare:locali_piu")
             if a.prezzo.grezzo and "," in a.prezzo.grezzo:
                 casi.add("immobiliare:prezzo_decimali")
+        elif p == "wikicasa":
+            if a.indirizzo.valore is None:
+                casi.add("wikicasa:solo_comune")
         elif p == "idealista":
             formato = formato_caratteristiche(a.mq.grezzo or a.locali.grezzo or "")
             if formato:
@@ -144,6 +150,8 @@ def casi_email(esito: Esito, msg: Message) -> set[str]:
                 casi.add("idealista:ascensore")
             if a.mq.grezzo and ",00 m²" in a.mq.grezzo:
                 casi.add("idealista:mq_decimali")
+    if p == "wikicasa" and annunci and "...</strong>" in html_del_messaggio(msg):
+        casi.add("wikicasa:titolo_troncato")
     if p == "idealista" and annunci:
         html = msg.get_body(("html",))
         testo = html.get_content() if html is not None else ""

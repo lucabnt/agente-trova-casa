@@ -19,8 +19,8 @@ Le decisioni dietro queste scelte sono nel [registro delle decisioni](09-decisio
 | Telegram, facoltativo | notifiche e comandi dal telefono | gratis |
 | Un account [cron-job.org](https://cron-job.org/), facoltativo | avvia il workflow a cadenza regolare (passo 6) | gratis |
 
-Portali supportati oggi: **Immobiliare.it**, **Idealista** e **Casa.it** (nuovi annunci e riepiloghi). Gli avvisi degli altri portali
-arrivano nell'etichetta `casa/sistema` e non vengono letti.
+Portali supportati oggi: **Immobiliare.it**, **Idealista**, **Casa.it** (nuovi annunci e riepiloghi) e
+**Wikicasa** (nuovi annunci). Gli avvisi degli altri portali arrivano nell'etichetta `casa/sistema` e non vengono letti.
 
 ## 1. La tua copia privata
 
@@ -51,10 +51,10 @@ repository pubblico non può essere privata, quindi:
 3. Crea i due filtri descritti in [config/gmail_filters.yaml](../config/gmail_filters.yaml)
    (Impostazioni → Filtri e indirizzi bloccati → Crea un nuovo filtro):
    - **avvisi:** nel campo **Contiene le parole** (non in "Da")
-     `from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it OR noreply@casa.it) -subject:"codice di verifica"`,
+     `from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it OR noreply@casa.it OR noreply@notifiche.wikicasa.it) -subject:"codice di verifica"`,
      poi "Salta la Posta in arrivo", "Applica l'etichetta: casa/avvisi", "Non inviare mai a Spam";
    - **altre email dei portali:** nel campo **Contiene le parole** (non in "Da")
-     `from:(immobiliare.it OR idealista.it OR idealista.com OR casa.it OR subito.it OR wikicasa.it) -from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it OR noreply@casa.it)`,
+     `from:(immobiliare.it OR idealista.it OR idealista.com OR casa.it OR subito.it OR wikicasa.it) -from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it OR noreply@casa.it OR noreply@notifiche.wikicasa.it)`,
      poi "Salta la Posta in arrivo", "Applica l'etichetta: casa/sistema", "Non inviare mai a Spam".
 
    I codici di accesso di Casa.it (accesso senza password) arrivano dallo stesso mittente degli
@@ -65,7 +65,7 @@ repository pubblico non può essere privata, quindi:
 
 ## 3. Avvisi sui portali
 
-Registrati su Immobiliare.it, Idealista e Casa.it con l'indirizzo dedicato e salva le tue ricerche con un
+Registrati su Immobiliare.it, Idealista, Casa.it e Wikicasa con l'indirizzo dedicato e salva le tue ricerche con un
 avviso via email alla **frequenza più alta** (su Immobiliare.it la "ricerca istantanea", su
 Idealista gli avvisi immediati). Il ritardo dell'agente dipende soprattutto da qui.
 
@@ -323,7 +323,7 @@ al primo giro un solo riepilogo) e il riassunto dei dossier dell'agente, a ogni 
 routine, e del report, una volta al giorno (al primo giro con novità). Arrivano
 solo gli immobili delle tue ricerche: i suggerimenti che i portali aggiungono fuori dai filtri
 ("Raccomandazione", "Consiglio") non si notificano, e l'agente li elenca a parte nei report. Le notifiche e i
-messaggi dei dossier hanno i pulsanti 👍 Interessa e 👎 Scarta e, per Idealista e Casa.it, "Apri su
+messaggi dei dossier hanno i pulsanti 👍 Interessa e 👎 Scarta e, per Idealista, Casa.it e Wikicasa, "Apri su
 <portale>" con il link all'annuncio; al bot puoi scrivere `/scarta <id> [motivo]`,
 `/interessa <id>`, `/davisitare <id>`, `/contattato <id>`, `/visitato <id>`, `/nota <id> <testo>` e
 `/aiuto`. I comandi si leggono a ogni giro; l'agente li riporta in `decisioni.yaml`. Il bot
@@ -378,9 +378,9 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
 
 ## 11. Limiti attuali
 
-- Portali: solo Immobiliare.it, Idealista e Casa.it. Di Casa.it si leggono solo gli avvisi di
-  nuovi annunci e i riepiloghi giornalieri: gli altri tipi (per esempio i ribassi) diventano eventi `errore`, finché non c'è
-  un esempio da cui scrivere il parser.
+- Portali: solo Immobiliare.it, Idealista, Casa.it e Wikicasa. Di Casa.it si leggono solo gli avvisi
+  di nuovi annunci e i riepiloghi giornalieri, di Wikicasa solo i nuovi annunci: gli altri tipi (per
+  esempio i ribassi) diventano eventi `errore`, finché non c'è un esempio da cui scrivere il parser.
 - Gli annunci di Immobiliare.it non hanno il link: le email contengono solo un link di
   tracciamento personale, che non si conserva (nelle notifiche Telegram è facoltativo,
   passo 8).

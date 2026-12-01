@@ -153,7 +153,7 @@ Workflow e routine girano su IP di datacenter, che i portali bloccano più facil
 
 ## D9. Ordine dei portali
 
-Si parte da **Immobiliare.it** e **Idealista**, per cui c'è già un archivio di esempi. Casa.it si è aggiunto il 1/12/2026, per ora per i nuovi annunci e i riepiloghi giornalieri ([doc 10, §10.7](10-formato-email-avvisi.md#107-casait)). Subito e Wikicasa si aggiungono quando ci saranno i loro esempi.
+Si parte da **Immobiliare.it** e **Idealista**, per cui c'è già un archivio di esempi. Casa.it si è aggiunto il 1/12/2026, per ora per i nuovi annunci e i riepiloghi giornalieri ([doc 10, §10.7](10-formato-email-avvisi.md#107-casait)). Lo stesso giorno si è aggiunto Wikicasa, per ora per i nuovi annunci ([doc 10, §10.8](10-formato-email-avvisi.md#108-wikicasa)). Subito si aggiunge quando ci saranno i suoi esempi.
 
 ## D10. Costi
 
@@ -287,8 +287,8 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 
 - **Da `sync.yml`:** dopo il punteggio, `agente-casa notifica` manda gli immobili con `notifica` in
   `sopra_soglia` e non scartati. Il messaggio contiene punteggio, dati, ribasso, i motivi che hanno
-  dato punti e il pulsante "Apri su <portale>" (Idealista e Casa.it: per Immobiliare.it le email hanno
-  solo il link di tracciamento, che non si conserva).
+  dato punti e il pulsante "Apri su <portale>" (Idealista, Casa.it e Wikicasa: per Immobiliare.it le
+  email hanno solo il link di tracciamento, che non si conserva).
 - **Link dell'email (facoltativo, spento):** con `notifiche.link_email: true` in `criteri.yaml` il
   pulsante per Immobiliare.it usa il link di tracciamento dell'email. `consolida --link-email` lo
   raccoglie da tutte le email lette in un file temporaneo del runner (rifiuta percorsi in `data/` o

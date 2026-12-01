@@ -112,7 +112,7 @@ def test_problemi_rileva_i_dati_personali():
     assert "indirizzo email" in trovati
     assert "dato personale dal file locale" in trovati
     assert any("intestazione non ammessa" in t for t in trovati)
-    assert "link di tracciamento di Immobiliare.it" in problemi(HTML)
+    assert "link di tracciamento di clicks.immobiliare.it" in problemi(HTML)
 
 
 def test_nomi_delle_ricerche_sostituiti_in_oggetto_e_corpo():

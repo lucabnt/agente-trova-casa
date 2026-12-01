@@ -17,7 +17,7 @@ filtri:
   # Gmail applica tutti i filtri che corrispondono, per questo il secondo esclude il primo.
   - nome: avvisi
     cerca: >-
-      from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it OR noreply@casa.it)
+      from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it OR noreply@casa.it OR noreply@notifiche.wikicasa.it)
       -subject:"codice di verifica"
     azioni:
       etichetta: casa/avvisi
@@ -27,7 +27,7 @@ filtri:
   - nome: altre email dei portali
     cerca: >-
       from:(immobiliare.it OR idealista.it OR idealista.com OR casa.it OR subito.it OR wikicasa.it)
-      -from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it OR noreply@casa.it)
+      -from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it OR noreply@casa.it OR noreply@notifiche.wikicasa.it)
     azioni:
       etichetta: casa/sistema
       salta_posta_in_arrivo: true
@@ -36,7 +36,7 @@ filtri:
 # I codici di accesso di Casa.it (accesso senza password) hanno lo stesso mittente degli avvisi:
 # non rientrano in nessuno dei due filtri e restano in Posta in arrivo. Se uno finisce comunque in
 # casa/avvisi, il parser lo ignora.
-# Quando si aggiunge il parser di un portale (Subito, Wikicasa), il suo mittente
+# Quando si aggiunge il parser di un portale (Subito), il suo mittente
 # degli avvisi passa dal secondo filtro al primo, in entrambe le condizioni.
 
 note:

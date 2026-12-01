@@ -23,6 +23,9 @@ di ogni versione nuova.
   gli esclusi. Il primo filtro esclude anche l'oggetto "codice di verifica", così i codici di
   accesso restano in Posta in arrivo. Fallo dopo l'aggiornamento: un'email letta senza il
   parser resta un errore e non viene rielaborata.
+- Se usi Wikicasa, aggiungi allo stesso modo `noreply@notifiche.wikicasa.it` ai due filtri, dopo
+  l'aggiornamento. Per leggere anche gli avvisi già arrivati spunta "Applica il filtro anche alle
+  conversazioni corrispondenti".
 - Facoltativo: se i giri di `sync` arrivano in ritardo, falli avviare da cron-job.org
   ([guida, passo 6](docs/guida-configurazione.md#cadenza-regolare-con-cron-joborg-facoltativo)).
 - Aggiungi "e fai push su `main`" ai prompt delle routine e unisci i report rimasti sui branch
@@ -55,6 +58,10 @@ di ogni versione nuova.
   e link all'annuncio. I codici di
   accesso senza password si ignorano; gli altri tipi di email del portale sono eventi `errore`
   finché non ci sono esempi.
+- **Wikicasa**: parser degli avvisi di nuovi annunci, con ID e link all'annuncio. Le sezioni di annunci
+  simili e gli altri tipi di email sono eventi `errore` finché non ci sono esempi.
+- **Privacy**: il sanificatore toglie i link di tracciamento di Wikicasa, che contengono l'indirizzo
+  email del destinatario.
 - **Privacy**: il sanificatore toglie anche i criteri della ricerca (prezzo massimo…) dalle email di
   Casa.it, e il controllo li segnala.
 - **Cadenza regolare**: la guida spiega come avviare `sync.yml` da cron-job.org, con i permessi

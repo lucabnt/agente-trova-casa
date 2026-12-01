@@ -244,7 +244,7 @@ Cosa ne segue per i doppioni:
 
 1. **Classificazione prima dell'estrazione:**
    - Immobiliare.it: per mittente e oggetto;
-   - Idealista e Casa.it: per `utm_campaign`.
+   - Idealista, Casa.it e Wikicasa: per `utm_campaign`.
 
    I tipi esclusi (le email di soli suggerimenti) si registrano come elaborati senza creare annunci. Le card "Consiglio" e "Raccomandazione" dentro un riepilogo giornaliero diventano annunci con `fonte: suggerimento` e restano a parte dagli immobili delle ricerche ([D16](09-decisioni.md#d16-suggerimenti-dei-portali-a-parte)).
 2. **Immobiliare.it:** selettori sulle classi `realEstateBlock__*`, stabili per 13 mesi. Elementi nuovi come `agencyLogo` sono stati aggiunti senza rompere quelli esistenti.
@@ -321,3 +321,43 @@ all'account** e quello "Disattiva questa ricerca" contiene un token con l'indiri
 "Guarda tutti gli annunci" contiene il poligono della ricerca, e sotto il nome della ricerca
 ci sono i suoi criteri (`Case in vendita | max € …`). Il sanificatore toglie i criteri e tutti i
 parametri tranne `utm_campaign` e `utm_content`; l'email originale non va mai condivisa.
+
+## 10.8 Wikicasa
+
+Ricavato da **due avvisi** di due ricerche (1/12/2026, 10 annunci l'uno): da rivedere quando ne arrivano
+altri.
+
+| Aspetto | Wikicasa |
+|---------|----------|
+| Mittente | `noreply@notifiche.wikicasa.it` (inviate con Mailgun) |
+| MIME | `multipart/related` con solo `text/html` |
+| Template | tabelle, con copie dei pulsanti nei commenti per Outlook; commenti di sezione `FREE REAL ESTATE` e `SIMILAR RE` |
+| Oggetto | `10 annunci appena caricati ⚡️` (senza il nome della ricerca) |
+| Cadenza | un'email per ricerca, alle 7:00; lo stesso annuncio può essere in entrambe |
+| Tipo di email | `utm_campaign=Nuovi Immobili` nella destinazione dei link e `N nuovi annunci per:` in cima (tipo `nuovi_annunci`) |
+| ID dell'annuncio | ✅ nella destinazione del link, `https://www.wikicasa.it/<id>/` |
+| Nome della ricerca | nel paragrafo dopo `N nuovi annunci per:` |
+
+**Link:** sono tutti `http://email.notifiche.wikicasa.it/c/<codice>`. Il codice è base64 di un testo
+compresso con zlib, e contiene in chiaro la destinazione (`l`) e **l'indirizzo email del destinatario**
+(`r`). Il parser lo decodifica senza aprirlo e nei dati salva solo `https://www.wikicasa.it/<id>/`.
+
+La card è il più piccolo elemento che contiene tutti i link dello stesso ID:
+
+| Riga | Esempio | Note |
+|------|---------|------|
+| testo alternativo della foto | `Appartamento - Via Roma 3, Arlo` | `<Tipologia> - <indirizzo>, <comune>`; senza indirizzo `Appartamento - , Arlo` |
+| titolo (link) | `Appartamento` / `Via Roma 3, Arlo` | stessi dati, ma i nomi lunghi sono troncati con `...`: si usa solo se manca la foto, e un comune troncato resta `da_verificare` |
+| prezzo | `€ 157.000` | |
+| caratteristiche | `58 m² \| 2 locali \| 1 Bagni` | |
+
+Mancano: zona, piano, ascensore, descrizione, agenzia o privato, numero di foto, classe energetica,
+spese.
+
+**Non ancora visti:** ribassi, aste (si riconoscono comunque `all'asta`, `Asta` e `da €`) e annunci
+nelle sezioni `FREE REAL ESTATE` e `SIMILAR RE`, vuote negli esempi. Un annuncio in quelle sezioni,
+una card con due prezzi o un'altra `utm_campaign` sono errori, senza provare a leggerli.
+
+**Dati personali:** oltre all'indirizzo email nei link, i due link "Disattiva Mail Alert" contengono un
+token. Il sanificatore trasforma i link agli annunci in link diretti con il solo `utm_campaign` e
+sostituisce gli altri con segnaposto.

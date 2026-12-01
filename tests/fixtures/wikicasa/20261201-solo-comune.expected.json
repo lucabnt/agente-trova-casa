@@ -1,0 +1,1061 @@
+{
+  "portale": "wikicasa",
+  "tipo": "nuovi_annunci",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Via Roma, Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Roma, Arlo"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Roma, Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via Roma",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Roma, Arlo"
+      },
+      "comune": {
+        "valore": "Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Roma, Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 56000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 56.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 58,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "58 m2 | 2 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "58 m2 | 2 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "58 m2 | 2 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:64945340",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/64945340/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T07:00:13+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Lungolago 9, Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Lungolago 9, Arlo"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Lungolago 9, Arlo"
+      },
+      "indirizzo": {
+        "valore": "Lungolago 9",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Lungolago 9, Arlo"
+      },
+      "comune": {
+        "valore": "Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Lungolago 9, Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 95000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 95.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 105,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "105 m2 | 3 locali | 2 Bagni"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "105 m2 | 3 locali | 2 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "105 m2 | 3 locali | 2 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:70698014",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/70698014/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T07:00:13+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Via Tencarini, Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Tencarini, Parvedo"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Tencarini, Parvedo"
+      },
+      "indirizzo": {
+        "valore": "Via Tencarini",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Tencarini, Parvedo"
+      },
+      "comune": {
+        "valore": "Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Tencarini, Parvedo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 112000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 112.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 43,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "43 m2 | 1 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "43 m2 | 1 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "43 m2 | 1 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:35767107",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/35767107/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T07:00:13+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Via Caravello, Sale Morvano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Caravello, Sale Morvano"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Caravello, Sale Morvano"
+      },
+      "indirizzo": {
+        "valore": "Via Caravello",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Caravello, Sale Morvano"
+      },
+      "comune": {
+        "valore": "Sale Morvano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Caravello, Sale Morvano"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 79000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 79.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 60,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "60 m2 | 2 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "60 m2 | 2 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "60 m2 | 2 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:66645090",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/66645090/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T07:00:13+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Via Caravello 12, Sale Morvano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Caravello 12, Sale Morvano"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Caravello 12, Sale Morvano"
+      },
+      "indirizzo": {
+        "valore": "Via Caravello 12",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Caravello 12, Sale Morvano"
+      },
+      "comune": {
+        "valore": "Sale Morvano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Caravello 12, Sale Morvano"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 80000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 80.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 40,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "40 m2 | 2 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "40 m2 | 2 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "40 m2 | 2 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:28015383",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/28015383/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T07:00:13+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Via S. Pietro 18, Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via S. Pietro 18, Arlo"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via S. Pietro 18, Arlo"
+      },
+      "indirizzo": {
+        "valore": "Via S. Pietro 18",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via S. Pietro 18, Arlo"
+      },
+      "comune": {
+        "valore": "Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via S. Pietro 18, Arlo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 165000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 165.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 50,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "50 m2 | 2 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "50 m2 | 2 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "50 m2 | 2 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:76542341",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/76542341/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T07:00:13+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Marlena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - , Marlena"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - , Marlena"
+      },
+      "indirizzo": {
+        "stato": "da_verificare"
+      },
+      "comune": {
+        "valore": "Marlena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - , Marlena"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 135000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 135.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 50,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "50 m2 | 2 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "50 m2 | 2 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "50 m2 | 2 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:87541815",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/87541815/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T07:00:13+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Marlena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - , Marlena"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - , Marlena"
+      },
+      "indirizzo": {
+        "stato": "da_verificare"
+      },
+      "comune": {
+        "valore": "Marlena",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - , Marlena"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 170000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 170.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 75,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "75 m2 | 3 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "75 m2 | 3 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "75 m2 | 3 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:30554793",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/30554793/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T07:00:13+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Via Tencarini 65a, Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Tencarini 65a, Parvedo"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Tencarini 65a, Parvedo"
+      },
+      "indirizzo": {
+        "valore": "Via Tencarini 65a",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Tencarini 65a, Parvedo"
+      },
+      "comune": {
+        "valore": "Parvedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Tencarini 65a, Parvedo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 109000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 109.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 52,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "52 m2 | 1 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "52 m2 | 1 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "52 m2 | 1 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:93754816",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/93754816/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T07:00:13+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Piazza Ss. Redentore, Sornedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Piazza Ss. Redentore, Sornedo"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Piazza Ss. Redentore, Sornedo"
+      },
+      "indirizzo": {
+        "valore": "Piazza Ss. Redentore",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Piazza Ss. Redentore, Sornedo"
+      },
+      "comune": {
+        "valore": "Sornedo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Piazza Ss. Redentore, Sornedo"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 129000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 129.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 75,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "75 m2 | 2 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "75 m2 | 2 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "75 m2 | 2 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:97570980",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/97570980/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T07:00:13+01:00"
+    }
+  ]
+}

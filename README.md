@@ -1,7 +1,7 @@
 # Agente Casa
 
 Un agente che segue la ricerca della casa al posto tuo, a partire dalle **email di avviso** dei
-portali immobiliari italiani (oggi Immobiliare.it, Idealista e Casa.it).
+portali immobiliari italiani (oggi Immobiliare.it, Idealista, Casa.it e Wikicasa).
 
 - Legge gli avvisi che arrivano a un Gmail dedicato, **senza scansionare i portali** e senza login.
 - Unisce gli annunci dello stesso immobile su portali e agenzie diversi, tiene lo storico dei prezzi
@@ -67,8 +67,8 @@ Infine dai la copia privata, e solo quella, al tuo agente come contesto (passo 7
 
 ## Limiti attuali
 
-- Portali: solo Immobiliare.it, Idealista e Casa.it (nuovi annunci e riepiloghi); Subito e Wikicasa sono
-  previsti.
+- Portali: solo Immobiliare.it, Idealista, Casa.it (nuovi annunci e riepiloghi) e Wikicasa (nuovi
+  annunci); Subito è previsto.
 - Per Immobiliare.it le email hanno solo un link di tracciamento personale: gli annunci restano
   senza link (facoltativo nelle notifiche Telegram).
 - Classe energetica, spese condominiali e spesso il piano non ci sono nelle email: restano "da
@@ -87,7 +87,7 @@ Infine dai la copia privata, e solo quella, al tuo agente come contesto (passo 7
 | [Novità](CHANGELOG.md) | le versioni e cosa fare nella tua copia privata quando aggiorni |
 | [Registro delle decisioni](docs/09-decisioni.md) | le scelte in vigore: prevale sui documenti 1-8 |
 | [Motore di priorità](docs/05-motore-priorita.md) | criteri e punteggio; il linguaggio in vigore è nella sezione 5.8 |
-| [Struttura delle email di avviso](docs/10-formato-email-avvisi.md) | tipi di email, campi e marcatori di Immobiliare.it, Idealista e Casa.it |
+| [Struttura delle email di avviso](docs/10-formato-email-avvisi.md) | tipi di email, campi e marcatori di Immobiliare.it, Idealista, Casa.it e Wikicasa |
 
 Documenti di progettazione iniziali, superati in parte dal registro delle decisioni:
 [requisiti](docs/01-requisiti.md), [architettura](docs/02-architettura.md),

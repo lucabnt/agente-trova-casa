@@ -1,6 +1,6 @@
 """Registro dei parser per portale.
 
-Per aggiungere un portale (Subito, Wikicasa…): un modulo con un oggetto che implementa
+Per aggiungere un portale (Subito…): un modulo con un oggetto che implementa
 :class:`~agente_casa.parsers.base.ParserPortale`, aggiunto a ``PARSER`` qui sotto, più gli esempi in
 ``tests/fixtures/<portale>/``.
 """
@@ -10,13 +10,14 @@ from __future__ import annotations
 from email.message import Message
 
 from agente_casa.model import Portale
-from agente_casa.parsers import casait, idealista, immobiliare
+from agente_casa.parsers import casait, idealista, immobiliare, wikicasa
 from agente_casa.parsers.base import ErroreParser, Esito, ParserPortale, mittente
 
 PARSER: dict[Portale, ParserPortale] = {
     immobiliare.PARSER.portale: immobiliare.PARSER,
     idealista.PARSER.portale: idealista.PARSER,
     casait.PARSER.portale: casait.PARSER,
+    wikicasa.PARSER.portale: wikicasa.PARSER,
 }
 
 

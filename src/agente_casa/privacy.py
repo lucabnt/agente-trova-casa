@@ -10,7 +10,7 @@ from urllib.parse import parse_qsl, urlsplit
 from agente_casa.sanifica import (
     CRITERI_SEGNAPOSTO,
     EMAIL_SEGNAPOSTO,
-    HOST_TRACCIAMENTO_IMMOBILIARE,
+    HOST_TRACCIAMENTO,
     MITTENTI_CONSENTITI,
     NOME_SEGNAPOSTO,
     PARAMETRI_CONSENTITI,
@@ -58,8 +58,8 @@ def problemi(testo: str, dati_personali: Iterable[str] = ()) -> list[str]:
     for url in _RE_URL.findall(testo):
         parti = urlsplit(url.replace("&amp;", "&"))
         host = parti.netloc.lower()
-        if host == HOST_TRACCIAMENTO_IMMOBILIARE and not parti.path.startswith("/redatto/"):
-            trovati.append("link di tracciamento di Immobiliare.it")
+        if host in HOST_TRACCIAMENTO and not parti.path.startswith("/redatto/"):
+            trovati.append(f"link di tracciamento di {host}")
         consentiti = PARAMETRI_CONSENTITI.get(host, set())
         for chiave, _ in parse_qsl(parti.query, keep_blank_values=True):
             if chiave not in consentiti:
