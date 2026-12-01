@@ -11,6 +11,7 @@ from agente_casa.parsers import elabora, parser_per_mittente
 
 IMM = "noreply@notifiche.immobiliare.it"
 IDE = "nonrispondere@idealista.it"
+CASA = "noreply@casa.it"
 
 
 def _msg(mittente: str, oggetto: str, html: str = "<html></html>") -> EmailMessage:
@@ -30,7 +31,8 @@ def _idealista(campagna: str, oggetto: str = "Nuovo bilocale per la tua ricerca:
 def test_mittenti():
     assert parser_per_mittente(IMM).portale is Portale.IMMOBILIARE
     assert parser_per_mittente(IDE).portale is Portale.IDEALISTA
-    assert parser_per_mittente("avvisi@casa.it") is None
+    assert parser_per_mittente(CASA).portale is Portale.CASAIT
+    assert parser_per_mittente("avvisi@wikicasa.it") is None
 
 
 @pytest.mark.parametrize(

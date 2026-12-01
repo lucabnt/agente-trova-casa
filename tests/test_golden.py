@@ -45,4 +45,4 @@ def test_golden(percorso, request):
 
 def test_ci_sono_esempi_per_ogni_portale():
     portali = {p.parent.name for p in ESEMPI}
-    assert {"immobiliare", "idealista"} <= portali
+    assert {"immobiliare", "idealista", "casait"} <= portali

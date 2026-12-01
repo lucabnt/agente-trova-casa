@@ -19,7 +19,8 @@ class TipoEmail:
     nome: str
     """Tipo dell'email, es. ``express_nuovo``; ``sconosciuto`` se non riconosciuta."""
     elabora: bool
-    """False per i tipi da ignorare (suggerimenti): producono zero annunci, non un errore."""
+    """False per i tipi da ignorare (suggerimenti, email di servizio): producono zero annunci, non
+    un errore."""
     ricerca: str | None = None
     dettaglio: str | None = None
     """Valore usato per classificare (es. ``utm_campaign``), utile nei report."""
@@ -30,6 +31,8 @@ class TipoEmail:
 
 
 SCONOSCIUTO = "sconosciuto"
+SERVIZIO = "servizio"
+"""Email del portale che non è un avviso (es. il codice di accesso): si ignora."""
 
 
 class ParserPortale(Protocol):

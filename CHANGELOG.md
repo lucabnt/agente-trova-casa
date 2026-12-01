@@ -16,8 +16,19 @@ di ogni versione nuova.
 
 ## [Non ancora rilasciato]
 
+### Da fare nella tua copia
+
+- Se usi Casa.it, aggiungi `noreply@casa.it` ai due filtri Gmail come in
+  [config/gmail_filters.yaml](config/gmail_filters.yaml): nel primo tra i mittenti, nel secondo tra
+  gli esclusi. Il primo filtro esclude anche l'oggetto "codice di verifica", così i codici di
+  accesso restano in Posta in arrivo. Fallo dopo l'aggiornamento: un'email letta senza il parser resta un errore e non
+  viene rielaborata.
+
 ### Cosa c'è
 
+- **Casa.it**: parser degli avvisi di nuovi annunci, con ID e link all'annuncio. I codici di
+  accesso senza password si ignorano; gli altri tipi di email del portale sono eventi `errore`
+  finché non ci sono esempi.
 - **Logo** in `docs/img/`: `logo.svg` e `logo-telegram.png` (640×640) da usare come icona del bot
   Telegram con `/setuserpic` di @BotFather ([guida](docs/guida-configurazione.md#8-telegram-facoltativo)).
 

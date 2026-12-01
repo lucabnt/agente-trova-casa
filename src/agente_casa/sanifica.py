@@ -8,8 +8,9 @@ Cosa toglie:
 - il nome nel saluto ("Ciao <nome>,") e ogni altra occorrenza dei nomi noti (dal ``To`` e da
   ``nomi_extra``);
 - gli indirizzi email, tranne quelli dei mittenti dei portali;
-- i parametri degli URL: si tengono solo ``utm_campaign`` e ``utm_link`` di Idealista, che sono
-  costanti del template e servono per classificare l'email e il ruolo dei link;
+- i parametri degli URL: si tengono solo ``utm_campaign`` e ``utm_link`` di Idealista e
+  ``utm_campaign`` di Casa.it, che sono costanti del template e servono per classificare
+  l'email e il ruolo dei link (Casa.it ha anche un link di accesso automatico all'account);
 - i segmenti lunghi dei percorsi (token), tranne sugli host delle immagini degli annunci;
 - i link di tracciamento di Immobiliare.it, sostituiti da segnaposto numerati: lo stesso link
   originale dà lo stesso segnaposto, così si conserva il raggruppamento per annuncio;
@@ -36,6 +37,7 @@ EMAIL_SEGNAPOSTO = "utente@example.invalid"
 MITTENTI_CONSENTITI = {
     "noreply@notifiche.immobiliare.it",
     "nonrispondere@idealista.it",
+    "noreply@casa.it",
 }
 
 INTESTAZIONI_TENUTE = ("From", "Subject", "Date")
@@ -43,6 +45,7 @@ INTESTAZIONI_TENUTE = ("From", "Subject", "Date")
 # Parametri da conservare, per host. Tutti gli altri si tolgono.
 PARAMETRI_CONSENTITI: dict[str, set[str]] = {
     "www.idealista.it": {"utm_campaign", "utm_link"},
+    "www.casa.it": {"utm_campaign"},
 }
 
 # Host delle immagini pubbliche degli annunci e dei loghi delle agenzie: il percorso resta.

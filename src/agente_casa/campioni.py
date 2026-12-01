@@ -33,6 +33,7 @@ CASI: dict[str, str] = {
     "immobiliare:senza_mq": "caratteristiche senza m²",
     "immobiliare:locali_piu": '"5+ locali"',
     "immobiliare:prezzo_decimali": "prezzo d'asta con decimali",
+    "casait:nuovo": "un annuncio nuovo (express)",
     "idealista:nuovo": "un annuncio nuovo (express)",
     "idealista:piu_annunci": "più annunci nella stessa email",
     "idealista:ribasso": "un ribasso (express)",
@@ -124,7 +125,7 @@ def casi_email(esito: Esito, msg: Message) -> set[str]:
                 casi.add("immobiliare:locali_piu")
             if a.prezzo.grezzo and "," in a.prezzo.grezzo:
                 casi.add("immobiliare:prezzo_decimali")
-        else:
+        elif p == "idealista":
             formato = formato_caratteristiche(a.mq.grezzo or a.locali.grezzo or "")
             if formato:
                 casi.add(f"idealista:formato_{formato.rstrip('.')}")

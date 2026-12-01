@@ -29,7 +29,7 @@ from agente_casa.model import (
     Stato,
     Unione,
 )
-from agente_casa.parsers.base import Esito, data_ricezione
+from agente_casa.parsers.base import SERVIZIO, Esito, data_ricezione
 
 # Campi copiati dall'annuncio; prezzo_precedente e variazione si ricavano dallo storico.
 CAMPI_COPIATI = [
@@ -78,7 +78,9 @@ class Consolidatore:
         s.email_elaborate.add(chiave)
         s.conteggi["email"] += 1
         data = data_ricezione(msg)
-        if esito.portale is not None:
+        # Un'email di servizio non dice che gli avvisi della fonte arrivano ancora.
+        servizio = esito.tipo is not None and esito.tipo.nome == SERVIZIO
+        if esito.portale is not None and not servizio:
             p = esito.portale.value
             s.ultimo_avviso[p] = max(s.ultimo_avviso.get(p, data), data)
         if esito.errore:

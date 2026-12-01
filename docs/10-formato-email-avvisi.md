@@ -244,7 +244,7 @@ Cosa ne segue per i doppioni:
 
 1. **Classificazione prima dell'estrazione:**
    - Immobiliare.it: per mittente e oggetto;
-   - Idealista: per `utm_campaign`.
+   - Idealista e Casa.it: per `utm_campaign`.
 
    I tipi esclusi (le email di soli suggerimenti) si registrano come elaborati senza creare annunci. Le card "Consiglio" e "Raccomandazione" dentro un riepilogo giornaliero diventano annunci con `fonte: suggerimento` e restano a parte dagli immobili delle ricerche ([D16](09-decisioni.md#d16-suggerimenti-dei-portali-a-parte)).
 2. **Immobiliare.it:** selettori sulle classi `realEstateBlock__*`, stabili per 13 mesi. Elementi nuovi come `agencyLogo` sono stati aggiunti senza rompere quelli esistenti.
@@ -270,3 +270,45 @@ Cosa ne segue per i doppioni:
    - Idealista: un esempio per ogni formato delle caratteristiche, un riepilogo con "Novità" e "Consiglio", un preferito "non più attivo";
    - Immobiliare.it: un annuncio senza sottotitolo e uno con il logo dell'agenzia.
 6. **Sorveglianza:** se la copertura di un campo per portale cala molto da una settimana all'altra (es. "m² presenti nel 40% degli annunci, prima erano il 95%"), il formato è cambiato. Va segnalato nel report settimanale.
+
+## 10.7 Casa.it
+
+Ricavato da **un solo avviso** e da un'email con il codice di accesso (1/12/2026): da rivedere
+quando ne arrivano altre.
+
+| Aspetto | Casa.it |
+|---------|---------|
+| Mittente | `noreply@casa.it` |
+| MIME | solo `text/html` |
+| Template | MJML, senza classi o commenti utili |
+| Oggetto | `Un nuovo annuncio: <prezzo> € \| <m²> mq \| <indirizzo>, <comune>` (senza il nome della ricerca) |
+| Tipo di email | `utm_campaign` nei link agli annunci: `express_newAd_noSugg_sale_saveSearch` |
+| ID dell'annuncio | ✅ `https://www.casa.it/immobili/<id>/`, su foto, titolo e pulsante |
+| Nome della ricerca | blocco `La tua ricerca <nome>` in fondo all'email, in `<strong>` |
+
+La card è il più piccolo elemento che contiene tutti i link dello stesso ID. Le righe, in ordine:
+
+| Riga | Esempio | Note |
+|------|---------|------|
+| titolo (link) | `Attico/Mansarda in vendita in Via Roma, ` | `<Tipologia> in vendita in <indirizzo>`, con una virgola finale da togliere; il comune non c'è |
+| luogo | `Centro, Arlo (VD)` | `<zona>, <comune> (<provincia>)` |
+| prezzo | `€ 157.000` | |
+| caratteristiche | `52 m² 2 locali 1 bagno` | in tre `<span>` |
+| pulsante | `Vedi 37 foto e dettagli` | non dice nulla sulla visita virtuale |
+
+Mancano: piano, ascensore, descrizione, agenzia o privato, classe energetica, spese.
+
+**Tipi non ancora visti** (ribassi, email con suggerimenti, preferiti): il parser li segnala come
+`tipo di email non riconosciuto`, senza provare a leggerli. Lo stesso vale per le email di servizio
+dello stesso mittente, tranne i codici di accesso.
+
+**Codici di accesso:** Casa.it permette l'accesso senza password. Lo stesso mittente manda
+`Ecco il tuo codice di verifica <4 cifre>`, valido 10 minuti, con il codice nell'oggetto e nel corpo
+e nessun link ad annunci. Il parser li riconosce dall'oggetto (tipo `servizio`) e li ignora: nessun
+annuncio, nessun errore, e non contano come ultimo avviso della fonte. L'oggetto non va mai salvato,
+e queste email non diventano esempi di test. I filtri Gmail le lasciano in Posta in arrivo.
+
+**Dati personali:** il link "Gestisci la frequenza delle notifiche" è un **accesso automatico
+all'account** e quello "Disattiva questa ricerca" contiene un token con l'indirizzo email. Il link
+"Guarda tutti gli annunci" contiene il poligono della ricerca. Il sanificatore toglie tutti i
+parametri tranne `utm_campaign`; l'email originale non va mai condivisa.

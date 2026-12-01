@@ -42,7 +42,7 @@ def test_scrive_tutti_i_file(tmp_path):
     cambi = consolida_esempi(tmp_path)
     assert cambi["immobili"] > 0 and cambi["eventi"] > 0 and cambi["punti di prezzo"] > 0
     indice = json.loads((tmp_path / "indice.json").read_text(encoding="utf-8"))
-    assert set(indice["fonti"]) == {"immobiliare", "idealista"}
+    assert set(indice["fonti"]) == {"immobiliare", "idealista", "casait"}
     assert indice["generato_il"] == max(f["ultimo_avviso"] for f in indice["fonti"].values())
     assert indice["immobili"]
     with (tmp_path / "storico_prezzi.csv").open(encoding="utf-8") as f:

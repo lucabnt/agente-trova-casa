@@ -68,7 +68,7 @@ class Report:
             else:
                 p.ignorate += 1
                 self.ignorate.append(
-                    Problema(esito.riferimento, data, nome, tipo, "suggerimenti: nessun annuncio")
+                    Problema(esito.riferimento, data, nome, tipo, f"{tipo}: nessun annuncio")
                 )
         if esito.errore:
             p.con_errore += 1
@@ -116,7 +116,7 @@ def in_markdown(r: Report, max_righe: int = 60) -> str:
     righe = [f"# Copertura dell'estrazione\n\nEmail lette: **{r.totale}**\n"]
     righe.append("## Email per portale\n")
     righe.append(
-        "| Portale | Email | Classificate | Da elaborare | Ignorate (suggerimenti) "
+        "| Portale | Email | Classificate | Da elaborare | Ignorate "
         "| Con annunci | Con errore | Annunci |"
     )
     righe.append("|---|---:|---:|---:|---:|---:|---:|---:|")

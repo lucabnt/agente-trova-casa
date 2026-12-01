@@ -7,12 +7,13 @@ import re
 from agente_casa import normalizza as n
 from agente_casa.model import Campo, Categoria, DatiAsta, DatiImmobile, Provenienza, Stato
 
-# Tipologie viste nei titoli dei due portali (doc 10), dalla più lunga alla più corta.
+# Tipologie viste nei titoli dei portali (doc 10), dalla più lunga alla più corta.
 TIPOLOGIE = sorted(
     [
         "appartamento su due piani",
         "appartamento",
         "attico - mansarda",
+        "attico/mansarda",
         "attico",
         "mansarda",
         "monolocale",

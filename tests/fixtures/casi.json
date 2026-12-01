@@ -1,6 +1,13 @@
 {
   "esempi": [
     {
+      "file": "casait/20261201-nuovo.eml",
+      "tipo": "express_nuovo",
+      "casi": [
+        "casait:nuovo"
+      ]
+    },
+    {
       "file": "idealista/20260106-formato-loc.eml",
       "tipo": "giornaliero",
       "casi": [

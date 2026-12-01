@@ -18,7 +18,7 @@ Le decisioni dietro queste scelte sono nel [registro delle decisioni](09-decisio
 | Un agente | Claude Code (per le routine pianificate serve un piano a pagamento) o un altro agente che legge un repository | a seconda dell'agente |
 | Telegram, facoltativo | notifiche e comandi dal telefono | gratis |
 
-Portali supportati oggi: **Immobiliare.it** e **Idealista**. Gli avvisi degli altri portali
+Portali supportati oggi: **Immobiliare.it**, **Idealista** e **Casa.it** (solo nuovi annunci). Gli avvisi degli altri portali
 arrivano nell'etichetta `casa/sistema` e non vengono letti.
 
 ## 1. La tua copia privata
@@ -49,19 +49,22 @@ repository pubblico non può essere privata, quindi:
    sono previste, ma il workflow per ora non le applica.
 3. Crea i due filtri descritti in [config/gmail_filters.yaml](../config/gmail_filters.yaml)
    (Impostazioni → Filtri e indirizzi bloccati → Crea un nuovo filtro):
-   - **avvisi:** nel campo **Da**
-     `noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it`, poi "Salta la Posta in
-     arrivo", "Applica l'etichetta: casa/avvisi", "Non inviare mai a Spam";
+   - **avvisi:** nel campo **Contiene le parole** (non in "Da")
+     `from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it OR noreply@casa.it) -subject:"codice di verifica"`,
+     poi "Salta la Posta in arrivo", "Applica l'etichetta: casa/avvisi", "Non inviare mai a Spam";
    - **altre email dei portali:** nel campo **Contiene le parole** (non in "Da")
-     `from:(immobiliare.it OR idealista.it OR idealista.com OR casa.it OR subito.it OR wikicasa.it) -from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it)`,
+     `from:(immobiliare.it OR idealista.it OR idealista.com OR casa.it OR subito.it OR wikicasa.it) -from:(noreply@notifiche.immobiliare.it OR nonrispondere@idealista.it OR noreply@casa.it)`,
      poi "Salta la Posta in arrivo", "Applica l'etichetta: casa/sistema", "Non inviare mai a Spam".
+
+   I codici di accesso di Casa.it (accesso senza password) arrivano dallo stesso mittente degli
+   avvisi: così restano in Posta in arrivo. Valgono 10 minuti e non vanno elaborati.
 4. Se ricevi già gli avvisi sulla casella personale, usa l'**inoltro automatico** di Gmail verso
    l'account dedicato: conserva il mittente originale. L'inoltro a mano di una singola email no, e
    quell'email non verrebbe riconosciuta.
 
 ## 3. Avvisi sui portali
 
-Registrati su Immobiliare.it e Idealista con l'indirizzo dedicato e salva le tue ricerche con un
+Registrati su Immobiliare.it, Idealista e Casa.it con l'indirizzo dedicato e salva le tue ricerche con un
 avviso via email alla **frequenza più alta** (su Immobiliare.it la "ricerca istantanea", su
 Idealista gli avvisi immediati). Il ritardo dell'agente dipende soprattutto da qui.
 
@@ -281,7 +284,9 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
 
 ## 11. Limiti attuali
 
-- Portali: solo Immobiliare.it e Idealista.
+- Portali: solo Immobiliare.it, Idealista e Casa.it. Di Casa.it si leggono solo gli avvisi di
+  nuovi annunci: gli altri tipi (per esempio i ribassi) diventano eventi `errore`, finché non c'è
+  un esempio da cui scrivere il parser.
 - Gli annunci di Immobiliare.it non hanno il link: le email contengono solo un link di
   tracciamento personale, che non si conserva.
 - Classe energetica, spese condominiali e spesso il piano mancano nelle email: restano

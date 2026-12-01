@@ -1,7 +1,7 @@
 # Agente Casa
 
 Un agente che segue la ricerca della casa al posto tuo, a partire dalle **email di avviso** dei
-portali immobiliari italiani (oggi Immobiliare.it e Idealista).
+portali immobiliari italiani (oggi Immobiliare.it, Idealista e Casa.it).
 
 - Legge gli avvisi che arrivano a un Gmail dedicato, **senza scansionare i portali** e senza login.
 - Unisce gli annunci dello stesso immobile su portali e agenzie diversi, tiene lo storico dei prezzi
@@ -63,7 +63,8 @@ privata, e solo quella, al tuo agente come contesto (passo 7 della guida).
 
 ## Limiti attuali
 
-- Portali: solo Immobiliare.it e Idealista; Casa.it, Subito e Wikicasa sono previsti.
+- Portali: solo Immobiliare.it, Idealista e Casa.it (solo nuovi annunci); Subito e Wikicasa sono
+  previsti.
 - Per Immobiliare.it le email hanno solo un link di tracciamento personale: gli annunci restano
   senza link.
 - Classe energetica, spese condominiali e spesso il piano non ci sono nelle email: restano "da

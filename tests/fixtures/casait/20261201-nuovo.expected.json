@@ -1,0 +1,119 @@
+{
+  "portale": "casait",
+  "tipo": "express_nuovo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Attico/Mansarda in vendita in Via Giovanni Nava",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Attico/Mansarda in vendita in Via Giovanni Nava"
+      },
+      "tipologia": {
+        "valore": "attico/mansarda",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Attico/Mansarda in vendita in Via Giovanni Nava"
+      },
+      "indirizzo": {
+        "valore": "Via Giovanni Nava",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Attico/Mansarda in vendita in Via Giovanni Nava"
+      },
+      "comune": {
+        "valore": "Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Centro, Gavessano (VD)"
+      },
+      "zona": {
+        "valore": "Centro",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Centro, Gavessano (VD)"
+      },
+      "prezzo": {
+        "valore": 157000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 157.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 52,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "52 m² 2 locali 1 bagno"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "52 m² 2 locali 1 bagno"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "52 m² 2 locali 1 bagno"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "valore": 37,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 37 foto e dettagli"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "casait:89281397",
+      "portale": "casait",
+      "id_provvisorio": false,
+      "url": "https://www.casa.it/immobili/89281397/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "express_nuovo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T08:25:20Z"
+    }
+  ]
+}
