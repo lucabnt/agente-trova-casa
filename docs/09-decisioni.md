@@ -153,7 +153,7 @@ Workflow e routine girano su IP di datacenter, che i portali bloccano più facil
 
 ## D9. Ordine dei portali
 
-Si parte da **Immobiliare.it** e **Idealista**, per cui c'è già un archivio di esempi. Casa.it si è aggiunto il 1/12/2026, per ora solo per i nuovi annunci ([doc 10, §10.7](10-formato-email-avvisi.md#107-casait)). Subito e Wikicasa si aggiungono quando ci saranno i loro esempi.
+Si parte da **Immobiliare.it** e **Idealista**, per cui c'è già un archivio di esempi. Casa.it si è aggiunto il 1/12/2026, per ora per i nuovi annunci e i riepiloghi giornalieri ([doc 10, §10.7](10-formato-email-avvisi.md#107-casait)). Subito e Wikicasa si aggiungono quando ci saranno i loro esempi.
 
 ## D10. Costi
 

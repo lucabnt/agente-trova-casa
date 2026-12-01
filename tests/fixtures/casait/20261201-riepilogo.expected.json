@@ -1,0 +1,1026 @@
+{
+  "portale": "casait",
+  "tipo": "riepilogo",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Attico/Mansarda in vendita in Via Giovanni Nava",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Attico/Mansarda in vendita in Via Giovanni Nava"
+      },
+      "tipologia": {
+        "valore": "attico/mansarda",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Attico/Mansarda in vendita in Via Giovanni Nava"
+      },
+      "indirizzo": {
+        "valore": "Via Giovanni Nava",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Attico/Mansarda in vendita in Via Giovanni Nava"
+      },
+      "comune": {
+        "valore": "Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Centro, Gavessano (VD)"
+      },
+      "zona": {
+        "valore": "Centro",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Centro, Gavessano (VD)"
+      },
+      "prezzo": {
+        "valore": 157000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 157.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 52,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "52 m² 2 locali 1 bagno"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "52 m² 2 locali 1 bagno"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "52 m² 2 locali 1 bagno"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "valore": 37,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 37 foto e dettagli"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "casait:89281397",
+      "portale": "casait",
+      "id_provvisorio": false,
+      "url": "https://www.casa.it/immobili/89281397/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "riepilogo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T10:08:54Z"
+    },
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "Appartamento in vendita in Via San Zenone",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via San Zenone"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via San Zenone"
+      },
+      "indirizzo": {
+        "valore": "Via San Zenone",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via San Zenone"
+      },
+      "comune": {
+        "valore": "Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Roncaglio, Gavessano (VD)"
+      },
+      "zona": {
+        "valore": "Roncaglio",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Roncaglio, Gavessano (VD)"
+      },
+      "prezzo": {
+        "valore": 77250,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ASTA da € 77.250"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 81,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "81 m² 4 locali 1 bagno 1 posto auto"
+      },
+      "locali": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "81 m² 4 locali 1 bagno 1 posto auto"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "81 m² 4 locali 1 bagno 1 posto auto"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "valore": 11,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 11 foto e dettagli"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 77250,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "ASTA da € 77.250"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "stato": "da_verificare"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "casait:50414374",
+      "portale": "casait",
+      "id_provvisorio": false,
+      "url": "https://www.casa.it/immobili/50414374/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [
+        "etichetta_asta",
+        "prezzo_da"
+      ],
+      "tipo_email": "riepilogo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T10:08:54Z"
+    },
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "Appartamento in vendita in Via Risorgimento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Risorgimento"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Risorgimento"
+      },
+      "indirizzo": {
+        "valore": "Via Risorgimento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Risorgimento"
+      },
+      "comune": {
+        "valore": "Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Centro, Pradolfo d'Arlo (VD)"
+      },
+      "zona": {
+        "valore": "Centro",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Centro, Pradolfo d'Arlo (VD)"
+      },
+      "prezzo": {
+        "valore": 81929,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ASTA da € 81.929"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 83,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "83 m² 2 locali 1 bagno 1 posto auto"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "83 m² 2 locali 1 bagno 1 posto auto"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "83 m² 2 locali 1 bagno 1 posto auto"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "valore": 14,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 14 foto e dettagli"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 81929,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "ASTA da € 81.929"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "stato": "da_verificare"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "casait:94644102",
+      "portale": "casait",
+      "id_provvisorio": false,
+      "url": "https://www.casa.it/immobili/94644102/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [
+        "etichetta_asta",
+        "prezzo_da"
+      ],
+      "tipo_email": "riepilogo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T10:08:54Z"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento in vendita in Via Giuseppe Garibaldi",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Giuseppe Garibaldi"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Giuseppe Garibaldi"
+      },
+      "indirizzo": {
+        "valore": "Via Giuseppe Garibaldi",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Giuseppe Garibaldi"
+      },
+      "comune": {
+        "valore": "Pradolfo d'Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Centro, Pradolfo d'Arlo (VD)"
+      },
+      "zona": {
+        "valore": "Centro",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Centro, Pradolfo d'Arlo (VD)"
+      },
+      "prezzo": {
+        "valore": 160000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 160.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 150,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "150 m² 4 locali 2 bagni"
+      },
+      "locali": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "150 m² 4 locali 2 bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "150 m² 4 locali 2 bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "valore": 17,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 17 foto e dettagli"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "casait:11320185",
+      "portale": "casait",
+      "id_provvisorio": false,
+      "url": "https://www.casa.it/immobili/11320185/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "riepilogo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T10:08:54Z"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Rustico/Casale in vendita in Via Mandorlina 54",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Rustico/Casale in vendita in Via Mandorlina 54"
+      },
+      "tipologia": {
+        "valore": "rustico/casale",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Rustico/Casale in vendita in Via Mandorlina 54"
+      },
+      "indirizzo": {
+        "valore": "Via Mandorlina 54",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Rustico/Casale in vendita in Via Mandorlina 54"
+      },
+      "comune": {
+        "valore": "Gavessano",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Centro, Gavessano (VD)"
+      },
+      "zona": {
+        "valore": "Centro",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Centro, Gavessano (VD)"
+      },
+      "prezzo": {
+        "valore": 69000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 69.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 110,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "110 m² 3 locali 2 bagni"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "110 m² 3 locali 2 bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "110 m² 3 locali 2 bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "valore": 28,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 28 foto e dettagli"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "casait:75630100",
+      "portale": "casait",
+      "id_provvisorio": false,
+      "url": "https://www.casa.it/immobili/75630100/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "riepilogo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T10:08:54Z"
+    },
+    {
+      "categoria": "asta",
+      "titolo": {
+        "valore": "Appartamento in vendita in Via Armando Diaz 7",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Armando Diaz 7"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Armando Diaz 7"
+      },
+      "indirizzo": {
+        "valore": "Via Armando Diaz 7",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Armando Diaz 7"
+      },
+      "comune": {
+        "valore": "Pessinara",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Camignola, Pessinara (VD)"
+      },
+      "zona": {
+        "valore": "Camignola",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Camignola, Pessinara (VD)"
+      },
+      "prezzo": {
+        "valore": 136500,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "ASTA da € 136.500"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 90,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "90 m² 3 locali 1 bagno"
+      },
+      "locali": {
+        "valore": 3,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "90 m² 3 locali 1 bagno"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "90 m² 3 locali 1 bagno"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "valore": 19,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 19 foto e dettagli"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "asta": {
+        "prezzo_base": {
+          "valore": 136500,
+          "provenienza": "email",
+          "stato": "ok",
+          "grezzo": "ASTA da € 136.500"
+        },
+        "offerta_minima": {
+          "stato": "da_verificare"
+        },
+        "data_asta": {
+          "stato": "da_verificare"
+        },
+        "termine_offerte": {
+          "stato": "da_verificare"
+        },
+        "tribunale": {
+          "stato": "da_verificare"
+        },
+        "procedura": {
+          "stato": "da_verificare"
+        },
+        "lotto": {
+          "stato": "da_verificare"
+        },
+        "occupazione": {
+          "stato": "da_verificare"
+        },
+        "tentativo": {
+          "stato": "da_verificare"
+        },
+        "link_avviso": {
+          "stato": "da_verificare"
+        },
+        "link_perizia": {
+          "stato": "da_verificare"
+        }
+      },
+      "id": "casait:26482816",
+      "portale": "casait",
+      "id_provvisorio": false,
+      "url": "https://www.casa.it/immobili/26482816/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [
+        "etichetta_asta",
+        "prezzo_da"
+      ],
+      "tipo_email": "riepilogo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T10:08:54Z"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Casa indipendente in vendita in Via Vittorio Veneto 1",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in vendita in Via Vittorio Veneto 1"
+      },
+      "tipologia": {
+        "valore": "casa indipendente",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in vendita in Via Vittorio Veneto 1"
+      },
+      "indirizzo": {
+        "valore": "Via Vittorio Veneto 1",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente in vendita in Via Vittorio Veneto 1"
+      },
+      "comune": {
+        "valore": "Corte Albana",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Colomberta-Tavoline, Corte Albana (VD)"
+      },
+      "zona": {
+        "valore": "Colomberta-Tavoline",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Colomberta-Tavoline, Corte Albana (VD)"
+      },
+      "prezzo": {
+        "valore": 135000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 135.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 400,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "400 m² 5 locali 2 bagni 1 posto auto"
+      },
+      "locali": {
+        "valore": 5,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "400 m² 5 locali 2 bagni 1 posto auto"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "400 m² 5 locali 2 bagni 1 posto auto"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "valore": 26,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 26 foto e dettagli"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "casait:31176476",
+      "portale": "casait",
+      "id_provvisorio": false,
+      "url": "https://www.casa.it/immobili/31176476/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "riepilogo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T10:08:54Z"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento in vendita in Via Umberto I 1",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Umberto I 1"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Umberto I 1"
+      },
+      "indirizzo": {
+        "valore": "Via Umberto I 1",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento in vendita in Via Umberto I 1"
+      },
+      "comune": {
+        "valore": "Avro",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Avro Centro, Avro (VD)"
+      },
+      "zona": {
+        "valore": "Avro Centro",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Avro Centro, Avro (VD)"
+      },
+      "prezzo": {
+        "valore": 59000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 59.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 69,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "69 m² 2 locali 1 bagno"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "69 m² 2 locali 1 bagno"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "69 m² 2 locali 1 bagno"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "valore": 26,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Vedi 26 foto e dettagli"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "casait:17701027",
+      "portale": "casait",
+      "id_provvisorio": false,
+      "url": "https://www.casa.it/immobili/17701027/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "riepilogo",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-01T10:08:54Z"
+    }
+  ]
+}

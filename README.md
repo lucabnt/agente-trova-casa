@@ -67,7 +67,7 @@ Infine dai la copia privata, e solo quella, al tuo agente come contesto (passo 7
 
 ## Limiti attuali
 
-- Portali: solo Immobiliare.it, Idealista e Casa.it (solo nuovi annunci); Subito e Wikicasa sono
+- Portali: solo Immobiliare.it, Idealista e Casa.it (nuovi annunci e riepiloghi); Subito e Wikicasa sono
   previsti.
 - Per Immobiliare.it le email hanno solo un link di tracciamento personale: gli annunci restano
   senza link (facoltativo nelle notifiche Telegram).

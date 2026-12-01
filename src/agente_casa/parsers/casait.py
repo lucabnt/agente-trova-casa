@@ -2,11 +2,12 @@
 
 Il template è MJML, senza classi o commenti con un significato. L'annuncio si riconosce dal link
 ``/immobili/<id>/``, ripetuto su foto, titolo e pulsante: la card è il più piccolo elemento che
-contiene tutti i link dello stesso ID. Il tipo di email è in ``utm_campaign``.
+contiene tutti i link dello stesso ID. Il tipo di email è in ``utm_campaign``, la sezione
+dell'annuncio in ``utm_content``.
 
-Finora c'è un solo tipo di email (nuovi annunci senza suggerimenti): gli altri sono errori, non
-tentativi, perché non se ne conosce la struttura (dov'è il prezzo vecchio in un ribasso, come sono
-segnati i suggerimenti).
+Finora ci sono due tipi di email (nuovi annunci senza suggerimenti e riepilogo giornaliero): gli
+altri sono errori, non tentativi, perché non se ne conosce la struttura (per esempio dov'è il prezzo
+vecchio in un ribasso).
 """
 
 from __future__ import annotations
@@ -39,7 +40,18 @@ _RE_IN_VENDITA = re.compile(r"^(?:in\s+vendita|all'asta)\b\s*", re.IGNORECASE)
 _RE_ALL_ASTA = re.compile(r"\ball'asta\b", re.IGNORECASE)
 # Accesso senza password: il codice è nell'oggetto, che quindi non va mai riportato altrove.
 _RE_CODICE_ACCESSO = re.compile(r"\bcodice di verifica\b", re.IGNORECASE)
-_PREFISSO_NUOVI = "express_newAd_noSugg_"
+_TIPI = (
+    ("express_newAd_noSugg_", "express_nuovo"),
+    ("daily_expressRecap_", "riepilogo"),
+)
+_SEZIONE_RICERCA = "emailAlertAds"
+_SEZIONE_SIMILI = "relatedAds"
+_RE_SIMILI_DELLA_RICERCA = re.compile(r"\bAnnunci della tua ricerca\b", re.IGNORECASE)
+_RE_ETICHETTA_ASTA = re.compile(r"^ASTA\b")
+
+
+def _utm(a: Tag, nome: str) -> str | None:
+    return next(iter(parse_qs(urlsplit(a["href"]).query).get(nome, [])), None)
 
 
 def _links(zuppa: Tag) -> list[tuple[str, Tag]]:
@@ -48,13 +60,14 @@ def _links(zuppa: Tag) -> list[tuple[str, Tag]]:
     return [(m.group("id"), a) for m, a in trovati if m]
 
 
+def _chiavi(zuppa: Tag) -> list[tuple[tuple[str, str | None], Tag]]:
+    """Come ``_links``, con la sezione accanto all'ID: un annuncio può stare in due sezioni."""
+    return [((i, _utm(a, "utm_content")), a) for i, a in _links(zuppa)]
+
+
 def campagna(zuppa: Tag) -> str | None:
     """``utm_campaign`` dei link agli annunci (quelli alle app ne hanno un'altra)."""
-    valori = Counter(
-        valore
-        for _, a in _links(zuppa)
-        for valore in parse_qs(urlsplit(a["href"]).query).get("utm_campaign", [])
-    )
+    valori = Counter(v for _, a in _links(zuppa) if (v := _utm(a, "utm_campaign")))
     return valori.most_common(1)[0][0] if valori else None
 
 
@@ -67,16 +80,30 @@ def _ricerca(zuppa: Tag) -> str | None:
     return None
 
 
-def _card(id_: str, links: list[tuple[str, Tag]]) -> Tag:
+def _fonte(id_: str, sezione: str | None, tipo: TipoEmail, zuppa: Tag) -> Fonte:
+    """La fonte dalla sezione dell'annuncio.
+
+    Gli "Annunci simili" del riepilogo rispettano i filtri se l'email dice che sono "della tua
+    ricerca"; senza quella frase sono consigli fuori dai filtri (D16).
+    """
+    if sezione == _SEZIONE_RICERCA or (sezione is None and tipo.nome == "express_nuovo"):
+        return Fonte.RICERCA
+    if sezione == _SEZIONE_SIMILI:
+        testo = n.pulisci_testo(zuppa.get_text(" "))
+        return Fonte.RICERCA if _RE_SIMILI_DELLA_RICERCA.search(testo) else Fonte.SUGGERIMENTO
+    raise ErroreParser(f"sezione non riconosciuta: utm_content={sezione} (immobile {id_})")
+
+
+def _card(chiave: tuple[str, str | None], links: list[tuple[tuple[str, str | None], Tag]]) -> Tag:
     """Il più piccolo elemento che contiene tutti i link dell'annuncio e nessuno di altri."""
-    suoi = [a for i, a in links if i == id_]
+    suoi = [a for c, a in links if c == chiave]
     for el in suoi[0].parents:
-        dentro = _links(el)
-        if any(i != id_ for i, _ in dentro):
+        dentro = _chiavi(el)
+        if any(c != chiave for c, _ in dentro):
             break
         if len(dentro) == len(suoi):
             return el
-    raise ErroreParser(f"card non delimitata (immobile {id_})")
+    raise ErroreParser(f"card non delimitata (immobile {chiave[0]})")
 
 
 def scomponi_titolo(titolo: str) -> dict[str, str | None]:
@@ -108,20 +135,29 @@ class _Casait:
             return TipoEmail(
                 self.portale, SCONOSCIUTO, False, dettaglio="nessun annuncio con utm_campaign"
             )
-        if camp.startswith(_PREFISSO_NUOVI):
-            return TipoEmail(self.portale, "express_nuovo", True, _ricerca(zuppa), camp)
+        for prefisso, nome in _TIPI:
+            if camp.startswith(prefisso):
+                return TipoEmail(self.portale, nome, True, _ricerca(zuppa), camp)
         return TipoEmail(self.portale, SCONOSCIUTO, False, dettaglio=f"utm_campaign={camp}")
 
     def estrai(self, msg: Message, tipo: TipoEmail) -> list[AnnuncioGrezzo]:
         zuppa = BeautifulSoup(html_del_messaggio(msg), "lxml")
         ricevuto = data_ricezione(msg)
-        links = _links(zuppa)
-        return [
-            self._annuncio(id_, _card(id_, links), tipo, ricevuto)
-            for id_ in dict.fromkeys(i for i, _ in links)
-        ]
+        links = _chiavi(zuppa)
+        annunci: dict[str, AnnuncioGrezzo] = {}
+        for chiave in dict.fromkeys(c for c, _ in links):
+            id_, sezione = chiave
+            fonte = _fonte(id_, sezione, tipo, zuppa)
+            # Se un annuncio è in due sezioni vale quella della ricerca.
+            if id_ not in annunci or (
+                fonte is Fonte.RICERCA and annunci[id_].fonte is Fonte.SUGGERIMENTO
+            ):
+                annunci[id_] = self._annuncio(id_, _card(chiave, links), tipo, fonte, ricevuto)
+        return list(annunci.values())
 
-    def _annuncio(self, id_: str, card: Tag, tipo: TipoEmail, ricevuto: datetime) -> AnnuncioGrezzo:
+    def _annuncio(
+        self, id_: str, card: Tag, tipo: TipoEmail, fonte: Fonte, ricevuto: datetime
+    ) -> AnnuncioGrezzo:
         testi_link = [n.pulisci_testo(a.get_text(" ")) for _, a in _links(card)]
         pulsante = next((t for t in testi_link if n.foto(t)), None)
         titolo = next(
@@ -154,6 +190,8 @@ class _Casait:
         segnali: list[str] = []
         if _RE_ALL_ASTA.search(titolo):
             segnali.append("titolo_all_asta")
+        if any(_RE_ETICHETTA_ASTA.match(r) for r in righe):
+            segnali.append("etichetta_asta")
         if prezzo.da:
             segnali.append("prezzo_da")
 
@@ -163,7 +201,7 @@ class _Casait:
             id_provvisorio=False,
             url=f"https://www.casa.it/immobili/{id_}/",
             evento=Evento.NUOVO,
-            fonte=Fonte.RICERCA,
+            fonte=fonte,
             tipo_email=tipo.nome,
             ricerca=tipo.ricerca,
             ricevuto_il=ricevuto,

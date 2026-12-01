@@ -8,11 +8,13 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
 from agente_casa.sanifica import (
+    CRITERI_SEGNAPOSTO,
     EMAIL_SEGNAPOSTO,
     HOST_TRACCIAMENTO_IMMOBILIARE,
     MITTENTI_CONSENTITI,
     NOME_SEGNAPOSTO,
     PARAMETRI_CONSENTITI,
+    RE_CRITERI,
     RE_SALUTO,
 )
 
@@ -50,6 +52,9 @@ def problemi(testo: str, dati_personali: Iterable[str] = ()) -> list[str]:
     for m in RE_SALUTO.finditer(testo):
         if m.group("nome").strip() != NOME_SEGNAPOSTO:
             trovati.append("nome nel saluto")
+    for m in RE_CRITERI.finditer(testo):
+        if m.group("criteri") != CRITERI_SEGNAPOSTO:
+            trovati.append("criteri della ricerca")
     for url in _RE_URL.findall(testo):
         parti = urlsplit(url.replace("&amp;", "&"))
         host = parti.netloc.lower()

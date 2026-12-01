@@ -78,7 +78,7 @@ Vedi [doc 8](08-tempo-reale-e-agente.md).
 - Spike: ricavare i parametri dei link e la mappa delle zone per ogni portale nel tuo comune.
 - `ricerche.yaml` e i costruttori di link per i 5 portali; `searches build` con la lista di controllo (livello 0) e `--diff`.
 - `searches health`, il foglio `fonti` e il **report settimanale dei ritardi per portale**.
-- Parser per Casa.it (fatto per i nuovi annunci), Subito e Wikicasa.
+- Parser per Casa.it (fatto per nuovi annunci e riepiloghi), Subito e Wikicasa.
 - Documentare il prompt del livello 1 (agente browser supervisionato) e provarlo una volta con te presente.
 - Azioni proattive (RF-30): promemoria, controllo degli annunci seguiti, lacune di copertura.
 - Riassunto delle risposte delle agenzie (RF-29).

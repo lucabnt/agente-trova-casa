@@ -47,9 +47,12 @@ di ogni versione nuova.
   dati.
 - **Ritardi di `sync`**: stime corrette nella documentazione.
 - **Correzioni**: `schemas/` sempre con fine riga LF; un `\n` di troppo in `ci.yml`.
-- **Casa.it**: parser degli avvisi di nuovi annunci, con ID e link all'annuncio. I codici di
+- **Casa.it**: parser degli avvisi di nuovi annunci e dei riepiloghi giornalieri (aste comprese), con ID
+  e link all'annuncio. I codici di
   accesso senza password si ignorano; gli altri tipi di email del portale sono eventi `errore`
   finché non ci sono esempi.
+- **Privacy**: il sanificatore toglie anche i criteri della ricerca (prezzo massimo…) dalle email di
+  Casa.it, e il controllo li segnala.
 - **Cadenza regolare**: la guida spiega come avviare `sync.yml` da cron-job.org, con i permessi
   minimi del token e il consumo di minuti.
 - **Giri in coda**: un giro di `sync.yml` che aspetta la fine di un altro parte dall'ultimo commit,

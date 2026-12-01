@@ -19,7 +19,7 @@ Le decisioni dietro queste scelte sono nel [registro delle decisioni](09-decisio
 | Telegram, facoltativo | notifiche e comandi dal telefono | gratis |
 | Un account [cron-job.org](https://cron-job.org/), facoltativo | avvia il workflow a cadenza regolare (passo 6) | gratis |
 
-Portali supportati oggi: **Immobiliare.it**, **Idealista** e **Casa.it** (solo nuovi annunci). Gli avvisi degli altri portali
+Portali supportati oggi: **Immobiliare.it**, **Idealista** e **Casa.it** (nuovi annunci e riepiloghi). Gli avvisi degli altri portali
 arrivano nell'etichetta `casa/sistema` e non vengono letti.
 
 ## 1. La tua copia privata
@@ -378,7 +378,7 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
 ## 11. Limiti attuali
 
 - Portali: solo Immobiliare.it, Idealista e Casa.it. Di Casa.it si leggono solo gli avvisi di
-  nuovi annunci: gli altri tipi (per esempio i ribassi) diventano eventi `errore`, finché non c'è
+  nuovi annunci e i riepiloghi giornalieri: gli altri tipi (per esempio i ribassi) diventano eventi `errore`, finché non c'è
   un esempio da cui scrivere il parser.
 - Gli annunci di Immobiliare.it non hanno il link: le email contengono solo un link di
   tracciamento personale, che non si conserva (nelle notifiche Telegram è facoltativo,

@@ -273,16 +273,17 @@ Cosa ne segue per i doppioni:
 
 ## 10.7 Casa.it
 
-Ricavato da **un solo avviso** e da un'email con il codice di accesso (1/12/2026): da rivedere
-quando ne arrivano altre.
+Ricavato da **un avviso immediato**, **un riepilogo giornaliero** e un'email con il codice di accesso
+(1/12/2026): da rivedere quando ne arrivano altre.
 
 | Aspetto | Casa.it |
 |---------|---------|
 | Mittente | `noreply@casa.it` |
 | MIME | solo `text/html` |
 | Template | MJML, senza classi o commenti utili |
-| Oggetto | `Un nuovo annuncio: <prezzo> € \| <m²> mq \| <indirizzo>, <comune>` (senza il nome della ricerca) |
-| Tipo di email | `utm_campaign` nei link agli annunci: `express_newAd_noSugg_sale_saveSearch` |
+| Oggetto | `Un nuovo annuncio: <prezzo> € \| <m²> mq \| <indirizzo>, <comune>` (senza il nome della ricerca); riepilogo: `Riepilogo e suggerimenti per la tua ricerca <nome>` |
+| Tipo di email | `utm_campaign` nei link agli annunci: `express_newAd_noSugg_sale_saveSearch` (tipo `express_nuovo`), `daily_expressRecap_withSugg_sale_saveSearch` (tipo `riepilogo`) |
+| Sezione dell'annuncio | `utm_content` nei link: `emailAlertAds` = annunci della ricerca, `relatedAds` = "Annunci simili" |
 | ID dell'annuncio | ✅ `https://www.casa.it/immobili/<id>/`, su foto, titolo e pulsante |
 | Nome della ricerca | blocco `La tua ricerca <nome>` in fondo all'email, in `<strong>` |
 
@@ -292,13 +293,20 @@ La card è il più piccolo elemento che contiene tutti i link dello stesso ID. L
 |------|---------|------|
 | titolo (link) | `Attico/Mansarda in vendita in Via Roma, ` | `<Tipologia> in vendita in <indirizzo>`, con una virgola finale da togliere; il comune non c'è |
 | luogo | `Centro, Arlo (VD)` | `<zona>, <comune> (<provincia>)` |
-| prezzo | `€ 157.000` | |
-| caratteristiche | `52 m² 2 locali 1 bagno` | in tre `<span>` |
+| prezzo | `€ 157.000` | nelle aste `ASTA da € 77.250`: l'etichetta `ASTA` è il segnale `etichetta_asta`, il prezzo è la base |
+| caratteristiche | `52 m² 2 locali 1 bagno` | in tre `<span>`; a volte anche `1 posto auto`, che non si legge |
 | pulsante | `Vedi 37 foto e dettagli` | non dice nulla sulla visita virtuale |
 
 Mancano: piano, ascensore, descrizione, agenzia o privato, classe energetica, spese.
 
-**Tipi non ancora visti** (ribassi, email con suggerimenti, preferiti): il parser li segnala come
+**Riepilogo giornaliero:** gli annunci del giorno prima, di solito già arrivati con gli avvisi
+immediati (non creano altri eventi), e la sezione "Annunci simili". Nell'esempio la sezione dice
+"Annunci della tua ricerca che potresti esserti perso": i prezzi e i comuni rispettano i filtri della
+ricerca, quindi sono `fonte: ricerca`. Sono annunci non del giorno, ma la prima volta che si vedono
+danno un evento `nuovo`. Senza quella frase la sezione vale `suggerimento` (D16). Un `utm_content`
+diverso è un errore.
+
+**Tipi non ancora visti** (ribassi, avvisi immediati con suggerimenti, preferiti): il parser li segnala come
 `tipo di email non riconosciuto`, senza provare a leggerli. Lo stesso vale per le email di servizio
 dello stesso mittente, tranne i codici di accesso.
 
@@ -310,5 +318,6 @@ e queste email non diventano esempi di test. I filtri Gmail le lasciano in Posta
 
 **Dati personali:** il link "Gestisci la frequenza delle notifiche" è un **accesso automatico
 all'account** e quello "Disattiva questa ricerca" contiene un token con l'indirizzo email. Il link
-"Guarda tutti gli annunci" contiene il poligono della ricerca. Il sanificatore toglie tutti i
-parametri tranne `utm_campaign`; l'email originale non va mai condivisa.
+"Guarda tutti gli annunci" contiene il poligono della ricerca, e sotto il nome della ricerca
+ci sono i suoi criteri (`Case in vendita | max € …`). Il sanificatore toglie i criteri e tutti i
+parametri tranne `utm_campaign` e `utm_content`; l'email originale non va mai condivisa.

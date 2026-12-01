@@ -9,14 +9,16 @@ Cosa toglie:
   ``nomi_extra``);
 - gli indirizzi email, tranne quelli dei mittenti dei portali;
 - i parametri degli URL: si tengono solo ``utm_campaign`` e ``utm_link`` di Idealista e
-  ``utm_campaign`` di Casa.it, che sono costanti del template e servono per classificare
-  l'email e il ruolo dei link (Casa.it ha anche un link di accesso automatico all'account);
+  ``utm_campaign`` e ``utm_content`` di Casa.it, che sono costanti del template e servono per
+  classificare l'email e il ruolo dei link (Casa.it ha anche un link di accesso automatico
+  all'account);
 - i segmenti lunghi dei percorsi (token), tranne sugli host delle immagini degli annunci;
 - i link di tracciamento di Immobiliare.it, sostituiti da segnaposto numerati: lo stesso link
   originale dà lo stesso segnaposto, così si conserva il raggruppamento per annuncio;
 - i pixel di tracciamento;
 - i nomi delle ricerche salvate, che di solito dicono zona e budget ("Centro 250k"): diventano
-  ``Ricerca A``, ``Ricerca B``….
+  ``Ricerca A``, ``Ricerca B``…;
+- i criteri della ricerca (prezzo massimo…) che Casa.it scrive sotto il nome.
 """
 
 from __future__ import annotations
@@ -45,7 +47,7 @@ INTESTAZIONI_TENUTE = ("From", "Subject", "Date")
 # Parametri da conservare, per host. Tutti gli altri si tolgono.
 PARAMETRI_CONSENTITI: dict[str, set[str]] = {
     "www.idealista.it": {"utm_campaign", "utm_link"},
-    "www.casa.it": {"utm_campaign"},
+    "www.casa.it": {"utm_campaign", "utm_content"},
 }
 
 # Host delle immagini pubbliche degli annunci e dei loghi delle agenzie: il percorso resta.
@@ -68,6 +70,11 @@ RE_SALUTO = re.compile(
     r"(?P<nome>[^,<>\n!?.]{1,60}?)(?P<dopo>\s*(?:</[^>]+>\s*)*)(?=[,<])"
 )
 """Saluto con il nome, anche racchiuso in tag (``Ciao <b>Nome</b>,`` o ``Ciao Nome</div>``)."""
+CRITERI_SEGNAPOSTO = "Criteri della ricerca"
+RE_CRITERI = re.compile(
+    r"(?P<prima>La\s+tua\s+ricerca\s[^<]*</strong>\s*<br\s*/?>\s*)(?P<criteri>[^<]*[^<\s])", re.I
+)
+"""I criteri della ricerca salvata nelle email di Casa.it (``Case in vendita | max € 250.000``)."""
 _RE_TOKEN = re.compile(r"[A-Za-z0-9_~-]{16,}")
 _RE_ATTRIBUTO_URL = re.compile(
     r"(?P<attr>\b(?:src|href|background|action))\s*=\s*(?P<q>[\"'])(?P<url>https?://.*?)(?P=q)",
@@ -157,6 +164,7 @@ def sanifica_html(html: str, nomi: Iterable[str] = (), ctx: _Contesto | None = N
         html,
     )
     html = _RE_URL.sub(lambda m: _pulisci_url(m.group(0), ctx), html)
+    html = RE_CRITERI.sub(lambda m: m.group("prima") + CRITERI_SEGNAPOSTO, html)
     # 3. indirizzi email non dei portali
     html = _RE_EMAIL.sub(
         lambda m: m.group(0) if m.group(0).lower() in MITTENTI_CONSENTITI else EMAIL_SEGNAPOSTO,

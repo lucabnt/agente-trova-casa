@@ -35,6 +35,7 @@ TIPOLOGIE = sorted(
         "casa",
         "casale/cascina",
         "rustico - casale",
+        "rustico/casale",
         "rustico",
         "casale",
         "cascina",

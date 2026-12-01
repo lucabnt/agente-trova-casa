@@ -8,6 +8,15 @@
       ]
     },
     {
+      "file": "casait/20261201-riepilogo.eml",
+      "tipo": "riepilogo",
+      "casi": [
+        "casait:asta",
+        "casait:piu_annunci",
+        "casait:riepilogo"
+      ]
+    },
+    {
       "file": "idealista/20260106-formato-loc.eml",
       "tipo": "giornaliero",
       "casi": [

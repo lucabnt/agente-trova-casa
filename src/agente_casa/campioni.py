@@ -34,6 +34,9 @@ CASI: dict[str, str] = {
     "immobiliare:locali_piu": '"5+ locali"',
     "immobiliare:prezzo_decimali": "prezzo d'asta con decimali",
     "casait:nuovo": "un annuncio nuovo (express)",
+    "casait:riepilogo": "riepilogo giornaliero con annunci simili",
+    "casait:piu_annunci": "più annunci nella stessa email",
+    "casait:asta": "un'asta",
     "idealista:nuovo": "un annuncio nuovo (express)",
     "idealista:piu_annunci": "più annunci nella stessa email",
     "idealista:ribasso": "un ribasso (express)",
@@ -91,6 +94,9 @@ def casi_email(esito: Esito, msg: Message) -> set[str]:
     if p == "immobiliare":
         if tipo == "riduzione_preferito":
             casi.add("immobiliare:riduzione_preferito")
+    elif p == "casait":
+        if tipo == "riepilogo":
+            casi.add("casait:riepilogo")
     elif tipo in ("preferito_non_attivo", "preferito_riattivato", "preferito_variazione_prezzo",
                   "preferito_nuove_foto", "suggerimenti"):  # fmt: skip
         casi.add(f"idealista:{tipo}")
@@ -109,7 +115,8 @@ def casi_email(esito: Esito, msg: Message) -> set[str]:
         if a.categoria is Categoria.ASTA:
             casi.add(f"{p}:asta")
             if not (
-                {"prezzo_da", "testo_vendita_all_asta", "titolo_all_asta"} & set(a.segnali_asta)
+                {"prezzo_da", "testo_vendita_all_asta", "titolo_all_asta", "etichetta_asta"}
+                & set(a.segnali_asta)
             ):
                 casi.add(f"{p}:asta_solo_descrizione")
         if a.inserzionista.valore is Inserzionista.PRIVATO:
