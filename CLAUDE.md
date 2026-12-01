@@ -56,6 +56,8 @@ Ci sono due ruoli, con regole diverse:
 - `tests/fixtures/<portale>/*.eml` + `*.expected.json`: golden test.
 - `src/agente_casa/telegram.py`: notifiche facoltative (D14), con registro in
   `data/notifiche.jsonl`; `notify.yml` manda i riassunti di dossier e report.
+- `src/agente_casa/link_email.py`: link personali delle email per i pulsanti Telegram, facoltativi
+  (D14), solo in un file temporaneo fuori dal repository.
 - `src/agente_casa/comandi.py`: comandi e pulsanti da Telegram in `data/comandi.jsonl` e stato
   effettivo (`decisioni.yaml` più i comandi non ancora riportati), D15.
 - `src/agente_casa/criteri.py`, `punteggio.py`: linguaggio dei criteri (validato, schema in

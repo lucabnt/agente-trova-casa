@@ -131,13 +131,20 @@ def _copertura(args: argparse.Namespace) -> int:
 def _consolida(args: argparse.Namespace) -> int:
     from collections import Counter
 
-    from agente_casa import archivio
+    from agente_casa import archivio, link_email
     from agente_casa.consolida import Consolidatore
     from agente_casa.parsers import elabora
     from agente_casa.parsers.base import data_ricezione
 
     if bool(args.sorgente) == bool(args.gmail):
         print("errore: indica un file .mbox/.eml oppure --gmail", file=sys.stderr)
+        return 2
+    if args.link_email and not link_email.percorso_ammesso(Path(args.link_email), Path(args.dati)):
+        print(
+            "errore: --link-email contiene link personali: indica un file fuori da --dati e da "
+            "ogni repository git",
+            file=sys.stderr,
+        )
         return 2
     if args.gmail:
         from google.auth.exceptions import RefreshError
@@ -170,6 +177,9 @@ def _consolida(args: argparse.Namespace) -> int:
         con.elabora(elabora(msg, rif), msg)
     conteggi = Counter(con.stato.conteggi)
     cambi = archivio.salva(cartella, con.stato)
+    if args.link_email and link_email.attivo(Path(args.config)):
+        # Da tutte le email lette, anche già elaborate: la notifica può partire in un giro dopo.
+        link_email.scrivi(Path(args.link_email), link_email.raccogli(m for _, m in coppie))
 
     immobili = con.stato.immobili
     print(f"Dati in {cartella}")
@@ -352,7 +362,7 @@ def _telegram_prova(args: argparse.Namespace) -> int:
 def _notifica(args: argparse.Namespace) -> int:
     from datetime import UTC, datetime
 
-    from agente_casa import comandi, telegram
+    from agente_casa import comandi, link_email, telegram
     from agente_casa.criteri import ErroreCriteri, carica
 
     dati = Path(args.dati)
@@ -386,8 +396,11 @@ def _notifica(args: argparse.Namespace) -> int:
         comandi.leggi_decisioni(Path(args.decisioni)), comandi.leggi_comandi(dati)
     )
     esclusi = {k for k, v in stati.items() if v == "scartato"}
+    link = {}
+    if args.link_email and link_email.attivo(Path(args.config)):
+        link = link_email.leggi(Path(args.link_email))
     try:
-        esito = telegram.notifica(dati, punteggi, datetime.now(UTC), invia, silenzio, esclusi)
+        esito = telegram.notifica(dati, punteggi, datetime.now(UTC), invia, silenzio, esclusi, link)
     except telegram.ErroreTelegram as e:
         print(f"errore: {e}", file=sys.stderr)
         return 1
@@ -521,6 +534,12 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--unioni", type=int, default=0, help="mostra fino a N immobili con più inserzioni"
     )
+    p.add_argument(
+        "--link-email",
+        help="file temporaneo, fuori dal repository, per i link delle email da usare nei pulsanti "
+        "Telegram; si scrive solo con notifiche.link_email: true in criteri.yaml",
+    )
+    p.add_argument("--config", default="config", help="cartella con criteri.yaml")
     p.set_defaults(func=_consolida)
 
     p = sub.add_parser(
@@ -580,6 +599,7 @@ def _parser() -> argparse.ArgumentParser:
         "--prova", action="store_true", help="mostra i messaggi senza inviarli né registrarli"
     )
     p.add_argument("--decisioni", default="decisioni.yaml", help="file delle tue decisioni")
+    p.add_argument("--link-email", help="file scritto da consolida --link-email (facoltativo)")
     p.set_defaults(func=_notifica)
 
     p = sub.add_parser(

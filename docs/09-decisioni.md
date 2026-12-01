@@ -289,6 +289,12 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   `sopra_soglia` e non scartati. Il messaggio contiene punteggio, dati, ribasso, i motivi che hanno
   dato punti e il pulsante "Apri su <portale>" (Idealista e Casa.it: per Immobiliare.it le email hanno
   solo il link di tracciamento, che non si conserva).
+- **Link dell'email (facoltativo, spento):** con `notifiche.link_email: true` in `criteri.yaml` il
+  pulsante per Immobiliare.it usa il link di tracciamento dell'email. `consolida --link-email` lo
+  raccoglie da tutte le email lette in un file temporaneo del runner (rifiuta percorsi in `data/` o
+  dentro un repository), `notifica` lo usa e `sync.yml` elimina il file. Il codice non apre mai il
+  link e non lo scrive in `data/` né nei log. Vale solo per i messaggi di `sync.yml`, non per i
+  dossier, e solo per gli annunci nelle email lette dal giro (7 giorni).
 - **Una volta per immobile e prezzo:** il registro è `data/notifiche.jsonl`, solo aggiunte. Un
   ribasso o un nuovo tentativo d'asta fanno tornare l'immobile; rielaborare le stesse email no.
 - **Primo giro:** senza registro, gli immobili già sopra soglia si registrano senza inviarli e
@@ -308,7 +314,9 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 - un errore di Telegram non blocca il commit dei dati (`continue-on-error`): i messaggi mancanti
   partono al giro successivo. Se invece fallisce il push dopo un invio, il messaggio può arrivare
   due volte;
-- i messaggi passano dai server di Telegram: contengono dati degli annunci, non dell'utente.
+- i messaggi passano dai server di Telegram: contengono dati degli annunci, non dell'utente. Con
+  `link_email: true` contengono anche il link personale di Immobiliare.it, che resta nella chat e
+  può scadere: è una scelta dell'utente.
 
 **Comandi da Telegram:** vedi D15.
 
@@ -414,11 +422,18 @@ prezzo tondo esclude i casi più probabili (box e cantine a 10.000 €), il rest
 nel dossier. I dati già in `data/` non cambiano da soli: le email già elaborate si saltano, quindi
 per unire i doppioni vecchi serve ricostruire `data/` dalle email.
 
+## Domande chiuse
+
+- **Il redirect di tracciamento di Immobiliare.it porta all'URL `/annunci/<id>/`?** Non verificabile
+  dal codice. Prova dell'1/12/2026 su link recenti, dal computer dell'utente: a una richiesta HEAD il
+  server ha chiuso la connessione, a una GET non ha risposto in 30 secondi. Non si usa; la causa
+  (blocco dei client automatici o rete) non è nota e non si aggirano blocchi. Alternativa: il link
+  dell'email facoltativo di D14.
+
 ## Domande aperte
 
 | Domanda | Come si chiude |
 |---------|----------------|
-| Il redirect di tracciamento di Immobiliare.it porta all'URL `/annunci/<id>/`? | spike in fase 1: una richiesta HEAD su un link recente, senza seguire il redirect |
 | Le routine di Claude possono fare push sul branch principale o solo su branch dedicati? | prova in fase 3; in alternativa la routine apre una PR e un workflow la unisce. La guida (passo 7) descrive entrambi i casi |
 | Limite reale delle routine sul piano Pro | controllo nell'app prima della fase 3 |
 | PVP o astegiudiziarie.it offrono avvisi via email su una zona? | fase 0, con l'account dedicato (D11) |

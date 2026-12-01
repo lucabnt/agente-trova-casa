@@ -72,7 +72,7 @@ jobs:
             # Le email già elaborate si riconoscono e si saltano: 7 giorni coprono i giri saltati.
             filtro=(--query "newer_than:7d")
           fi
-          uv run --locked agente-casa consolida --gmail "${filtro[@]}" --dati data
+          uv run --locked agente-casa consolida --gmail "${filtro[@]}" --dati data --config config --link-email "$RUNNER_TEMP/link-email.json"
 
       - name: Comandi da Telegram (facoltativi)
         if: steps.segreti.outputs.pronto == 'true'
@@ -97,7 +97,12 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: uv run --locked agente-casa notifica --dati data --config config
+        # Il file con i link delle email c'è solo con notifiche.link_email: true (D14).
+        run: uv run --locked agente-casa notifica --dati data --config config --link-email "$RUNNER_TEMP/link-email.json"
+
+      - name: Elimina i link delle email
+        if: always()
+        run: rm -f "$RUNNER_TEMP/link-email.json"
 
       - name: Commit di data/ se è cambiato qualcosa
         if: steps.segreti.outputs.pronto == 'true'

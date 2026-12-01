@@ -31,6 +31,9 @@ di ogni versione nuova.
 - Lancia `uv run agente-casa punteggio`: se avvisa che le soglie sono irraggiungibili, tarale
   ([guida, passo 6](docs/guida-configurazione.md#tarare-le-soglie)). I tuoi criteri non cambiano da
   soli.
+- Facoltativo: per il pulsante "Apri su" degli annunci di Immobiliare.it aggiungi `link_email: true`
+  sotto `notifiche:` in `config/criteri.yaml`, dopo aver letto cosa comporta
+  ([guida, passo 8](docs/guida-configurazione.md#8-telegram-facoltativo)).
 
 ### Cosa c'è
 
@@ -40,7 +43,8 @@ di ogni versione nuova.
 - **Routine**: guardano anche i report e i dossier sui branch non uniti, così non ripetono le stesse
   novità, e indagano gli immobili sopra `indagine` che non hanno ancora un dossier.
 - **Telegram**: anche i messaggi dei dossier hanno i pulsanti verso gli annunci, e nei report gli
-  immobili citati in "In breve" hanno il link. Per Immobiliare.it il link manca ancora.
+  immobili citati in "In breve" hanno il link. Per Immobiliare.it, se lo attivi (`notifiche.link_email`), le notifiche hanno il
+  link personale dell'email, che non si salva nei dati.
 - **Ritardi di `sync`**: stime corrette nella documentazione.
 - **Correzioni**: `schemas/` sempre con fine riga LF; un `\n` di troppo in `ci.yml`.
 - **Casa.it**: parser degli avvisi di nuovi annunci, con ID e link all'annuncio. I codici di

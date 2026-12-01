@@ -109,6 +109,9 @@ morbidi:
 
 notifiche:
   silenzio_notturno: ["23:00", "07:00"]   # gli annunci top arrivano comunque, senza suono
+  # Pulsante "Apri su immobiliare" con il link personale dell'email, che passa da Telegram ma non si
+  # salva nel repository. Spento se manca o false.
+  link_email: false
 
 riepilogo:
   max_annunci: 5

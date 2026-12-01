@@ -70,7 +70,7 @@ Infine dai la copia privata, e solo quella, al tuo agente come contesto (passo 7
 - Portali: solo Immobiliare.it, Idealista e Casa.it (solo nuovi annunci); Subito e Wikicasa sono
   previsti.
 - Per Immobiliare.it le email hanno solo un link di tracciamento personale: gli annunci restano
-  senza link.
+  senza link (facoltativo nelle notifiche Telegram).
 - Classe energetica, spese condominiali e spesso il piano non ci sono nelle email: restano "da
   verificare". Per le aste mancano quasi sempre offerta minima e termine.
 - Nessuna distanza dal lavoro: le email non hanno le coordinate.

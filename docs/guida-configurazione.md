@@ -327,6 +327,18 @@ ha i pulsanti 👍 Interessa e 👎 Scarta; al bot puoi scrivere `/scarta <id> [
 `/aiuto`. I comandi si leggono a ogni giro; l'agente li riporta in `decisioni.yaml`. Il bot
 accetta comandi solo dalla tua chat.
 
+**Link per Immobiliare.it (facoltativo).** Le sue email hanno solo un link di tracciamento personale,
+quindi di norma il pulsante "Apri su" manca. Per averlo aggiungi a `config/criteri.yaml`:
+
+```yaml
+notifiche:
+  link_email: true
+```
+
+(se `notifiche:` c'è già, aggiungi solo la seconda riga). Il link passa dai server di Telegram e resta
+nella tua chat, ma non finisce in `data/`. Non inoltrare quei messaggi: il link è legato al tuo
+account. C'è solo per gli annunci nelle email degli ultimi 7 giorni, non nei dossier, e può scadere.
+
 ## 9. Aggiornamenti
 
 Prima di aggiornare leggi il [CHANGELOG](../CHANGELOG.md): per ogni versione nuova la sezione
@@ -367,7 +379,8 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
   nuovi annunci: gli altri tipi (per esempio i ribassi) diventano eventi `errore`, finché non c'è
   un esempio da cui scrivere il parser.
 - Gli annunci di Immobiliare.it non hanno il link: le email contengono solo un link di
-  tracciamento personale, che non si conserva.
+  tracciamento personale, che non si conserva (nelle notifiche Telegram è facoltativo,
+  passo 8).
 - Classe energetica, spese condominiali e spesso il piano mancano nelle email: restano
   `da_verificare` e pesano sul punteggio `massimo`.
 - Aste: offerta minima e termine per le offerte mancano quasi sempre nelle email.

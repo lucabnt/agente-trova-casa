@@ -72,6 +72,8 @@ class ClientTelegram:
             descrizione = corpo.get("description") or f"HTTP {r.status_code}"
             if r.status_code in (401, 404):
                 descrizione += " (token del bot sbagliato o revocato: controlla TELEGRAM_BOT_TOKEN)"
+            # Telegram può ripetere il link di un pulsante: quelli delle email sono personali.
+            descrizione = re.sub(r"https?://[^\s'\"]+", "<link>", descrizione)
             raise ErroreTelegram(f"Telegram {metodo}: {descrizione}")
         return corpo["result"]
 
@@ -201,7 +203,7 @@ class Messaggio:
 
 
 def pulsanti_annunci(immobile: dict | None) -> list[tuple[str, str]]:
-    """Link alle inserzioni online, al massimo tre. Quelle senza ``url`` (Immobiliare.it) mancano."""
+    """Link alle inserzioni online, al massimo tre. Senza ``url`` (Immobiliare.it) niente link."""
     return [
         (f"Apri su {ins['portale']}", ins["url"])
         for ins in (immobile or {}).get("inserzioni", [])
@@ -209,7 +211,18 @@ def pulsanti_annunci(immobile: dict | None) -> list[tuple[str, str]]:
     ][:3]
 
 
-def messaggio(riga: dict, immobile: dict | None) -> Messaggio:
+def pulsanti_email(immobile: dict | None, link_email: dict[str, str]) -> list[tuple[str, str]]:
+    """Link personali delle email per le inserzioni online senza ``url`` (facoltativi, D14)."""
+    return [
+        (f"Apri su {ins['portale']} (link dell'email)", link_email[ins["id"]])
+        for ins in (immobile or {}).get("inserzioni", [])
+        if ins.get("online") and not ins.get("url") and ins.get("id") in link_email
+    ]
+
+
+def messaggio(
+    riga: dict, immobile: dict | None, link_email: dict[str, str] | None = None
+) -> Messaggio:
     """Testo HTML di un immobile: punteggio, dati principali, motivi e link all'annuncio."""
     e = html.escape
     titolo = riga.get("titolo") or riga["id"]
@@ -232,11 +245,12 @@ def messaggio(riga: dict, immobile: dict | None) -> Messaggio:
         righe.append("<i>Un requisito obbligatorio non si può ancora controllare.</i>")
     righe.append(f"<code>{e(riga['id'])}</code>")
 
+    pulsanti = (pulsanti_annunci(immobile) + pulsanti_email(immobile, link_email or {}))[:3]
     azioni = [
         ("👍 Interessa", f"stato:interessante:{riga['id']}"),
         ("👎 Scarta", f"stato:scartato:{riga['id']}"),
     ]
-    return Messaggio("\n".join(righe), pulsanti_annunci(immobile), azioni)
+    return Messaggio("\n".join(righe), pulsanti, azioni)
 
 
 def riepilogo_primo_giro(n: int) -> str:
@@ -275,6 +289,7 @@ def notifica(
     invia: Any | None,
     silenzio_notturno: list[str] | None = None,
     esclusi: set[str] | frozenset[str] = frozenset(),
+    link_email: dict[str, str] | None = None,
 ) -> EsitoNotifiche:
     """Manda le novità sopra soglia e le registra; ``invia=None`` per una prova senza invii.
 
@@ -299,13 +314,25 @@ def notifica(
 
     da_inviare, resto = candidati[:MASSIMO_PER_GIRO], candidati[MASSIMO_PER_GIRO:]
     for riga in da_inviare:
-        m = messaggio(riga, _immobile(dati, riga["id"]))
+        immobile = _immobile(dati, riga["id"])
+        m = messaggio(riga, immobile, link_email)
+        personali = set((link_email or {}).values())
         if prova:
             azioni = " ".join(f"[{t}]" for t, _ in m.azioni)
-            link = "".join(f"\n  [{t}] {u}" for t, u in m.pulsanti)
+            link = "".join(
+                f"\n  [{t}] {'(link personale, non mostrato)' if u in personali else u}"
+                for t, u in m.pulsanti
+            )
             print(f"{m.testo}\n  {azioni}{link}\n")
         else:
-            invia(m.testo, m.pulsanti, silenzioso, m.azioni)
+            try:
+                invia(m.testo, m.pulsanti, silenzioso, m.azioni)
+            except ErroreTelegram:
+                # Un link dell'email rifiutato da Telegram non deve bloccare la notifica.
+                senza = [(t, u) for t, u in m.pulsanti if u not in personali]
+                if senza == m.pulsanti:
+                    raise
+                invia(m.testo, senza, silenzioso, m.azioni)
             registra(dati, [riga], ora, inviata=True)
         esito.inviate.append(riga["id"])
     if resto:

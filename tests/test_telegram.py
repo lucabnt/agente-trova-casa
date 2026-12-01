@@ -7,8 +7,9 @@ from pathlib import Path
 import pytest
 import yaml
 
-from agente_casa import telegram
+from agente_casa import link_email, telegram
 from agente_casa.cli import main
+from agente_casa.sorgenti import leggi_eml
 
 RADICE = Path(__file__).parent.parent
 TOKEN = "123:segreto"
@@ -273,6 +274,132 @@ def test_cli_prova_trova_la_chat(tmp_path, monkeypatch, capsys):
     assert "TELEGRAM_CHAT_ID=42" in env.read_text(encoding="utf-8")
     assert post.chiamate[-1][1]["chat_id"] == "42"
     assert TOKEN not in capsys.readouterr().out
+
+
+IMMOBILIARE = RADICE / "tests/fixtures/immobiliare"
+LINK = "https://clicks.immobiliare.it/redatto/link-1"
+
+
+def test_link_email_un_link_per_annuncio():
+    file = IMMOBILIARE / "20261126-piu-annunci.eml"
+    attesi = json.loads(file.with_suffix(".expected.json").read_text(encoding="utf-8"))["annunci"]
+    link = link_email.raccogli([leggi_eml(file)])
+    assert set(link) == {a["id"] for a in attesi}
+    assert len(set(link.values())) == len(attesi) > 1
+    assert all(u.startswith("https://clicks.immobiliare.it/") for u in link.values())
+    # Gli altri portali hanno già il link all'annuncio.
+    altro = next((RADICE / "tests/fixtures/idealista").glob("*.eml"))
+    assert link_email.raccogli([leggi_eml(altro)]) == {}
+
+
+def config_con(cartella, valore):
+    cartella.mkdir(exist_ok=True)
+    criteri = (RADICE / "config/criteri.example.yaml").read_text(encoding="utf-8")
+    criteri = criteri.replace("link_email: false", f"link_email: {valore}")
+    (cartella / "criteri.yaml").write_text(criteri, encoding="utf-8")
+    return cartella
+
+
+@pytest.mark.parametrize("valore", ["true", "false"])
+def test_consolida_scrive_i_link_solo_se_attivo_e_mai_nei_dati(tmp_path, valore):
+    config = config_con(tmp_path / "config", valore)
+    dati, file = tmp_path / "data", tmp_path / "tmp" / "link.json"
+    argomenti = ["consolida", str(IMMOBILIARE / "20261124-nuovo.eml"), "--dati", str(dati)]
+    argomenti += ["--config", str(config), "--link-email", str(file)]
+    assert main(argomenti) == 0
+    assert file.exists() is (valore == "true")
+    if valore == "true":
+        # Email già elaborata: il link si raccoglie di nuovo.
+        file.unlink()
+        assert main(argomenti) == 0
+        assert len(link_email.leggi(file)) == 1
+    for f in dati.rglob("*"):
+        assert f.is_dir() or "clicks.immobiliare" not in f.read_text(encoding="utf-8")
+
+
+def test_link_email_mai_nei_dati_o_in_un_repository(tmp_path, capsys):
+    (tmp_path / "repo" / ".git").mkdir(parents=True)
+    dati = tmp_path / "data"
+    eml = str(IMMOBILIARE / "20261124-nuovo.eml")
+    for vietato in (dati / "link.json", tmp_path / "repo" / "x" / "link.json"):
+        assert main(["consolida", eml, "--dati", str(dati), "--link-email", str(vietato)]) == 2
+        assert not vietato.exists()
+    assert "link personali" in capsys.readouterr().err
+    assert not dati.exists()
+
+
+def dati_immobiliare(cartella):
+    (cartella / telegram.FILE_REGISTRO).touch()
+    (cartella / "immobili").mkdir()
+    ins = {"id": "immobiliare:h-1", "portale": "immobiliare", "online": True, "url": None}
+    (cartella / "immobili" / "immobiliare_h-1.json").write_text(
+        json.dumps({"inserzioni": [ins]}), encoding="utf-8"
+    )
+    return {"immobili": [riga("immobiliare:h-1")]}
+
+
+def test_notifica_con_link_email(tmp_path, capsys):
+    punteggi = dati_immobiliare(tmp_path)
+    link = {"immobiliare:h-1": LINK}
+    telegram.notifica(tmp_path, punteggi, ORA, None, link_email=link)
+    prova = capsys.readouterr().out
+    assert "link personale" in prova and LINK not in prova
+    inviati = []
+    telegram.notifica(
+        tmp_path, punteggi, ORA, lambda t, p, s, a: inviati.append(p), link_email=link
+    )
+    assert inviati == [[("Apri su immobiliare (link dell'email)", LINK)]]
+    assert LINK not in (tmp_path / telegram.FILE_REGISTRO).read_text(encoding="utf-8")
+
+
+def test_link_email_rifiutato_non_blocca_la_notifica(tmp_path):
+    punteggi = dati_immobiliare(tmp_path)
+    inviati = []
+
+    def invia(testo, pulsanti, silenzioso, azioni):
+        if pulsanti:
+            raise telegram.ErroreTelegram("BUTTON_URL_INVALID")
+        inviati.append(testo)
+
+    telegram.notifica(tmp_path, punteggi, ORA, invia, link_email={"immobiliare:h-1": LINK})
+    assert len(inviati) == 1
+
+
+def test_errore_telegram_senza_link():
+    post = PostFinto(status_code=400, errore=f"button URL '{LINK}' is invalid")
+    with pytest.raises(telegram.ErroreTelegram) as e:
+        telegram.ClientTelegram(TOKEN, post).invia("42", "ciao", [("Apri", LINK)])
+    assert LINK not in str(e.value) and "<link>" in str(e.value)
+
+
+def test_notifica_da_riga_di_comando_usa_i_link_solo_se_attivo(tmp_path, monkeypatch):
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", TOKEN)
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", "42")
+    for valore, atteso in (("false", False), ("true", True)):
+        dati = tmp_path / valore
+        dati.mkdir()
+        punteggi = dati_immobiliare(dati)
+        (dati / "punteggi.json").write_text(json.dumps(punteggi), encoding="utf-8")
+        file = tmp_path / "link.json"
+        link_email.scrivi(file, {"immobiliare:h-1": LINK})
+        post = PostFinto()
+        monkeypatch.setattr("requests.post", post)
+        config = config_con(tmp_path / f"config-{valore}", valore)
+        argomenti = ["notifica", "--dati", str(dati), "--config", str(config)]
+        argomenti += ["--env", str(tmp_path / ".env"), "--link-email", str(file)]
+        argomenti += ["--decisioni", str(tmp_path / "decisioni.yaml")]
+        assert main(argomenti) == 0
+        assert (LINK in json.dumps(post.chiamate)) is atteso
+
+
+def test_workflow_elimina_i_link_email():
+    sync = yaml.safe_load((RADICE / ".github/workflows/sync.yml").read_text(encoding="utf-8"))
+    passi = sync["jobs"]["sync"]["steps"]
+    usano = [p for p in passi if "--link-email" in p.get("run", "")]
+    assert len(usano) == 2
+    assert all('--link-email "$RUNNER_TEMP/link-email.json"' in p["run"] for p in usano)
+    pulizia = next(p for p in passi if p.get("name") == "Elimina i link delle email")
+    assert pulizia["if"] == "always()" and passi.index(pulizia) > passi.index(usano[-1])
 
 
 def test_workflow_telegram_facoltativo():

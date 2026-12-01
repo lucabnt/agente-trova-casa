@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 from email.message import Message
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup, Tag
 
@@ -39,6 +40,19 @@ _RE_NON_INDIRIZZO = re.compile(
     r"|\d+\s*m²|piano\s+\w+|\d{5})$",
     re.IGNORECASE,
 )
+
+
+HOST_TRACCIAMENTO = "clicks.immobiliare.it"
+
+
+def _link_di_tracciamento(blocco: Tag) -> str | None:
+    """Link del pulsante (o del titolo) dell'annuncio: personale, da non salvare mai nei dati."""
+    for selettore in ("button", "title"):
+        for a in blocco.select(f".realEstateBlock__{selettore} a[href]"):
+            parti = urlsplit(a["href"])
+            if parti.scheme == "https" and parti.hostname == HOST_TRACCIAMENTO:
+                return a["href"]
+    return None
 
 
 def _testo(blocco: Tag, classe: str) -> str | None:
@@ -84,6 +98,17 @@ class _Immobiliare:
             raise ErroreParser("nessun blocco realEstateBlock nell'email")
         ricevuto = data_ricezione(msg)
         return [self._annuncio(b, tipo, ricevuto) for b in blocchi]
+
+    def link_email(self, msg: Message, tipo: TipoEmail) -> dict[str, str]:
+        """ID dell'annuncio → link di tracciamento, solo per i pulsanti Telegram (D14)."""
+        zuppa = BeautifulSoup(html_del_messaggio(msg), "lxml")
+        ricevuto = data_ricezione(msg)
+        link = {}
+        for blocco in zuppa.select("table.realEstateBlock"):
+            url = _link_di_tracciamento(blocco)
+            if url:
+                link[self._annuncio(blocco, tipo, ricevuto).id] = url
+        return link
 
     def _annuncio(self, blocco: Tag, tipo: TipoEmail, ricevuto) -> AnnuncioGrezzo:
         titolo = _testo(blocco, "title")
