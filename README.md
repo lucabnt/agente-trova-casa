@@ -10,9 +10,12 @@ portali immobiliari italiani (oggi Immobiliare.it, Idealista e Casa.it).
 - Dà i dati a un **agente** (Claude Code o un altro) che scrive dossier, bozze per le agenzie e
   report, anche con routine pianificate.
 - Facoltativo: notifiche su **Telegram**, con i pulsanti 👍 / 👎 e comandi come `/scarta`.
+- Facoltativo: giri a cadenza regolare con **cron-job.org**, perché l'orario pianificato di GitHub
+  può ritardare o saltare.
 
 Tutto gira su **GitHub Actions** e in file versionati: nessun server, nessuna chiave API a
-pagamento. L'agente non invia mai messaggi ad agenzie o ad altri: le bozze le mandi tu.
+pagamento. cron-job.org, se lo usi, avvia soltanto il workflow. L'agente non invia mai messaggi ad
+agenzie o ad altri: le bozze le mandi tu.
 
 ![Schema architetturale](docs/architettura.svg)
 
@@ -23,8 +26,8 @@ Questo repository è **pubblico e non contiene dati di nessuno**. Per la tua ric
 diventa il contesto del tuo agente.
 
 **→ [Guida alla configurazione](docs/guida-configurazione.md)**, passo per passo: copia privata,
-Gmail e filtri, avvisi sui portali, Google Cloud, criteri, primo giro, agente, Telegram, problemi
-frequenti.
+Gmail e filtri, avvisi sui portali, Google Cloud, criteri, primo giro, cadenza regolare, agente,
+Telegram, problemi frequenti.
 
 In breve:
 
@@ -39,8 +42,9 @@ uv run agente-casa gmail-token --client <client OAuth .json>   # credenziali in 
 uv run agente-casa inizializza                                  # config/ dagli esempi
 ```
 
-Poi i segreti Gmail nella copia privata e **Actions → sync → Run workflow**. Infine dai la copia
-privata, e solo quella, al tuo agente come contesto (passo 7 della guida).
+Poi i segreti Gmail nella copia privata e **Actions → sync → Run workflow**. Se i giri orari
+arrivano in ritardo, falli avviare da [cron-job.org](docs/guida-configurazione.md#cadenza-regolare-con-cron-joborg-facoltativo).
+Infine dai la copia privata, e solo quella, al tuo agente come contesto (passo 7 della guida).
 
 > I dati della ricerca (indirizzi, prezzi, criteri, budget) non devono mai finire in un repository
 > pubblico. Per questo `sync.yml` non gira se il repository è pubblico, e `ci.yml` fallisce se nel
@@ -54,7 +58,7 @@ privata, e solo quella, al tuo agente come contesto (passo 7 della guida).
 | `AGENTS.md`, `CLAUDE.md` | istruzioni per l'agente (e, in `CLAUDE.md`, per chi sviluppa il codice) |
 | `routine/` | prompt delle esecuzioni pianificate dell'agente |
 | `config/*.example.*` | esempi di criteri, ricerche e preferenze; `agente-casa inizializza` li copia |
-| `.github/workflows/` | `sync.yml` (ogni ora e a ogni commit sui criteri), `notify.yml` (dossier e report su Telegram), `ci.yml` (test) |
+| `.github/workflows/` | `sync.yml` (ogni ora, a ogni commit sui criteri e su richiesta, anche da cron-job.org), `notify.yml` (dossier e report su Telegram), `ci.yml` (test) |
 | `data/`, `dossier/`, `bozze/`, `report/` | vuoti qui; nella copia privata li scrivono il workflow e l'agente |
 | `schemas/` | JSON Schema dei dati e dei criteri, generati dai modelli |
 | `tests/` | test, con email di avviso reali ripulite dal sanificatore |
@@ -70,7 +74,9 @@ privata, e solo quella, al tuo agente come contesto (passo 7 della guida).
 - Classe energetica, spese condominiali e spesso il piano non ci sono nelle email: restano "da
   verificare". Per le aste mancano quasi sempre offerta minima e termine.
 - Nessuna distanza dal lavoro: le email non hanno le coordinate.
-- I comandi da Telegram si leggono a ogni giro orario.
+- Il cron di GitHub non è puntuale: può ritardare di parecchi minuti o saltare un giro. Per una
+  cadenza regolare serve un avvio esterno ([cron-job.org](docs/guida-configurazione.md#cadenza-regolare-con-cron-joborg-facoltativo)).
+- I comandi da Telegram si leggono a ogni giro.
 - Nessun arricchimento dalla pagina dell'annuncio, per ora: i dati vengono solo dalle email.
 
 ## Documentazione
@@ -81,7 +87,7 @@ privata, e solo quella, al tuo agente come contesto (passo 7 della guida).
 | [Novità](CHANGELOG.md) | le versioni e cosa fare nella tua copia privata quando aggiorni |
 | [Registro delle decisioni](docs/09-decisioni.md) | le scelte in vigore: prevale sui documenti 1-8 |
 | [Motore di priorità](docs/05-motore-priorita.md) | criteri e punteggio; il linguaggio in vigore è nella sezione 5.8 |
-| [Struttura delle email di avviso](docs/10-formato-email-avvisi.md) | tipi di email, campi e marcatori di Immobiliare.it e Idealista |
+| [Struttura delle email di avviso](docs/10-formato-email-avvisi.md) | tipi di email, campi e marcatori di Immobiliare.it, Idealista e Casa.it |
 
 Documenti di progettazione iniziali, superati in parte dal registro delle decisioni:
 [requisiti](docs/01-requisiti.md), [architettura](docs/02-architettura.md),

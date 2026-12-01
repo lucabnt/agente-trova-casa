@@ -16,6 +16,8 @@ il codice fa solo richieste di lettura e non invia, cancella o modifica email.
 - Le credenziali stanno in `.env` sul tuo computer e, se usi il workflow automatico, nei segreti
   del tuo repository GitHub.
 - Se attivi le notifiche Telegram, i riassunti vanno solo alla chat che configuri tu.
+- Se fai avviare il workflow da cron-job.org, quel servizio conosce il token GitHub che gli dai e
+  il nome della tua copia, ma non riceve email né annunci.
 
 Il programma non vende, non condivide e non usa i dati per altri scopi.
 

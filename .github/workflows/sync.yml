@@ -53,6 +53,10 @@ jobs:
 
       - uses: actions/checkout@v4
         if: steps.segreti.outputs.pronto == 'true'
+        with:
+          # L'ultimo commit del branch, non quello di quando il giro è stato avviato: un giro
+          # rimasto in coda deve vedere i dati scritti da quello precedente.
+          ref: ${{ github.ref }}
 
       - uses: astral-sh/setup-uv@v6
         if: steps.segreti.outputs.pronto == 'true'

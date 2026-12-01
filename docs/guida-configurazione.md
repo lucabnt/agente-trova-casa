@@ -11,12 +11,13 @@ Le decisioni dietro queste scelte sono nel [registro delle decisioni](09-decisio
 
 | Cosa | Perché | Costo |
 |------|--------|-------|
-| Un account GitHub | la tua copia privata del repository e il workflow orario (GitHub Actions) | gratis: 2.000 minuti al mese sui repository privati, ne servono circa 720-1.000 |
+| Un account GitHub | la tua copia privata del repository e il workflow orario (GitHub Actions) | gratis: 2.000 minuti al mese sui repository privati, ne servono circa 720-1.000 (il doppio se aggiungi cron-job.org e tieni anche il cron di GitHub) |
 | Un account Gmail **dedicato** | riceve solo gli avvisi dei portali; non usare la tua casella personale | gratis |
 | Un progetto Google Cloud | il permesso per leggere quel Gmail | gratis, senza carta di credito |
 | [git](https://git-scm.com/) e [uv](https://docs.astral.sh/uv/getting-started/installation/) | per preparare la copia e le credenziali sul tuo PC; uv installa da solo Python 3.12 | gratis |
 | Un agente | Claude Code (per le routine pianificate serve un piano a pagamento) o un altro agente che legge un repository | a seconda dell'agente |
 | Telegram, facoltativo | notifiche e comandi dal telefono | gratis |
+| Un account [cron-job.org](https://cron-job.org/), facoltativo | avvia il workflow a cadenza regolare (passo 6) | gratis |
 
 Portali supportati oggi: **Immobiliare.it**, **Idealista** e **Casa.it** (solo nuovi annunci). Gli avvisi degli altri portali
 arrivano nell'etichetta `casa/sistema` e non vengono letti.
@@ -149,8 +150,54 @@ Fai commit e push di questi file nella copia privata.
    - `data/indice.json`: gli immobili online;
    - `data/punteggi.json`: esito e punteggio di ognuno;
    - `data/immobili/`, `data/eventi/`, `data/storico_prezzi.csv`.
-4. Da qui il workflow gira da solo ogni ora (al minuto 5) sulle email degli ultimi 7 giorni, e
-   ricalcola i punteggi a ogni commit sui criteri. Rielaborare le stesse email non cambia nulla.
+4. Da qui il workflow gira da solo ogni ora (al minuto 5, salvo ritardi di GitHub) sulle email degli
+   ultimi 7 giorni, e ricalcola i punteggi a ogni commit sui criteri. Rielaborare le stesse email
+   non cambia nulla.
+
+### Cadenza regolare con cron-job.org (facoltativo)
+
+Il cron di GitHub Actions non è garantito: può partire con molto ritardo o saltare dei giri. I dati
+non si perdono, perché il giro successivo rilegge gli ultimi 7 giorni, ma le notifiche arrivano
+tardi. Se ti succede, fai avviare `sync.yml` da [cron-job.org](https://cron-job.org/), un servizio
+gratuito che chiama un indirizzo a orari fissi.
+
+1. **Token GitHub:** Settings del tuo account → Developer settings → Personal access tokens →
+   **Fine-grained tokens** → Generate new token:
+   - Repository access: **Only select repositories**, solo la copia privata;
+   - Permissions → Repository permissions → **Actions: Read and write**, nient'altro (GitHub aggiunge
+     da solo Metadata in lettura);
+   - una scadenza, che ti segni in calendario: quando il token scade i giri si fermano.
+2. **Su cron-job.org** crea un cronjob:
+   - URL: `https://api.github.com/repos/<tuo-utente>/ricerca-casa/actions/workflows/sync.yml/dispatches`;
+   - orario: una volta all'ora, a un minuto lontano dal 5 del cron di GitHub, per esempio il **35**,
+     per ridurre il caso di due giri insieme;
+   - metodo: **POST**;
+   - header:
+
+     | Nome | Valore |
+     |------|--------|
+     | `Authorization` | `Bearer <token>` |
+     | `Accept` | `application/vnd.github+json` |
+     | `X-GitHub-Api-Version` | `2022-11-28` |
+     | `Content-Type` | `application/json` |
+
+   - corpo della richiesta: `{"ref": "main"}` ("Rileggi tutte le email" resta spento);
+   - attiva l'**email in caso di errore**: dopo più di 25 errori cron-job.org disattiva il cronjob.
+3. **Prova:** esegui il cronjob a mano. La risposta deve essere un codice 2xx (200 o 204) e in
+   **Actions → sync** deve comparire un giro con l'evento `workflow_dispatch`.
+
+Cosa tenere presente:
+
+- **Token:** lo conosce cron-job.org. Con quei permessi può avviare o annullare i workflow della
+  copia privata e leggerne i log, ma non leggere né modificare i file o i segreti. Non scriverlo nel
+  repository; se sospetti che sia uscito, revocalo su GitHub e creane un altro.
+- **Dati:** a cron-job.org non arrivano email né annunci, solo la chiamata e la risposta di GitHub
+  (che conserva per 2 giorni). Nell'URL ci sono il tuo nome utente e il nome della copia.
+- **Minuti di Actions:** il cron di GitHub resta attivo come riserva, quindi i giri possono
+  raddoppiare (circa 1.440-2.000 minuti al mese, vicino ai 2.000 gratuiti). Controlla il consumo in
+  Settings → Billing. Per restare sui 720-1.000, nella copia privata togli da `sync.yml` le due righe
+  `schedule:` e `- cron:`: così però non c'è riserva, e a un aggiornamento che tocca quelle righe può
+  esserci un conflitto. Un giro ogni 30 minuti consuma da solo quanto i due insieme.
 
 ## 7. L'agente
 
@@ -250,7 +297,7 @@ solo gli immobili delle tue ricerche: i suggerimenti che i portali aggiungono fu
 ("Raccomandazione", "Consiglio") non si notificano, e l'agente li elenca a parte nei report. Ogni notifica
 ha i pulsanti 👍 Interessa e 👎 Scarta; al bot puoi scrivere `/scarta <id> [motivo]`,
 `/interessa <id>`, `/davisitare <id>`, `/contattato <id>`, `/visitato <id>`, `/nota <id> <testo>` e
-`/aiuto`. I comandi si leggono a ogni giro orario; l'agente li riporta in `decisioni.yaml`. Il bot
+`/aiuto`. I comandi si leggono a ogni giro; l'agente li riporta in `decisioni.yaml`. Il bot
 accetta comandi solo dalla tua chat.
 
 ## 9. Aggiornamenti
@@ -274,6 +321,9 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
 |---------|-------------------|
 | "Errore 403: access_denied" al consenso Google | l'account dedicato non è tra gli utenti di prova (passo 4.3) |
 | Il workflow fallisce con "refresh token scaduto o revocato" | app OAuth ancora in "Testing" (scade dopo 7 giorni) o permesso revocato: pubblica l'app (4.5), rifai `gmail-token` e aggiorna il segreto `GOOGLE_REFRESH_TOKEN` |
+| I giri di `sync` partono in ritardo o ne manca qualcuno | il cron di GitHub non è puntuale: usa cron-job.org (passo 6) |
+| cron-job.org riceve 401, 403 o 404 | 401: token scaduto, revocato o copiato male; 403 o 404: il token non ha Actions in scrittura sulla copia privata, o l'URL è sbagliato |
+| cron-job.org riceve 422 | corpo della richiesta sbagliato: dev'essere `{"ref": "main"}`, con un branch che esiste |
 | `sync` risulta "saltato" | il repository è pubblico: deve essere privato |
 | `sync` finisce subito con "Segreti Gmail non configurati" | mancano i tre segreti (passo 6.1) |
 | "etichetta 'casa/avvisi' non trovata" | il nome dell'etichetta in Gmail è diverso |
@@ -295,4 +345,5 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
 - Nessuna distanza dal lavoro: le email non hanno le coordinate.
 - Le etichette `casa/elaborata` e `casa/errore` non vengono ancora applicate: il workflow
   riconosce da solo le email già elaborate.
-- I comandi da Telegram hanno un ritardo fino a un'ora.
+- I comandi da Telegram si leggono al giro successivo: circa un'ora al massimo se i giri sono
+  regolari, di più se il cron di GitHub ritarda.

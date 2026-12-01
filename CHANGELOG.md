@@ -21,14 +21,20 @@ di ogni versione nuova.
 - Se usi Casa.it, aggiungi `noreply@casa.it` ai due filtri Gmail come in
   [config/gmail_filters.yaml](config/gmail_filters.yaml): nel primo tra i mittenti, nel secondo tra
   gli esclusi. Il primo filtro esclude anche l'oggetto "codice di verifica", così i codici di
-  accesso restano in Posta in arrivo. Fallo dopo l'aggiornamento: un'email letta senza il parser resta un errore e non
-  viene rielaborata.
+  accesso restano in Posta in arrivo. Fallo dopo l'aggiornamento: un'email letta senza il
+  parser resta un errore e non viene rielaborata.
+- Facoltativo: se i giri di `sync` arrivano in ritardo, falli avviare da cron-job.org
+  ([guida, passo 6](docs/guida-configurazione.md#cadenza-regolare-con-cron-joborg-facoltativo)).
 
 ### Cosa c'è
 
 - **Casa.it**: parser degli avvisi di nuovi annunci, con ID e link all'annuncio. I codici di
   accesso senza password si ignorano; gli altri tipi di email del portale sono eventi `errore`
   finché non ci sono esempi.
+- **Cadenza regolare**: la guida spiega come avviare `sync.yml` da cron-job.org, con i permessi
+  minimi del token e il consumo di minuti.
+- **Giri in coda**: un giro di `sync.yml` che aspetta la fine di un altro parte dall'ultimo commit,
+  così non ripete le notifiche e non va in conflitto su `data/`.
 - **Logo** in `docs/img/`: `logo.svg` e `logo-telegram.png` (640×640) da usare come icona del bot
   Telegram con `/setuserpic` di @BotFather ([guida](docs/guida-configurazione.md#8-telegram-facoltativo)).
 

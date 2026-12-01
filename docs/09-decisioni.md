@@ -2,7 +2,7 @@
 
 Questo documento raccoglie le decisioni prese dopo la prima stesura (doc 1-8). **Dove c'è conflitto, vale quanto scritto qui.** I documenti precedenti restano come contesto; le sezioni superate hanno un rimando a questa pagina.
 
-Ultimo aggiornamento: 29/11/2026.
+Ultimo aggiornamento: 1/12/2026.
 
 ## Sintesi
 
@@ -55,7 +55,7 @@ Portali ─avvisi─▶ Gmail dedicato (casa/avvisi)
 
 | Workflow | Trigger | Compito |
 |----------|---------|---------|
-| `sync.yml` | cron `5 * * * *` (UTC), push su `config/criteri.yaml` o `config/criteri-aste.yaml`, avvio manuale (con "rileggi tutte le email") | Gmail (email degli ultimi 7 giorni) → estrazione → doppioni → comandi Telegram (D15) → punteggio a regole (D13) → notifiche Telegram (D14) → commit di `data/` solo se cambia qualcosa. Gira solo nella copia privata (D12) |
+| `sync.yml` | cron `5 * * * *` (UTC), push su `config/criteri.yaml` o `config/criteri-aste.yaml`, avvio manuale (con "rileggi tutte le email") o da cron-job.org, facoltativo, con lo stesso `workflow_dispatch` | Gmail (email degli ultimi 7 giorni) → estrazione → doppioni → comandi Telegram (D15) → punteggio a regole (D13) → notifiche Telegram (D14) → commit di `data/` solo se cambia qualcosa. Gira solo nella copia privata (D12) |
 | `notify.yml` | push su `dossier/**.md` o `report/**.md` | invio su Telegram di titolo e "In breve" di dossier e report (D14) |
 | `ci.yml` | pull request e push su `main` (esclusi i commit di dati) | ruff, test dei parser sugli esempi, schemi JSON aggiornati; nel repository pubblico il blocco dei dati personali (D12) |
 
@@ -70,8 +70,9 @@ Gmail: le email già elaborate si riconoscono dall'impronta del Message-ID in
 
 **Cosa si accetta:**
 - il cron di GitHub può ritardare di parecchi minuti o saltare un giro: il giro successivo recupera tutto, perché rilegge le email degli ultimi 7 giorni e salta quelle già elaborate (`data/email_elaborate.txt`);
+- per una cadenza regolare (1/12/2026) cron-job.org può avviare `sync.yml` con `workflow_dispatch` ([guida, passo 6](guida-configurazione.md#cadenza-regolare-con-cron-joborg-facoltativo)). È facoltativo, non tocca i dati e il cron di GitHub resta come riserva. In cambio un token GitHub, limitato ad Actions sulla copia privata, sta su un servizio esterno. I giri non si sovrappongono (`concurrency`) e quello in coda parte dall'ultimo commit del branch;
 - ritardo dell'avviso top: fino a circa un'ora dall'email, invece dei 75 minuti con dossier del disegno precedente;
-- il repository **deve essere privato**: sui repository privati GitHub Actions ha 2.000 minuti gratis al mese, e ne servono circa 720-1.000.
+- il repository **deve essere privato**: sui repository privati GitHub Actions ha 2.000 minuti gratis al mese, e ne servono circa 720-1.000 (fino al doppio con cron-job.org e il cron di GitHub insieme).
 
 ## D3. LLM: Claude Code con il piano Pro
 
