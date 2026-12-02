@@ -337,8 +337,19 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   `getUpdates` dall'ultimo `update_id` letto (`data/telegram.json`). Ritardo: un giro, circa
   un'ora se il cron è puntuale (D2). La conferma arriva come messaggio silenzioso; quella sul pulsante, se Telegram la rifiuta
   perché è passato troppo tempo, si salta.
-- **Registro:** `data/comandi.jsonl`, solo aggiunte, senza doppioni per `update_id`. Prima si
-  registra e poi si conferma a Telegram, quindi un comando non si perde.
+- **Registro:** `data/comandi.jsonl`, solo aggiunte, senza doppioni per `update_id`. Nessuna
+  conferma esplicita a Telegram (2/12/2026): la conferma è la `getUpdates` del giro successivo, con
+  `offset` = ultimo `update_id` di `data/telegram.json` + 1, cioè quello del commit. Così Telegram
+  scarta solo ciò che è arrivato nel repository; se il push di `sync.yml` fallisce, gli stessi
+  update tornano e si registrano di nuovo, e le conferme dei comandi già in `comandi.jsonl` non
+  si rimandano.
+- **Un solo lettore per token:** Telegram consegna ogni aggiornamento a chi chiama `getUpdates` per
+  primo, e chi lo conferma lo toglie agli altri. Il token del bot va usato da un solo repository
+  (niente `agente-casa comandi` in locale con lo stesso token). Se tra l'ultimo `update_id` salvato
+  e il primo ricevuto manca qualcosa, `agente-casa comandi` lo segnala con un `::warning::` nel
+  riepilogo di Actions (il passo ha `continue-on-error`, quindi non fallisce) e registra quello che
+  ha. Un `update_id` più basso dell'ultimo salvato non è un buco: Telegram può ripartire da un
+  numero casuale dopo una settimana senza aggiornamenti.
 - **Sicurezza:** si accettano solo messaggi dalla chat `TELEGRAM_CHAT_ID`; gli altri si contano e
   si ignorano senza registrarne il contenuto.
 - **`decisioni.yaml`:** il codice non lo scrive (regola 5). L'agente, a ogni routine, riporta i

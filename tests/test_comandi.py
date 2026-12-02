@@ -182,9 +182,10 @@ def test_messaggio_ha_i_pulsanti_di_comando():
 
 
 class PostFinto:
-    def __init__(self, aggiornamenti):
+    def __init__(self, aggiornamenti, fallisce=()):
         self.chiamate = []
         self.aggiornamenti = aggiornamenti
+        self.fallisce = set(fallisce)  # metodi a cui Telegram risponde con un errore
 
     def __call__(self, url, *, json, timeout):
         metodo = url.rsplit("/", 1)[1]
@@ -193,11 +194,14 @@ class PostFinto:
         if metodo == "getUpdates":
             dopo = json.get("offset", 0)
             risultato = [a for a in self.aggiornamenti if a["update_id"] >= dopo]
+        errore = metodo in self.fallisce
 
         class R:
-            status_code = 200
+            status_code = 400 if errore else 200
 
             def json(self_):
+                if errore:
+                    return {"ok": False, "description": "Bad Request: query is too old"}
                 return {"ok": True, "result": risultato}
 
         return R()
@@ -227,8 +231,9 @@ def test_cli_comandi_registra_conferma_e_riparte_dall_ultimo(dati, monkeypatch, 
     assert len(comandi.leggi_comandi(cartella)) == 2
     assert comandi.ultimo_update(cartella) == 6
     metodi = [m for m, _ in post.chiamate]
-    assert metodi == ["getUpdates", "getUpdates", "answerCallbackQuery", "sendMessage"]
-    assert post.chiamate[1][1]["offset"] == 7
+    # Nessuna conferma esplicita: la conferma è la getUpdates del giro successivo.
+    assert metodi == ["getUpdates", "answerCallbackQuery", "sendMessage"]
+    assert "offset" not in post.chiamate[0][1]
     assert post.chiamate[-1][1]["disable_notification"] is True
 
     # Giro successivo: chiede solo gli aggiornamenti dopo il 6.
@@ -237,6 +242,77 @@ def test_cli_comandi_registra_conferma_e_riparte_dall_ultimo(dati, monkeypatch, 
     assert post.chiamate[0][1]["offset"] == 7
     assert len(comandi.leggi_comandi(cartella)) == 2
     assert "Comandi registrati: 0" in capsys.readouterr().out
+
+
+def test_continuita_degli_update_id():
+    avviso, info = comandi.controlla_continuita([messaggio(549, "/aiuto")], 542)
+    assert avviso.startswith("::warning::Telegram: 6 aggiornamenti (da 543 a 548)")
+    assert info is None
+    assert comandi.controlla_continuita([messaggio(543, "/aiuto")], 542) == (None, None)
+    assert comandi.controlla_continuita([messaggio(549, "/aiuto")], None) == (None, None)
+    assert comandi.controlla_continuita([], 542) == (None, None)
+    avviso, info = comandi.controlla_continuita([messaggio(10, "/aiuto")], 542)
+    assert avviso is None and "10" in info
+    esito = comandi.interpreta([messaggio(549, "/scarta 1")], CHAT, IDS, ultimo=542)
+    assert len(esito.avvisi) == 1 and len(esito.comandi) == 1
+
+
+def test_cli_comandi_buco_avvisa_e_registra(dati, monkeypatch, capsys):
+    cartella, env = dati
+    comandi.salva_ultimo_update(cartella, 542)
+    monkeypatch.setattr("requests.post", PostFinto([messaggio(549, "/scarta 1")]))
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
+    err = capsys.readouterr().err
+    assert "::warning::Telegram: 6 aggiornamenti (da 543 a 548)" in err
+    assert [c["update_id"] for c in comandi.leggi_comandi(cartella)] == [549]
+    assert comandi.ultimo_update(cartella) == 549
+
+    # Anche in --prova.
+    comandi.salva_ultimo_update(cartella, 542)
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env), "--prova"]) == 0
+    assert "::warning::Telegram: 6 aggiornamenti" in capsys.readouterr().err
+
+
+def test_cli_comandi_update_id_ripartito_non_e_un_buco(dati, monkeypatch, capsys):
+    cartella, env = dati
+    comandi.salva_ultimo_update(cartella, 542)
+    # Telegram ripartito da un update_id più basso (finto: il client non filtra per offset).
+    post = PostFinto([messaggio(10, "/scarta 1")])
+
+    def senza_offset(url, *, json, timeout):
+        return post(url, json={k: v for k, v in json.items() if k != "offset"}, timeout=timeout)
+
+    monkeypatch.setattr("requests.post", senza_offset)
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
+    out, err = capsys.readouterr()
+    assert "::warning::" not in err
+    assert "non segue l'ultimo salvato" in out
+    assert [c["update_id"] for c in comandi.leggi_comandi(cartella)] == [10]
+
+
+def test_cli_comandi_update_riletti_senza_doppioni(dati, monkeypatch):
+    cartella, env = dati
+    post = PostFinto([messaggio(5, "/scarta 1"), pulsante(6, "stato:interessante:idealista:2")])
+    monkeypatch.setattr("requests.post", post)
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
+    # telegram.json rimasto indietro (commit parziale): gli stessi update tornano.
+    (cartella / comandi.FILE_STATO).unlink()
+    post.chiamate.clear()
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
+    assert [c["update_id"] for c in comandi.leggi_comandi(cartella)] == [5, 6]
+    assert comandi.ultimo_update(cartella) == 6
+    # Nessuna risposta ripetuta per i comandi già registrati.
+    assert [m for m, _ in post.chiamate] == ["getUpdates"]
+
+
+def test_cli_comandi_pulsante_vecchio_non_fallisce(dati, monkeypatch, capsys):
+    cartella, env = dati
+    post = PostFinto([pulsante(6, "stato:scartato:idealista:2")], fallisce={"answerCallbackQuery"})
+    monkeypatch.setattr("requests.post", post)
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
+    assert "::warning::" in capsys.readouterr().err
+    assert [c["stato"] for c in comandi.leggi_comandi(cartella)] == ["scartato"]
+    assert comandi.ultimo_update(cartella) == 6
 
 
 def test_cli_comandi_prova_non_scrive(dati, monkeypatch):

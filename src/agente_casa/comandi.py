@@ -79,6 +79,63 @@ class EsitoLettura:
     callback: list[tuple[str, str]] = field(default_factory=list)  # (id della query, testo)
     ignorati: int = 0
     ultimo_update_id: int | None = None
+    # Avvisi per GitHub Actions (``::warning::``) e righe informative, da stampare.
+    avvisi: list[str] = field(default_factory=list)
+    info: list[str] = field(default_factory=list)
+    # update_id di ogni risposta e di ogni callback, nello stesso ordine.
+    update_risposte: list[int] = field(default_factory=list)
+    update_callback: list[int] = field(default_factory=list)
+
+    def _risposta(self, update_id: int, testo: str) -> None:
+        self.risposte.append(testo)
+        self.update_risposte.append(update_id)
+
+    def _callback(self, update_id: int, id_query: str, testo: str) -> None:
+        self.callback.append((id_query, testo))
+        self.update_callback.append(update_id)
+
+    def da_rispondere(self, gia: set[int]) -> tuple[list[str], list[tuple[str, str]]]:
+        """Risposte e callback, senza quelle dei comandi già in ``comandi.jsonl``.
+
+        Un update riletto (il commit del giro prima si è perso, o ``telegram.json`` è rimasto
+        indietro) non deve far arrivare all'utente la stessa conferma due volte.
+        """
+        risposte = [
+            t for u, t in zip(self.update_risposte, self.risposte, strict=True) if u not in gia
+        ]
+        callback = [
+            c for u, c in zip(self.update_callback, self.callback, strict=True) if u not in gia
+        ]
+        return risposte, callback
+
+
+AVVISO_BUCO = (
+    "::warning::Telegram: {n} aggiornamenti (da {da} a {a}) letti da un altro programma con lo "
+    "stesso token del bot. Controlla che il token non sia usato altrove (un'altra copia del "
+    "repository, una prova locale) o rigeneralo da BotFather."
+)
+
+
+def controlla_continuita(
+    aggiornamenti: list[dict], ultimo: int | None
+) -> tuple[str | None, str | None]:
+    """Buco negli ``update_id`` tra l'ultimo salvato e il primo ricevuto: ``(avviso, info)``.
+
+    Si chiede a Telegram da ``ultimo + 1``: se il primo update è più avanti, quelli in mezzo li ha
+    letti (e confermati) qualcun altro con lo stesso token. Dopo una settimana senza aggiornamenti
+    Telegram può ripartire da un ``update_id`` casuale, anche più basso: non è un buco.
+    """
+    if ultimo is None or not aggiornamenti:
+        return None, None
+    primo = min(a["update_id"] for a in aggiornamenti)
+    if primo > ultimo + 1:
+        return AVVISO_BUCO.format(n=primo - ultimo - 1, da=ultimo + 1, a=primo - 1), None
+    if primo <= ultimo:
+        return None, (
+            f"Telegram: il primo update_id ({primo}) non segue l'ultimo salvato ({ultimo}); "
+            "succede dopo una settimana senza aggiornamenti."
+        )
+    return None, None
 
 
 # --- ID degli immobili --------------------------------------------------------------------------
@@ -133,10 +190,21 @@ def _date_pulsanti(ordinati: list[dict], ora: datetime) -> dict[int, datetime]:
 
 
 def interpreta(
-    aggiornamenti: list[dict], chat_id: str, ids: dict[str, str], ora: datetime | None = None
+    aggiornamenti: list[dict],
+    chat_id: str,
+    ids: dict[str, str],
+    ora: datetime | None = None,
+    ultimo: int | None = None,
 ) -> EsitoLettura:
-    """Trasforma gli aggiornamenti di ``getUpdates`` in comandi e risposte da mandare."""
+    """Trasforma gli aggiornamenti di ``getUpdates`` in comandi e risposte da mandare.
+
+    ``ultimo`` è l'ultimo ``update_id`` salvato (``ultimo_update``): serve a segnalare in
+    ``avvisi`` gli aggiornamenti letti da un altro programma.
+    """
     esito = EsitoLettura()
+    avviso, info = controlla_continuita(aggiornamenti, ultimo)
+    esito.avvisi.extend([avviso] if avviso else [])
+    esito.info.extend([info] if info else [])
     ordinati = sorted(aggiornamenti, key=lambda x: x["update_id"])
     date_pulsanti = _date_pulsanti(ordinati, ora or datetime.now(UTC))
     for a in ordinati:
@@ -160,9 +228,9 @@ def interpreta(
                         origine="pulsante",
                     )
                 )
-                esito.callback.append((q["id"], f"{immobile} → {parti[1]}"))
+                esito._callback(a["update_id"], q["id"], f"{immobile} → {parti[1]}")
             else:
-                esito.callback.append((q["id"], "Pulsante non riconosciuto"))
+                esito._callback(a["update_id"], q["id"], "Pulsante non riconosciuto")
             continue
 
         msg = a.get("message") or {}
@@ -174,34 +242,35 @@ def interpreta(
         testo = (msg.get("text") or "").strip()
         m = _RE_COMANDO.match(testo)
         if not m:
-            esito.risposte.append("Scrivi /aiuto per l'elenco dei comandi.")
+            esito._risposta(a["update_id"], "Scrivi /aiuto per l'elenco dei comandi.")
             continue
         nome, arg, resto = m.group(1).lower(), m.group(2), (m.group(3) or "").strip() or None
         if nome in ("aiuto", "help", "start"):
-            esito.risposte.append(AIUTO)
+            esito._risposta(a["update_id"], AIUTO)
             continue
         if nome not in COMANDI_STATO and nome != "nota":
-            esito.risposte.append(f"Comando /{nome} sconosciuto. " + "Scrivi /aiuto.")
+            esito._risposta(a["update_id"], f"Comando /{nome} sconosciuto. " + "Scrivi /aiuto.")
             continue
         immobile = risolvi(arg, ids)
         if immobile is None:
-            esito.risposte.append(
-                f"❓ Immobile {arg or '(manca l’id)'} non trovato: /{nome} ignorato."
+            esito._risposta(
+                a["update_id"],
+                f"❓ Immobile {arg or '(manca l’id)'} non trovato: /{nome} ignorato.",
             )
             continue
         quando = _data(msg.get("date"))
         if nome == "nota":
             if not resto:
-                esito.risposte.append("Scrivi il testo dopo l'id: /nota <id> <testo>.")
+                esito._risposta(a["update_id"], "Scrivi il testo dopo l'id: /nota <id> <testo>.")
                 continue
             esito.comandi.append(Comando(a["update_id"], quando, "nota", immobile, nota=resto))
-            esito.risposte.append(f"📝 Nota su {immobile} registrata.")
+            esito._risposta(a["update_id"], f"📝 Nota su {immobile} registrata.")
         else:
             stato = COMANDI_STATO[nome]
             esito.comandi.append(
                 Comando(a["update_id"], quando, "stato", immobile, stato=stato, nota=resto)
             )
-            esito.risposte.append(f"✅ {immobile} → {stato}")
+            esito._risposta(a["update_id"], f"✅ {immobile} → {stato}")
     return esito
 
 

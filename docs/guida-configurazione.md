@@ -315,6 +315,9 @@ bozze per le agenzie le mandi tu.
    ```
    Trova la tua chat, la salva nel `.env` e ti manda un messaggio di prova.
 3. Aggiungi `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` ai segreti della copia privata.
+   Il token del bot va usato da **un solo repository**: chi legge i comandi per primo li toglie
+   agli altri. Non usarlo in un'altra copia e non lanciare `agente-casa comandi` in locale con lo
+   stesso token (`telegram-prova` invece non toglie nulla).
 4. Facoltativo: per l'icona del bot scrivi `/setuserpic` a **@BotFather**, scegli il bot e manda
    [`docs/img/logo-telegram.png`](img/logo-telegram.png) come foto.
 
@@ -363,6 +366,7 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
 |---------|-------------------|
 | "Errore 403: access_denied" al consenso Google | l'account dedicato non è tra gli utenti di prova (passo 4.3) |
 | Il workflow fallisce con "refresh token scaduto o revocato" | app OAuth ancora in "Testing" (scade dopo 7 giorni) o permesso revocato: pubblica l'app (4.5), rifai `gmail-token` e aggiorna il segreto `GOOGLE_REFRESH_TOKEN` |
+| Nel riepilogo di `sync.yml` c'è "Telegram: N aggiornamenti (da X a Y) letti da un altro programma" | lo stesso token del bot è usato altrove (un'altra copia, una prova locale di `agente-casa comandi`): quei comandi sono persi, ridalli. Togli il token dall'altro posto o rigeneralo da @BotFather e aggiorna il segreto `TELEGRAM_BOT_TOKEN` |
 | I giri di `sync` partono in ritardo o ne manca qualcuno | il cron di GitHub non è puntuale: usa cron-job.org (passo 6) |
 | I report ci sono ma su Telegram non arriva il riassunto, o le stesse novità tornano a ogni giro | la routine scrive su un branch non unito: unisci le pull request aperte e aggiungi "e fai push su `main`" al prompt (passo 7). Se il push viene rifiutato, controlla le protezioni di `main` su GitHub e i permessi dell'app di Claude |
 | `punteggio` dice "soglie irraggiungibili" o "nessun immobile arriva a" | le soglie sono troppo alte per i dati delle email: tarale (passo 6) |

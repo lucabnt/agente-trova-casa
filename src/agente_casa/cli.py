@@ -428,25 +428,46 @@ def _comandi(args: argparse.Namespace) -> int:
     dati = Path(args.dati)
     client = telegram.ClientTelegram(conf["TELEGRAM_BOT_TOKEN"])
     try:
-        aggiornamenti = client.aggiornamenti(comandi.ultimo_update(dati))
-        esito = comandi.interpreta(aggiornamenti, conf["TELEGRAM_CHAT_ID"], comandi.indice_id(dati))
-        if args.prova:
-            for c in esito.comandi:
-                print(json.dumps(c.riga(), ensure_ascii=False))
-            print(f"Prova: {len(esito.comandi)} comandi, nulla registrato né confermato.")
-            return 0
-        # Prima si registra, poi si conferma a Telegram: un comando non va mai perso.
-        comandi.registra(dati, esito.comandi)
-        if esito.ultimo_update_id is not None:
-            comandi.salva_ultimo_update(dati, esito.ultimo_update_id)
-            client.aggiornamenti(esito.ultimo_update_id)  # segna come letti
-        for id_query, testo in esito.callback:
-            client.rispondi_pulsante(id_query, testo)
-        if esito.risposte:
-            client.invia(conf["TELEGRAM_CHAT_ID"], "\n".join(esito.risposte), silenzioso=True)
+        ultimo = comandi.ultimo_update(dati)
+        # offset = ultimo + 1 conferma a Telegram gli update del giro precedente: ultimo viene da
+        # data/telegram.json, quindi dal commit, e si conferma solo ciò che è nel repository.
+        aggiornamenti = client.aggiornamenti(ultimo)
+        esito = comandi.interpreta(
+            aggiornamenti, conf["TELEGRAM_CHAT_ID"], comandi.indice_id(dati), ultimo=ultimo
+        )
     except telegram.ErroreTelegram as e:
         print(f"errore: {e}", file=sys.stderr)
         return 1
+    for riga in esito.info:
+        print(riga)
+    for avviso in esito.avvisi:  # un buco non ferma il giro: si registra quello che c'è
+        print(avviso, file=sys.stderr)
+    if args.prova:
+        for c in esito.comandi:
+            print(json.dumps(c.riga(), ensure_ascii=False))
+        print(f"Prova: {len(esito.comandi)} comandi, nulla registrato né confermato.")
+        return 0
+    # Si registra e basta: nessuna conferma esplicita a Telegram. La conferma è la getUpdates del
+    # giro successivo, con l'ultimo update_id del commit; se il commit si perde, gli stessi update
+    # tornano e si registrano di nuovo (registra non duplica gli update_id).
+    gia = {c["update_id"] for c in comandi.leggi_comandi(dati)}
+    comandi.registra(dati, esito.comandi)
+    if esito.ultimo_update_id is not None:
+        comandi.salva_ultimo_update(dati, esito.ultimo_update_id)
+    # Le risposte vengono dopo il salvataggio e non sono essenziali: un errore è un avviso.
+    risposte, callback = esito.da_rispondere(gia)
+    for id_query, testo in callback:
+        if not client.rispondi_pulsante(id_query, testo):
+            print(
+                "::warning::Telegram: conferma di un pulsante rifiutata (troppo vecchia?); "
+                "il comando è registrato.",
+                file=sys.stderr,
+            )
+    if risposte:
+        try:
+            client.invia(conf["TELEGRAM_CHAT_ID"], "\n".join(risposte), silenzioso=True)
+        except telegram.ErroreTelegram as e:
+            print(f"::warning::{e}; i comandi sono registrati.", file=sys.stderr)
     print(f"Comandi registrati: {len(esito.comandi)}; ignorati da altre chat: {esito.ignorati}")
     return 0
 
