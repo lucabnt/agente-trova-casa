@@ -214,3 +214,25 @@ def test_pochi_euro_di_differenza_su_un_asta_non_sono_un_nuovo_tentativo():
     )
     assert [e.tipo for e in s.nuovi_eventi] == [Evento.NUOVO, Evento.NUOVA_INSERZIONE]
     assert [p.prezzo for p in s.immobili["idealista:1"].storico_prezzi] == [77_250, 77_240, 77_250]
+
+
+def test_email_con_errore_si_riprova_e_si_recupera():
+    """Un'email non letta non conta come elaborata: col parser corretto si recupera."""
+    _, msg = email()
+    fallita = Esito("prova", Portale.CASAIT, None, [], "tipo di email non riconosciuto")
+    con = Consolidatore(StatoDati())
+    assert con.elabora(fallita, msg)
+    assert tipi(con.stato) == [(Evento.ERRORE, None)]
+    assert con.stato.email_errori and not con.stato.email_elaborate
+
+    # Giro dopo, parser ancora fermo: nessun nuovo evento.
+    assert not con.elabora(fallita, msg)
+    assert len(con.stato.nuovi_eventi) == 1
+
+    # Parser corretto: gli annunci entrano e l'email passa tra le elaborate.
+    letta = Esito("prova", Portale.CASAIT, None, [annuncio("casait:1")], None)
+    assert con.elabora(letta, msg)
+    assert tipi(con.stato)[-1] == (Evento.NUOVO, "casait:1")
+    assert not con.stato.email_errori and con.stato.email_elaborate
+    assert con.stato.conteggi["email recuperate"] == 1
+    assert not con.elabora(letta, msg)

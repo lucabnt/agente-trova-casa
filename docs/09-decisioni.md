@@ -64,7 +64,8 @@ Rispetto al disegno iniziale: il ricalcolo dopo una modifica dei criteri è nel 
 non esiste come workflow e lo fa la routine settimanale (`routine/settimanale.md`), con
 `agente-casa copertura` per la copertura dei campi. `sync.yml` per ora **non applica etichette** in
 Gmail: le email già elaborate si riconoscono dall'impronta del Message-ID in
-`data/email_elaborate.txt`.
+`data/email_elaborate.txt`. Un'email che il parser non legge (errore e nessun annuncio) va invece in
+`data/email_errori.txt` e si riprova a ogni giro, finché è tra le email degli ultimi 7 giorni.
 
 **Perché:** costo zero, tutto versionato, un solo posto da guardare, e gli agenti (Claude Code, Claude Project con connettore GitHub) leggono il repository direttamente.
 
@@ -98,6 +99,7 @@ Gmail: le email già elaborate si riconoscono dall'impronta del Message-ID in
 | `data/storico_prezzi.csv` | workflow | solo aggiunte |
 | `data/eventi/AAAA-MM/AAAA-MM-GG.jsonl` | workflow | `nuovo`, `nuova_inserzione`, `ribasso`, `variazione_prezzo`, `nuovo_tentativo`, `non_online`, `riattivato`, `nuove_foto`, `errore` (giorno in UTC) |
 | `data/email_elaborate.txt` | workflow | impronte delle email già elaborate: rielaborare non cambia nulla |
+| `data/email_errori.txt` | workflow | impronte delle email che il parser non ha letto: si riprovano a ogni giro e passano tra le elaborate quando il parser le legge |
 | `data/punteggi.json` | workflow | punteggio a regole (D13) |
 | `data/notifiche.jsonl`, `data/comandi.jsonl`, `data/telegram.json` | workflow | registro delle notifiche, comandi da Telegram e ultimo `update_id` letto (D14, D15) |
 | `dossier/<id>.md`, `bozze/<id>.md`, `report/` | agente | Markdown |
@@ -141,7 +143,7 @@ L'account dedicato riceve gli avvisi e basta: **non si usa per contattare le age
 1. Un parser per portale, basato sui marcatori stabili del template (vedi [doc 10](10-formato-email-avvisi.md)).
 2. Normalizzatori comuni per i formati italiani (prezzi, m², locali, piano), con test unitari.
 3. Test "golden": ogni esempio ripulito in `tests/fixtures/<portale>/` ha il suo `*.expected.json`. La CI blocca qualsiasi modifica che rompe un portale.
-4. Niente LLM nei workflow. Un'email che il parser non gestisce diventa un evento `errore` in `data/eventi/`, con portale e motivo; la routine lo segnala nel riepilogo e può proporre la correzione con una PR e un nuovo esempio di test. L'etichetta `casa/errore` in Gmail è prevista ma non ancora applicata.
+4. Niente LLM nei workflow. Un'email che il parser non gestisce diventa un evento `errore` in `data/eventi/`, con portale e motivo; l'email non conta come elaborata (resta in `data/email_errori.txt`) e si riprova a ogni giro senza un nuovo evento, così la correzione del parser la recupera se arriva entro 7 giorni dall'email, e dopo serve un avvio manuale di `sync.yml` con "rileggi tutte le email"; la routine lo segnala nel riepilogo e può proporre la correzione con una PR e un nuovo esempio di test. L'etichetta `casa/errore` in Gmail è prevista ma non ancora applicata.
 5. Sorveglianza: il report settimanale mostra la copertura di ogni campo per portale, per scoprire i cambi di formato che non fanno fallire il parser. Idealista l'ha già fatto, a giugno 2026.
 
 ## D8. Arricchimento dalla pagina dell'annuncio

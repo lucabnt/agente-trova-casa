@@ -3,6 +3,10 @@
 Tutto è deterministico: stesse email nello stesso ordine danno sempre gli stessi dati. Un'email già
 elaborata (riconosciuta dall'impronta del Message-ID) viene saltata, quindi rielaborare un archivio
 non crea doppioni.
+
+Un'email che il parser non ha saputo leggere (errore e nessun annuncio) non conta come elaborata:
+resta in ``email_errori`` e si riprova a ogni giro, così un parser corretto dopo la recupera.
+L'evento ``errore`` si registra una volta sola.
 """
 
 from __future__ import annotations
@@ -52,6 +56,7 @@ class StatoDati:
 
     immobili: dict[str, Immobile] = field(default_factory=dict)
     email_elaborate: set[str] = field(default_factory=set)
+    email_errori: set[str] = field(default_factory=set)
     ultimo_avviso: dict[str, datetime] = field(default_factory=dict)
     nuovi_punti: list[tuple[str, PuntoPrezzo]] = field(default_factory=list)
     nuovi_eventi: list[EventoRegistrato] = field(default_factory=list)
@@ -75,7 +80,19 @@ class Consolidatore:
         if chiave in s.email_elaborate:
             s.conteggi["email già elaborate"] += 1
             return False
-        s.email_elaborate.add(chiave)
+        fallita = bool(esito.errore) and not esito.annunci
+        if fallita and chiave in s.email_errori:
+            # Errore già registrato: si riprova al prossimo giro, senza un nuovo evento.
+            s.conteggi["email già elaborate"] += 1
+            s.conteggi["email con errore da riprovare"] += 1
+            return False
+        if fallita:
+            s.email_errori.add(chiave)
+        else:
+            if chiave in s.email_errori:
+                s.email_errori.discard(chiave)
+                s.conteggi["email recuperate"] += 1
+            s.email_elaborate.add(chiave)
         s.conteggi["email"] += 1
         data = data_ricezione(msg)
         # Un'email di servizio non dice che gli avvisi della fonte arrivano ancora.

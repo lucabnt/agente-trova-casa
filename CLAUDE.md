@@ -52,7 +52,8 @@ Ci sono due ruoli, con regole diverse:
   dei dati personali e scelta di un campione che copre tutti i casi.
 - `src/agente_casa/copertura.py`: report di copertura dei campi per portale (D7 punto 5).
 - `src/agente_casa/doppioni.py`, `consolida.py`, `archivio.py`: da annunci a immobili in `data/`
-  (regole sui doppioni, storico prezzi, eventi, indice). Rielaborare le stesse email non cambia nulla.
+  (regole sui doppioni, storico prezzi, eventi, indice). Rielaborare le stesse email non cambia nulla;
+  le email che il parser non ha letto si riprovano (`data/email_errori.txt`).
 - `tests/fixtures/<portale>/*.eml` + `*.expected.json`: golden test.
 - `src/agente_casa/telegram.py`: notifiche facoltative (D14), con registro in
   `data/notifiche.jsonl`; `notify.yml` manda i riassunti di dossier e report.

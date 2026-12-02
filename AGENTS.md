@@ -32,6 +32,7 @@ Per lavorare sul codice (parser, consolidamento) valgono invece le regole di svi
 | `decisioni.yaml` | stato e note dell'utente su ogni immobile |
 | `data/comandi.jsonl` | comandi dati da Telegram, da riportare in `decisioni.yaml` (vedi sotto) |
 | `data/notifiche.jsonl` | immobili già notificati su Telegram, con il prezzo |
+| `data/email_errori.txt` | email che il parser non ha letto e che il workflow riprova: se non è vuoto, dillo nel report con l'evento `errore` corrispondente |
 | `dossier/`, `report/` | quello che hai già scritto: rileggilo prima di ripeterti |
 
 **Schede degli immobili.** L'ID canonico è `<portale>:<id_annuncio>`, e nel nome del file il `:`
@@ -66,7 +67,8 @@ diventa `_`. Ogni campo ha questa forma:
 
 **Eventi:** `nuovo`, `nuova_inserzione` (stesso immobile su un altro portale o con un'altra
 agenzia), `ribasso`, `variazione_prezzo`, `nuovo_tentativo` (asta ripubblicata con base più
-bassa), `non_online`, `riattivato`, `nuove_foto`, `errore` (email che il parser non ha gestito).
+bassa), `non_online`, `riattivato`, `nuove_foto`, `errore` (email che il parser non ha gestito,
+registrato una volta sola anche se l'email si riprova).
 
 ## Cosa puoi scrivere
 

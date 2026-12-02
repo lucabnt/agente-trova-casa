@@ -75,3 +75,13 @@ def test_ricarica(tmp_path):
     assert stato.immobili and stato.email_elaborate and stato.ultimo_avviso
     vuoto = StatoDati()
     assert carica(tmp_path / "non-esiste").immobili == vuoto.immobili
+
+
+def test_email_con_errore_salvate_a_parte(tmp_path):
+    stato = StatoDati(email_errori={"abc123"})
+    salva(tmp_path, stato)
+    assert (tmp_path / "email_errori.txt").read_text(encoding="utf-8") == "abc123\n"
+    assert carica(tmp_path).email_errori == {"abc123"}
+    # Recuperata: il file resta, vuoto, così il recupero si vede nel commit.
+    salva(tmp_path, StatoDati())
+    assert (tmp_path / "email_errori.txt").read_text(encoding="utf-8") == ""

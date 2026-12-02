@@ -4,7 +4,8 @@
 - ``indice.json``: immobili con almeno un'inserzione online e stato delle fonti;
 - ``storico_prezzi.csv``: solo aggiunte;
 - ``eventi/AAAA-MM/AAAA-MM-GG.jsonl``: solo aggiunte, giorno in UTC;
-- ``email_elaborate.txt``: impronte delle email già elaborate, per la ripetibilità.
+- ``email_elaborate.txt``: impronte delle email già elaborate, per la ripetibilità;
+- ``email_errori.txt``: impronte delle email che il parser non ha letto, da riprovare.
 
 La scrittura è deterministica: file JSON ordinati e con a capo LF, ``generato_il`` uguale alla data
 dell'ultima email e non all'ora di esecuzione. Rielaborare le stesse email non cambia nessun file.
@@ -48,6 +49,9 @@ def carica(cartella: Path) -> StatoDati:
     elaborate = cartella / "email_elaborate.txt"
     if elaborate.exists():
         stato.email_elaborate = set(elaborate.read_text(encoding="utf-8").split())
+    errori = cartella / "email_errori.txt"
+    if errori.exists():
+        stato.email_errori = set(errori.read_text(encoding="utf-8").split())
     indice = cartella / "indice.json"
     if indice.exists():
         fonti = json.loads(indice.read_text(encoding="utf-8")).get("fonti", {})
@@ -113,6 +117,9 @@ def salva(cartella: Path, stato: StatoDati) -> dict[str, int]:
 
     elaborate = "".join(f"{k}\n" for k in sorted(stato.email_elaborate))
     scrivi_se_diverso(cartella / "email_elaborate.txt", elaborate)
+    errori = cartella / "email_errori.txt"
+    if stato.email_errori or errori.exists():
+        scrivi_se_diverso(errori, "".join(f"{k}\n" for k in sorted(stato.email_errori)))
 
     attivi = [imm for imm in stato.immobili.values() if any(i.online for i in imm.inserzioni)]
     attivi.sort(key=lambda imm: (imm.ultima_vista, imm.id), reverse=True)
