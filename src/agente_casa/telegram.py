@@ -46,9 +46,13 @@ class Post(Protocol):
 
 
 def configurazione(percorso_env: Path) -> dict[str, str] | None:
-    """Token e chat: le variabili d'ambiente prevalgono sul ``.env``. ``None`` se manca il token."""
+    """Token e chat: le variabili d'ambiente prevalgono sul ``.env``. ``None`` se manca il token.
+
+    Gli spazi e gli a-capo ai bordi si tolgono: un segreto di GitHub incollato con l'a-capo finale
+    funziona per inviare (Telegram lo accetta) ma non corrisponde alla chat dei pulsanti premuti.
+    """
     da_file = leggi_env(percorso_env)
-    conf = {k: os.environ.get(k) or da_file.get(k, "") for k in VARIABILI}
+    conf = {k: (os.environ.get(k) or da_file.get(k, "")).strip() for k in VARIABILI}
     return conf if conf["TELEGRAM_BOT_TOKEN"] else None
 
 

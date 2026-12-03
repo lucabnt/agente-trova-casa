@@ -344,3 +344,31 @@ def test_sync_legge_i_comandi_prima_delle_notifiche():
     assert nomi.index("Comandi da Telegram (facoltativi)") < nomi.index(
         "Notifiche Telegram (facoltative)"
     )
+
+
+@pytest.mark.parametrize("chat", [f"{CHAT}\n", f"{CHAT}\r\n", f" {CHAT} "])
+def test_chat_id_con_a_capo_registra_i_pulsanti(chat):
+    # Un segreto di GitHub incollato con l'a-capo: Telegram invia lo stesso, i pulsanti non
+    # devono finire tra gli "ignorati da altre chat".
+    esito = comandi.interpreta([pulsante(1, "stato:scartato:idealista:1")], chat, IDS)
+    assert esito.ignorati == 0 and len(esito.comandi) == 1
+
+
+def test_cli_comandi_segreto_con_a_capo(dati, monkeypatch, capsys):
+    cartella, env = dati
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "1:x\n")
+    monkeypatch.setenv("TELEGRAM_CHAT_ID", f"{CHAT}\n")
+    post = PostFinto([pulsante(6, "stato:scartato:idealista:2")])
+    monkeypatch.setattr("requests.post", post)
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
+    assert comandi.leggi_comandi(cartella)[0]["stato"] == "scartato"
+    assert telegram.configurazione(env)["TELEGRAM_CHAT_ID"] == CHAT
+
+
+def test_cli_comandi_altre_chat_avvisa(dati, monkeypatch, capsys):
+    cartella, env = dati
+    post = PostFinto([pulsante(6, "stato:scartato:idealista:2", chat="99")])
+    monkeypatch.setattr("requests.post", post)
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
+    assert "::warning::Telegram: 1 messaggi o pulsanti ignorati" in capsys.readouterr().err
+    assert comandi.leggi_comandi(cartella) == []

@@ -115,6 +115,12 @@ AVVISO_BUCO = (
     "repository, una prova locale) o rigeneralo da BotFather."
 )
 
+AVVISO_ALTRE_CHAT = (
+    "::warning::Telegram: {n} messaggi o pulsanti ignorati perché arrivano da una chat diversa da "
+    "TELEGRAM_CHAT_ID. Se sono tuoi, controlla il segreto TELEGRAM_CHAT_ID (agente-casa "
+    "telegram-prova mostra l'id della tua chat)."
+)
+
 
 def controlla_continuita(
     aggiornamenti: list[dict], ultimo: int | None
@@ -202,6 +208,7 @@ def interpreta(
     ``avvisi`` gli aggiornamenti letti da un altro programma.
     """
     esito = EsitoLettura()
+    chat_id = str(chat_id).strip()
     avviso, info = controlla_continuita(aggiornamenti, ultimo)
     esito.avvisi.extend([avviso] if avviso else [])
     esito.info.extend([info] if info else [])
@@ -271,6 +278,8 @@ def interpreta(
                 Comando(a["update_id"], quando, "stato", immobile, stato=stato, nota=resto)
             )
             esito._risposta(a["update_id"], f"✅ {immobile} → {stato}")
+    if esito.ignorati:
+        esito.avvisi.append(AVVISO_ALTRE_CHAT.format(n=esito.ignorati))
     return esito
 
 
