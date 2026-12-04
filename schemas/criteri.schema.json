@@ -537,25 +537,53 @@
       "description": "Soglie sul punteggio (0-100): usate dal riepilogo, dall'agente e dalle notifiche.",
       "properties": {
         "riepilogo": {
-          "default": 60,
+          "default": 30,
           "maximum": 100,
           "minimum": 0,
           "title": "Riepilogo",
           "type": "integer"
         },
         "indagine": {
-          "default": 70,
+          "default": 40,
           "maximum": 100,
           "minimum": 0,
           "title": "Indagine",
           "type": "integer"
         },
         "notifica": {
-          "default": 85,
+          "default": 40,
           "maximum": 100,
           "minimum": 0,
           "title": "Notifica",
           "type": "integer"
+        },
+        "verde": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verde"
+        },
+        "giallo": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Giallo"
         }
       },
       "title": "Soglie",

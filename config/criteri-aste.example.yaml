@@ -51,7 +51,9 @@ punteggio:
 soglie:
   riepilogo: 55
   indagine: 65
-  notifica: 80
+  notifica: 75
+  verde: 85      # pallini degli avvisi di Telegram, come in criteri.yaml
+  giallo: 80
 
 # Domande per l'agente, dalla lettura della perizia con citazione della pagina.
 morbidi:

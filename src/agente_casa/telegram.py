@@ -11,6 +11,9 @@ chat configurata, cioè all'utente: mai ad agenzie o ad altre persone (regola 4)
   arriva un solo messaggio di riepilogo.
 - Silenzio notturno da ``notifiche.silenzio_notturno`` di ``criteri.yaml``: i messaggi arrivano
   senza suono.
+- Categorie riconoscibili dalla prima riga: icona, etichetta e un hashtag (``#avviso``,
+  ``#dossier``, ``#report``, ``#sistema``) che in Telegram filtra la chat con un tocco. Suonano
+  solo avvisi e dossier; report e messaggi di servizio arrivano in silenzio.
 """
 
 from __future__ import annotations
@@ -32,6 +35,9 @@ VARIABILI = ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
 FUSO = ZoneInfo("Europe/Rome")
 MASSIMO_PER_GIRO = 10
 FILE_REGISTRO = "notifiche.jsonl"
+
+# Hashtag delle categorie: toccandone uno, Telegram mostra solo i messaggi di quella categoria.
+AVVISO, DOSSIER, REPORT, SISTEMA = "#avviso", "#dossier", "#report", "#sistema"
 
 
 class ErroreTelegram(Exception):
@@ -231,6 +237,7 @@ class Messaggio:
     testo: str
     pulsanti: list[tuple[str, str]]
     azioni: list[tuple[str, str]] = field(default_factory=list)
+    silenzioso: bool = False
 
 
 def pulsanti_annunci(immobile: dict | None) -> list[tuple[str, str]]:
@@ -259,22 +266,47 @@ def azioni_stato(id_immobile: str) -> list[tuple[str, str]]:
     ]
 
 
+def pallino(punteggio: int, pallini: dict | None) -> str:
+    """🟢 / 🟡 / ⚪ secondo le soglie ``verde`` e ``giallo`` dei criteri; senza soglie, niente."""
+    if not pallini:
+        return ""
+    if punteggio >= pallini["verde"]:
+        return "🟢 "
+    return "🟡 " if punteggio >= pallini["giallo"] else "⚪ "
+
+
+def intestazione_avviso(riga: dict, immobile: dict | None, pallini: dict | None = None) -> str:
+    """Prima riga di un avviso, l'unica che si legge nell'anteprima del telefono: tipo
+    (🏠 nuovo, 📉 ribasso, 🔁 nuovo prezzo, ⚖️ asta), pallino e punteggio, hashtag."""
+    precedente = (immobile or {}).get("prezzo_precedente", {}).get("valore")
+    prezzo = riga.get("prezzo")
+    ribasso = bool(precedente and prezzo and precedente > prezzo)
+    if riga.get("categoria") == "asta":
+        tipo = "⚖️ <b>Asta</b>" + (f" · ribasso da {_euro(precedente)}" if ribasso else "")
+    elif ribasso:
+        tipo = f"📉 <b>Ribasso</b> da {_euro(precedente)}"
+    elif precedente and prezzo and precedente != prezzo:
+        tipo = f"🔁 <b>Nuovo prezzo</b>, era {_euro(precedente)}"
+    else:
+        tipo = "🏠 <b>Nuovo</b>"
+    punti = f"{pallino(riga['punteggio'], pallini)}<b>{riga['punteggio']}/100</b>"
+    return f"{tipo} · {punti} {AVVISO}"
+
+
 def messaggio(
-    riga: dict, immobile: dict | None, link_email: dict[str, str] | None = None
+    riga: dict,
+    immobile: dict | None,
+    link_email: dict[str, str] | None = None,
+    pallini: dict | None = None,
 ) -> Messaggio:
-    """Testo HTML di un immobile: punteggio, dati principali, motivi e link all'annuncio."""
+    """Testo HTML di un immobile: intestazione, dati principali, motivi e link all'annuncio."""
     e = html.escape
     titolo = riga.get("titolo") or riga["id"]
-    righe = [f"<b>{riga['punteggio']}/100</b> · {e(titolo)}"]
+    righe = [intestazione_avviso(riga, immobile, pallini), e(titolo)]
     dati = [e(riga.get("comune") or "?"), _euro(riga.get("prezzo"))]
     if riga.get("mq"):
         dati.append(f"{riga['mq']} m²")
     righe.append(" · ".join(dati))
-    precedente = (immobile or {}).get("prezzo_precedente", {}).get("valore")
-    if precedente and riga.get("prezzo") and precedente > riga["prezzo"]:
-        righe.append(f"📉 ribasso da {_euro(precedente)}")
-    if riga.get("categoria") == "asta":
-        righe.append("⚖️ asta")
     # Solo i motivi che hanno dato punti: quelli a zero non dicono perché l'immobile è interessante.
     utili = [m for m in riga.get("motivi", []) if "(+0/" not in m]
     righe.extend(f"• {e(m)}" for m in utili[:3])
@@ -290,14 +322,17 @@ def messaggio(
 
 def riepilogo_primo_giro(n: int) -> str:
     return (
-        "🏠 <b>Notifiche attive.</b>\n"
+        f"⚙️ <b>Notifiche attive</b> {SISTEMA}\n"
         f"{n} immobili sono già sopra la soglia di notifica: non te li mando uno per uno, "
         "li trovi in <code>data/punteggi.json</code>. Da ora ricevi solo le novità."
     )
 
 
 def oltre_il_massimo(n: int) -> str:
-    return f"…e altri {n} immobili sopra soglia in questo giro: li trovi in data/punteggi.json."
+    return (
+        f"⚙️ <b>Altri {n} immobili</b> sopra soglia in questo giro {SISTEMA}\n"
+        "Li trovi in <code>data/punteggi.json</code>."
+    )
 
 
 # --- giro di notifica ---------------------------------------------------------------------------
@@ -336,12 +371,13 @@ def notifica(
     primo = registro is None
     candidati = scegli(punteggi, registro or set(), esclusi)
     silenzioso = in_silenzio(ora, silenzio_notturno)
+    pallini = {cat: c.get("pallini") for cat, c in punteggi.get("criteri", {}).items()}
     esito = EsitoNotifiche(inviate=[], registrate_senza_invio=[], primo_giro=primo)
     prova = invia is None
 
     if primo:
         if not prova:
-            invia(riepilogo_primo_giro(len(candidati)), [], silenzioso, [])
+            invia(riepilogo_primo_giro(len(candidati)), [], True, [])
             registra(dati, candidati, ora, inviata=False)
             (dati / FILE_REGISTRO).touch()
         esito.registrate_senza_invio = [r["id"] for r in candidati]
@@ -350,7 +386,7 @@ def notifica(
     da_inviare, resto = candidati[:MASSIMO_PER_GIRO], candidati[MASSIMO_PER_GIRO:]
     for riga in da_inviare:
         immobile = _immobile(dati, riga["id"])
-        m = messaggio(riga, immobile, link_email)
+        m = messaggio(riga, immobile, link_email, pallini.get(riga.get("categoria", "")))
         personali = set((link_email or {}).values())
         if prova:
             azioni = " ".join(f"[{t}]" for t, _ in m.azioni)
@@ -372,7 +408,7 @@ def notifica(
         esito.inviate.append(riga["id"])
     if resto:
         if not prova:
-            invia(oltre_il_massimo(len(resto)), [], silenzioso, [])
+            invia(oltre_il_massimo(len(resto)), [], True, [])
             registra(dati, resto, ora, inviata=False)
         esito.registrate_senza_invio = [r["id"] for r in resto]
     return esito
@@ -388,11 +424,12 @@ def messaggio_file(
     massimo: int = 900,
     dati: Path | None = None,
 ) -> Messaggio:
-    """Avviso per un dossier o un report appena scritto dall'agente.
+    """Messaggio per un dossier o un report appena scritto dall'agente.
 
     Il titolo è la prima intestazione; il riassunto è l'ultima sezione "In breve" (di qualsiasi
     livello: un report con più giri al giorno ne ha una per giro), altrimenti l'inizio del file.
-    Con ``dati``, un dossier ha anche 👍 / 👎 e i link alle inserzioni del suo immobile.
+    Con ``dati``, un dossier ha anche 👍 / 👎 e i link alle inserzioni del suo immobile. Un report
+    arriva in silenzio: si legge con calma, non chiede di fare qualcosa subito.
     """
     righe = testo.splitlines()
     titolo = next((r.lstrip("# ").strip() for r in righe if r.startswith("#")), relativo)
@@ -415,19 +452,25 @@ def messaggio_file(
     riassunto = "\n".join(corpo).strip()
     if len(riassunto) > massimo:
         riassunto = riassunto[:massimo].rsplit(" ", 1)[0] + " …"
-    icona = "📄" if relativo.startswith("dossier/") else "🗒️"
+    dossier = relativo.startswith("dossier/")
+    if dossier:
+        tipo, categoria = "📄 <b>Dossier</b>", DOSSIER
+    elif Path(relativo).name.startswith("settimana-"):
+        tipo, categoria = "📅 <b>Report settimanale</b>", REPORT
+    else:
+        tipo, categoria = "📊 <b>Report</b>", REPORT
     titolo_html = _in_linea(re.sub(r"[*_`]", "", titolo))
-    testo_html = f"{icona} <b>{titolo_html}</b>\n{markdown_in_html(riassunto)}"
+    testo_html = f"{tipo} · {titolo_html} {categoria}\n{markdown_in_html(riassunto)}"
     pulsanti: list[tuple[str, str]] = []
     azioni: list[tuple[str, str]] = []
-    if dati is not None and relativo.startswith("dossier/"):
+    if dati is not None and dossier:
         immobile = _immobile(dati, Path(relativo).stem)
         pulsanti = pulsanti_annunci(immobile)
         if immobile:
             azioni = azioni_stato(immobile["id"])
     if link:
         pulsanti.append(("Apri su GitHub", link))
-    return Messaggio(testo_html, pulsanti, azioni)
+    return Messaggio(testo_html, pulsanti, azioni, silenzioso=not dossier)
 
 
 _CODICE = re.compile(r"`([^`\n]+)`")

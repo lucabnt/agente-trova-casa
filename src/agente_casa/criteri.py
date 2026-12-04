@@ -185,9 +185,26 @@ class Soglie(BaseModel):
 
     model_config = _BASE
 
-    riepilogo: int = Field(default=60, ge=0, le=100)
-    indagine: int = Field(default=70, ge=0, le=100)
-    notifica: int = Field(default=85, ge=0, le=100)
+    riepilogo: int = Field(default=30, ge=0, le=100)
+    indagine: int = Field(default=40, ge=0, le=100)
+    notifica: int = Field(default=40, ge=0, le=100)
+    # Pallino davanti al punteggio negli avvisi di Telegram: 🟢 da ``verde``, 🟡 da ``giallo``,
+    # ⚪ sotto. Senza valore valgono la soglia di notifica più 10 e più 5.
+    verde: int | None = Field(default=None, ge=0, le=100)
+    giallo: int | None = Field(default=None, ge=0, le=100)
+
+    @model_validator(mode="after")
+    def _pallini_in_ordine(self) -> Soglie:
+        verde, giallo = self.pallini()
+        if giallo > verde:
+            raise ValueError(f"soglie: giallo ({giallo}) supera verde ({verde})")
+        return self
+
+    def pallini(self) -> tuple[int, int]:
+        """Soglie effettive (verde, giallo) dei pallini."""
+        verde = self.verde if self.verde is not None else min(self.notifica + 10, 100)
+        giallo = self.giallo if self.giallo is not None else min(self.notifica + 5, verde)
+        return verde, giallo
 
 
 class Morbido(BaseModel):

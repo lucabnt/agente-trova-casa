@@ -351,7 +351,10 @@ def _telegram_prova(args: argparse.Namespace) -> int:
             chat_id = str(chat[0]["id"])
             scrivi_env(env, {"TELEGRAM_CHAT_ID": chat_id})
             print(f"Chat trovata e salvata in {env}: TELEGRAM_CHAT_ID={chat_id}")
-        client.invia(chat_id, "🏠 <b>Agente Casa</b>: prova riuscita, le notifiche arrivano qui.")
+        client.invia(
+            chat_id,
+            f"⚙️ <b>Agente Casa</b>: prova riuscita, le notifiche arrivano qui. {telegram.SISTEMA}",
+        )
     except telegram.ErroreTelegram as e:
         print(f"errore: {e}", file=sys.stderr)
         return 1
@@ -502,7 +505,9 @@ def _notifica_file(args: argparse.Namespace) -> int:
             m = telegram.messaggio_file(
                 relativo, percorso.read_text(encoding="utf-8"), link, dati=Path(args.dati)
             )
-            client.invia(conf["TELEGRAM_CHAT_ID"], m.testo, m.pulsanti, azioni=m.azioni)
+            client.invia(
+                conf["TELEGRAM_CHAT_ID"], m.testo, m.pulsanti, m.silenzioso, azioni=m.azioni
+            )
             print(f"inviato: {relativo}")
     except telegram.ErroreTelegram as e:
         print(f"errore: {e}", file=sys.stderr)

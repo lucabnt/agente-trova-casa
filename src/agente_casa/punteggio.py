@@ -417,7 +417,13 @@ def calcola(
     return {
         "generato_il": riferimento.isoformat() if riferimento else None,
         "criteri": {
-            cat.value: {"file": percorso, "impronta": impronta, "profilo": crit.profilo}
+            cat.value: {
+                "file": percorso,
+                "impronta": impronta,
+                "profilo": crit.profilo,
+                # Per il pallino degli avvisi di Telegram (🟢 da verde, 🟡 da giallo).
+                "pallini": dict(zip(("verde", "giallo"), crit.soglie.pallini(), strict=True)),
+            }
             for cat, (crit, impronta, percorso) in sorted(criteri.items())
         },
         "conteggi": {

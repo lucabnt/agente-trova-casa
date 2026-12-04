@@ -122,10 +122,55 @@ def test_messaggio():
         ],
     }
     m = telegram.messaggio(riga(), immobile)
-    assert "<b>90/100</b> · Trilocale &lt;con&gt; terrazzo" in m.testo
-    assert "100.000 €" in m.testo and "ribasso da 120.000 €" in m.testo
+    prima, titolo = m.testo.splitlines()[:2]
+    assert prima == "📉 <b>Ribasso</b> da 120.000 € · <b>90/100</b> #avviso"
+    assert titolo == "Trilocale &lt;con&gt; terrazzo" and "100.000 €" in m.testo
     assert "prezzo_mq_vs_zona" in m.testo and "box: no" not in m.testo
     assert m.pulsanti == [("Apri su idealista", "https://www.idealista.it/immobile/1/")]
+
+
+PALLINI = {"verde": 50, "giallo": 45}
+
+
+@pytest.mark.parametrize(
+    ("riga_", "immobile", "atteso"),
+    [
+        (riga(punteggio=52), None, "🏠 <b>Nuovo</b> · 🟢 <b>52/100</b> #avviso"),
+        (riga(punteggio=45), {}, "🏠 <b>Nuovo</b> · 🟡 <b>45/100</b> #avviso"),
+        (riga(punteggio=41), None, "🏠 <b>Nuovo</b> · ⚪ <b>41/100</b> #avviso"),
+        (
+            riga(punteggio=41),
+            {"prezzo_precedente": {"valore": 95_000}},
+            "🔁 <b>Nuovo prezzo</b>, era 95.000 € · ⚪ <b>41/100</b> #avviso",
+        ),
+        (
+            riga(punteggio=80, categoria="asta"),
+            {"prezzo_precedente": {"valore": 120_000}},
+            "⚖️ <b>Asta</b> · ribasso da 120.000 € · 🟢 <b>80/100</b> #avviso",
+        ),
+    ],
+)
+def test_intestazione_avviso(riga_, immobile, atteso):
+    assert telegram.intestazione_avviso(riga_, immobile, PALLINI) == atteso
+
+
+def test_notifica_usa_i_pallini_della_categoria(tmp_path):
+    (tmp_path / telegram.FILE_REGISTRO).touch()
+    inviati = []
+    punteggi = {
+        "criteri": {
+            "mercato": {"pallini": PALLINI},
+            "asta": {"pallini": {"verde": 85, "giallo": 80}},
+        },
+        "immobili": [
+            riga("idealista:1", punteggio=60),
+            riga("idealista:2", punteggio=60, categoria="asta"),
+        ],
+    }
+    telegram.notifica(tmp_path, punteggi, ORA, lambda t, p, s, a: inviati.append((t, s)))
+    assert ["🟢" in t for t, _ in inviati] == [True, False]
+    assert ["⚪" in t for t, _ in inviati] == [False, True]
+    assert [s for _, s in inviati] == [False, False]  # gli avvisi suonano
 
 
 def test_primo_giro_registra_senza_inviare_poi_solo_le_novita(tmp_path):
@@ -137,6 +182,7 @@ def test_primo_giro_registra_senza_inviare_poi_solo_le_novita(tmp_path):
     punteggi = {"immobili": [riga("idealista:1"), riga("idealista:2")]}
     esito = telegram.notifica(tmp_path, punteggi, ORA, invia)
     assert esito.primo_giro and len(inviati) == 1 and "2 immobili" in inviati[0]
+    assert inviati[0].startswith("⚙️ <b>Notifiche attive</b> #sistema")
 
     # Stessi dati: nulla di nuovo.
     inviati.clear()
@@ -159,7 +205,7 @@ def test_massimo_per_giro(tmp_path):
     esito = telegram.notifica(tmp_path, punteggi, ORA, lambda t, p, s, a: inviati.append(t))
     assert len(esito.inviate) == telegram.MASSIMO_PER_GIRO
     assert len(esito.registrate_senza_invio) == 3
-    assert "altri 3 immobili" in inviati[-1]
+    assert "Altri 3 immobili" in inviati[-1] and "#sistema" in inviati[-1]
     assert (
         telegram.notifica(tmp_path, punteggi, ORA, lambda t, p, s, a: inviati.append(t)).inviate
         == []
@@ -177,12 +223,16 @@ def test_prova_non_scrive_nulla(tmp_path, capsys):
 def test_messaggio_file():
     testo = "# Trilocale a Arlo\n\nID: x\n\n## In breve\nLuminoso & economico.\n\n## Dati\nAltro"
     m = telegram.messaggio_file("dossier/idealista_1.md", testo, "https://github.com/x/blob/y")
-    assert m.testo == "📄 <b>Trilocale a Arlo</b>\nLuminoso &amp; economico."
+    assert m.testo == "📄 <b>Dossier</b> · Trilocale a Arlo #dossier\nLuminoso &amp; economico."
     assert m.pulsanti == [("Apri su GitHub", "https://github.com/x/blob/y")]
+    assert not m.silenzioso
     report = telegram.messaggio_file(
         "report/2026-11-28.md", "# Riepilogo\n" + "parola " * 400, None
     )
-    assert report.testo.startswith("🗒️ <b>Riepilogo</b>") and report.testo.endswith("…")
+    assert report.testo.startswith("📊 <b>Report</b> · Riepilogo #report\n")
+    assert report.testo.endswith("…") and report.silenzioso
+    settimana = telegram.messaggio_file("report/settimana-2026-W49.md", "# Settimana 49", None)
+    assert settimana.testo.startswith("📅 <b>Report settimanale</b> · Settimana 49 #report")
 
 
 def test_messaggio_file_di_un_dossier_ha_i_link_agli_annunci(tmp_path):
@@ -224,6 +274,7 @@ def test_cli_notifica_file_manda_i_pulsanti_del_dossier(tmp_path, monkeypatch):
     post = PostFinto({"sendMessage": {}})
     monkeypatch.setattr("requests.post", post)
     assert main(["notifica-file", "dossier/idealista_1.md"]) == 0
+    assert post.chiamate[-1][1]["disable_notification"] is False
     righe = post.chiamate[-1][1]["reply_markup"]["inline_keyboard"]
     assert [p["callback_data"] for p in righe[0]] == [
         "stato:interessante:idealista:1",
@@ -237,7 +288,7 @@ def test_messaggio_file_usa_l_ultimo_in_breve():
         "## 13:00\n### In breve\nSecondo **giro**.\n### Aste\nUna."
     )
     m = telegram.messaggio_file("report/2026-11-29.md", testo, None)
-    assert m.testo == "🗒️ <b>Riepilogo del 2026-11-29</b>\nSecondo <b>giro</b>."
+    assert m.testo == "📊 <b>Report</b> · Riepilogo del 2026-11-29 #report\nSecondo <b>giro</b>."
 
 
 def test_markdown_in_html():

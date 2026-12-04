@@ -81,7 +81,11 @@ punteggio:
 soglie:
   riepilogo: 30
   indagine: 40
-  notifica: 50
+  notifica: 40
+  # Pallino davanti al punteggio negli avvisi di Telegram: 🟢 da `verde`, 🟡 da `giallo`, ⚪ sotto.
+  # Senza valore valgono `notifica` + 10 e `notifica` + 5.
+  verde: 50
+  giallo: 45
 
 # Domande per l'agente: risponde a parole nel dossier, il punteggio non cambia.
 # Con `quando` una domanda è un "segnale": scatta solo se tutte le condizioni sono vere (stesso

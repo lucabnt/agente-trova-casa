@@ -234,7 +234,12 @@ def test_calcola_ordina_e_salta_le_categorie_senza_criteri():
     assert risultato["suggerimenti"] == {"ok": 0, "da_verificare": 0, "scartato": 0}
     assert risultato["generato_il"] == ORA.isoformat()
     assert risultato["criteri"] == {
-        "mercato": {"file": "config/criteri.yaml", "impronta": "abc", "profilo": "prova"}
+        "mercato": {
+            "file": "config/criteri.yaml",
+            "impronta": "abc",
+            "profilo": "prova",
+            "pallini": {"verde": 50, "giallo": 45},
+        }
     }
 
 
@@ -363,3 +368,12 @@ def test_avvisi_soglie():
     assert len(avvisi([riga(10, 10), riga(95, 95, esito="scartato")])) == 1
     assert avvisi([riga(10, 10, categoria="asta")]) == []
     assert avvisi([]) == []
+
+
+def test_soglie_dei_pallini():
+    assert Criteri.model_validate({"profilo": "p"}).soglie.pallini() == (50, 45)
+    soglie = {"notifica": 95}
+    assert criteri(soglie=soglie).soglie.pallini() == (100, 100)
+    assert criteri(soglie={"verde": 70, "giallo": 60}).soglie.pallini() == (70, 60)
+    with pytest.raises(ValueError, match="giallo"):
+        criteri(soglie={"verde": 50, "giallo": 60})

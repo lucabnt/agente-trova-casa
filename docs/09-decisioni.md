@@ -305,6 +305,13 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   degli altri.
 - **Silenzio notturno:** `notifiche.silenzio_notturno` di `criteri.yaml`, ora italiana: i messaggi
   arrivano senza suono.
+- **Categorie riconoscibili dalla prima riga:** icona, etichetta e hashtag, che in Telegram
+  filtra la chat con un tocco. `#avviso`: 🏠 nuovo, 📉 ribasso, 🔁 nuovo prezzo, ⚖️ asta, con il
+  pallino 🟢 / 🟡 / ⚪ davanti al punteggio (`soglie.verde` e `soglie.giallo` dei criteri di ogni
+  categoria). `#dossier`: 📄. `#report`: 📊 giornaliero, 📅 settimanale. `#sistema`: ⚙️ per
+  primo giro, "altri N immobili" e prova del bot. Le conferme dei comandi cominciano con lo
+  stato (✅, 👍, 👎). Suonano solo avvisi e dossier; report, conferme e messaggi di servizio
+  arrivano sempre senza suono.
 - **Da `notify.yml`:** al push di un dossier nuovo o aggiornato, o di un report nuovo, titolo e
   ultima sezione "In breve" (di qualsiasi livello) con il link al file su GitHub e, per i dossier,
   i pulsanti 👍 / 👎 (D15) e quelli verso gli annunci online con un link (senza "In breve", l'inizio del file, tagliato a 900 caratteri).
