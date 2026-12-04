@@ -105,6 +105,33 @@ class ClientTelegram:
             dati["reply_markup"] = {"inline_keyboard": righe}
         self._chiama("sendMessage", dati)
 
+    def modifica_messaggio(
+        self,
+        chat_id: int | str,
+        message_id: int,
+        testo: str | None,
+        entita: list[dict],
+        tastiera: list[list[dict]],
+    ) -> None:
+        """Riscrive un messaggio già inviato (testo con le sue ``entities``) e ne sostituisce i
+        pulsanti; senza testo cambia solo i pulsanti. Un messaggio già uguale non è un errore."""
+        dati: dict[str, Any] = {
+            "chat_id": chat_id,
+            "message_id": message_id,
+            "reply_markup": {"inline_keyboard": tastiera},
+        }
+        metodo = "editMessageReplyMarkup"
+        if testo:
+            metodo = "editMessageText"
+            dati.update(text=testo, disable_web_page_preview=True)
+            if entita:
+                dati["entities"] = entita
+        try:
+            self._chiama(metodo, dati)
+        except ErroreTelegram as e:
+            if "message is not modified" not in str(e):
+                raise
+
     def aggiornamenti(self, dopo: int | None) -> list[dict]:
         """Messaggi e pulsanti premuti dopo ``dopo`` (update_id). Chiedere da ``dopo + 1`` dice a
         Telegram che i precedenti sono stati letti."""

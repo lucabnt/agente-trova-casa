@@ -339,6 +339,12 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   `getUpdates` dall'ultimo `update_id` letto (`data/telegram.json`). Ritardo: un giro, circa
   un'ora se il cron è puntuale (D2). La conferma arriva come messaggio silenzioso; quella sul pulsante, se Telegram la rifiuta
   perché è passato troppo tempo, si salta.
+- **Messaggio del pulsante aggiornato** (4/12/2026): quando il giro registra un pulsante, il
+  messaggio originale riceve in fondo una riga come "👎 Scartato, registrato il 4/12 alle 12:45"
+  (ora italiana) e perde 👍 / 👎; i link "Apri su" restano. Se sullo stesso messaggio si sono
+  premuti entrambi i pulsanti nello stesso giro, la riga dice l'ultimo, cioè quello che vale. Così
+  la chat rispecchia `data/comandi.jsonl`: si modifica solo dopo la registrazione e solo per i
+  comandi nuovi; se Telegram rifiuta la modifica è un avviso, il comando resta registrato.
 - **Registro:** `data/comandi.jsonl`, solo aggiunte, senza doppioni per `update_id`. Nessuna
   conferma esplicita a Telegram (2/12/2026): la conferma è la `getUpdates` del giro successivo, con
   `offset` = ultimo `update_id` di `data/telegram.json` + 1, cioè quello del commit. Così Telegram

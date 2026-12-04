@@ -329,7 +329,7 @@ solo gli immobili delle tue ricerche: i suggerimenti che i portali aggiungono fu
 messaggi dei dossier hanno i pulsanti 👍 Interessa e 👎 Scarta e, per Idealista, Casa.it e Wikicasa, "Apri su
 <portale>" con il link all'annuncio; al bot puoi scrivere `/scarta <id> [motivo]`,
 `/interessa <id>`, `/davisitare <id>`, `/contattato <id>`, `/visitato <id>`, `/nota <id> <testo>` e
-`/aiuto`. I comandi si leggono a ogni giro; l'agente li riporta in `decisioni.yaml`. Il bot
+`/aiuto`. I comandi si leggono a ogni giro; quando un pulsante è registrato, il messaggio mostra in fondo cosa hai scelto e i pulsanti 👍 / 👎 spariscono. L'agente li riporta in `decisioni.yaml`. Il bot
 accetta comandi solo dalla tua chat.
 
 **Link per Immobiliare.it (facoltativo).** Le sue email hanno solo un link di tracciamento personale,

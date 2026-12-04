@@ -372,3 +372,112 @@ def test_cli_comandi_altre_chat_avvisa(dati, monkeypatch, capsys):
     assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
     assert "::warning::Telegram: 1 messaggi o pulsanti ignorati" in capsys.readouterr().err
     assert comandi.leggi_comandi(cartella) == []
+
+
+# --- messaggio del pulsante aggiornato dopo la registrazione ------------------------------------
+
+TESTO = "80/100 · Trilocale\nidealista:2"
+ENTITA = [{"type": "bold", "offset": 0, "length": 6}, {"type": "code", "offset": 19, "length": 11}]
+TASTIERA = {
+    "inline_keyboard": [
+        [
+            {"text": "👍 Interessa", "callback_data": "stato:interessante:idealista:2"},
+            {"text": "👎 Scarta", "callback_data": "stato:scartato:idealista:2"},
+        ],
+        [{"text": "Apri su idealista", "url": "https://www.idealista.it/immobile/2/"}],
+    ]
+}
+ORA = datetime(2026, 12, 4, 11, 45, tzinfo=UTC)  # 12:45 in Italia
+
+
+def pulsante_su_messaggio(update_id, dati, message_id=77):
+    a = pulsante(update_id, dati)
+    a["callback_query"]["message"].update(
+        message_id=message_id, text=TESTO, entities=ENTITA, reply_markup=TASTIERA
+    )
+    return a
+
+
+def test_da_modificare_ultimo_pulsante_per_messaggio():
+    esito = comandi.interpreta(
+        [
+            pulsante_su_messaggio(6, "stato:interessante:idealista:2"),
+            pulsante_su_messaggio(7, "stato:scartato:idealista:2"),  # ci ha ripensato
+            pulsante_su_messaggio(8, "stato:interessante:idealista:1", message_id=78),
+            pulsante(9, "stato:scartato:idealista:1"),  # senza message_id: niente da modificare
+            pulsante_su_messaggio(10, "stato:boh:idealista:1", message_id=79),  # non valido
+        ],
+        CHAT,
+        IDS,
+    )
+    modifiche = esito.da_modificare(set())
+    assert [(m.message_id, m.stato) for m in modifiche] == [(77, "scartato"), (78, "interessante")]
+    m = modifiche[0]
+    assert m.testo_nuovo(ORA) == TESTO + "\n\n👎 Scartato, registrato il 4/12 alle 12:45"
+    assert m.entita == ENTITA
+    # Spariscono 👍/👎, il link all'annuncio resta.
+    assert m.tastiera == [TASTIERA["inline_keyboard"][1]]
+    # Comandi già registrati in un giro precedente: nessuna modifica.
+    assert [m.message_id for m in esito.da_modificare({6, 7})] == [78]
+    assert comandi.etichetta_stato("da_visitare") == "✅ Da visitare"
+
+
+def test_cli_comandi_modifica_il_messaggio_del_pulsante(dati, monkeypatch):
+    cartella, env = dati
+    post = PostFinto([pulsante_su_messaggio(6, "stato:scartato:idealista:2")])
+    monkeypatch.setattr("requests.post", post)
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
+    assert [c["stato"] for c in comandi.leggi_comandi(cartella)] == ["scartato"]
+    metodi = [m for m, _ in post.chiamate]
+    assert metodi == ["getUpdates", "answerCallbackQuery", "editMessageText"]
+    modifica = post.chiamate[-1][1]
+    assert (modifica["chat_id"], modifica["message_id"]) == (int(CHAT), 77)
+    assert modifica["text"].startswith(TESTO + "\n\n👎 Scartato, registrato il ")
+    assert modifica["entities"] == ENTITA
+    assert modifica["reply_markup"] == {"inline_keyboard": [TASTIERA["inline_keyboard"][1]]}
+
+    # Gli stessi update riletti (telegram.json rimasto indietro): nessuna seconda modifica.
+    (cartella / comandi.FILE_STATO).unlink()
+    post.chiamate.clear()
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
+    assert [m for m, _ in post.chiamate] == ["getUpdates"]
+
+
+def test_cli_comandi_modifica_rifiutata_e_un_avviso(dati, monkeypatch, capsys):
+    cartella, env = dati
+    post = PostFinto(
+        [pulsante_su_messaggio(6, "stato:scartato:idealista:2")], fallisce={"editMessageText"}
+    )
+    monkeypatch.setattr("requests.post", post)
+    assert main(["comandi", "--dati", str(cartella), "--env", str(env)]) == 0
+    assert "::warning::Telegram editMessageText" in capsys.readouterr().err
+    assert [c["stato"] for c in comandi.leggi_comandi(cartella)] == ["scartato"]
+    assert comandi.ultimo_update(cartella) == 6
+
+
+def test_modifica_messaggio_senza_testo_e_gia_uguale():
+    chiamate = []
+
+    def post(url, *, json, timeout):
+        chiamate.append((url.rsplit("/", 1)[1], json))
+
+        class R:
+            status_code = 400
+
+            def json(self_):
+                return {
+                    "ok": False,
+                    "description": "Bad Request: message is not modified: specified new "
+                    "message content and reply markup are exactly the same",
+                }
+
+        return R()
+
+    client = telegram.ClientTelegram("1:x", post)
+    client.modifica_messaggio(42, 77, None, [], [])  # nessun errore: era già così
+    assert chiamate == [
+        (
+            "editMessageReplyMarkup",
+            {"chat_id": 42, "message_id": 77, "reply_markup": {"inline_keyboard": []}},
+        )
+    ]

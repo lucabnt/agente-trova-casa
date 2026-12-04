@@ -20,6 +20,8 @@ from typing import Any
 
 import yaml
 
+from agente_casa.telegram import FUSO
+
 FILE_COMANDI = "comandi.jsonl"
 FILE_STATO = "telegram.json"
 
@@ -72,6 +74,49 @@ class Comando:
         return voce
 
 
+ETICHETTE_STATO = {"interessante": "👍 Interessante", "scartato": "👎 Scartato"}
+
+
+def etichetta_stato(stato: str) -> str:
+    return ETICHETTE_STATO.get(stato, "✅ " + stato.replace("_", " ").capitalize())
+
+
+def _solo_link(markup: dict | None) -> list[list[dict]]:
+    """Le righe della tastiera senza i pulsanti di comando: i link agli annunci restano."""
+    righe = [
+        [b for b in riga if "callback_data" not in b]
+        for riga in (markup or {}).get("inline_keyboard", [])
+    ]
+    return [r for r in righe if r]
+
+
+@dataclass
+class Modifica:
+    """Messaggio di un pulsante premuto, da aggiornare quando il comando è registrato.
+
+    Il testo è quello del messaggio al momento del clic, con le sue ``entities`` (grassetto,
+    codice): la riga dello stato si aggiunge in fondo, così le posizioni delle entità non cambiano.
+    """
+
+    update_id: int
+    chat_id: int | str
+    message_id: int
+    stato: str
+    testo: str | None
+    entita: list[dict]
+    tastiera: list[list[dict]]
+
+    def riga(self, ora: datetime) -> str:
+        locale = ora.astimezone(FUSO)
+        return (
+            f"{etichetta_stato(self.stato)}, registrato il {locale.day}/{locale.month} "
+            f"alle {locale:%H:%M}"
+        )
+
+    def testo_nuovo(self, ora: datetime) -> str | None:
+        return f"{self.testo}\n\n{self.riga(ora)}" if self.testo else None
+
+
 @dataclass
 class EsitoLettura:
     comandi: list[Comando] = field(default_factory=list)
@@ -85,6 +130,16 @@ class EsitoLettura:
     # update_id di ogni risposta e di ogni callback, nello stesso ordine.
     update_risposte: list[int] = field(default_factory=list)
     update_callback: list[int] = field(default_factory=list)
+    modifiche: list[Modifica] = field(default_factory=list)
+
+    def da_modificare(self, gia: set[int]) -> list[Modifica]:
+        """Messaggi da aggiornare: uno per messaggio, con l'ultimo pulsante premuto (quello che
+        vale in ``stati_effettivi``), e solo per i comandi registrati in questo giro."""
+        per_messaggio: dict[tuple[str, int], Modifica] = {}
+        for m in sorted(self.modifiche, key=lambda m: m.update_id):
+            if m.update_id not in gia:
+                per_messaggio[(str(m.chat_id), m.message_id)] = m
+        return list(per_messaggio.values())
 
     def _risposta(self, update_id: int, testo: str) -> None:
         self.risposte.append(testo)
@@ -236,6 +291,18 @@ def interpreta(
                     )
                 )
                 esito._callback(a["update_id"], q["id"], f"{immobile} → {parti[1]}")
+                if msg.get("message_id") is not None:
+                    esito.modifiche.append(
+                        Modifica(
+                            a["update_id"],
+                            msg["chat"]["id"],
+                            msg["message_id"],
+                            parti[1],
+                            msg.get("text"),
+                            msg.get("entities") or [],
+                            _solo_link(msg.get("reply_markup")),
+                        )
+                    )
             else:
                 esito._callback(a["update_id"], q["id"], "Pulsante non riconosciuto")
             continue

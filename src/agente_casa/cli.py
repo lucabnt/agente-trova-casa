@@ -419,6 +419,8 @@ def _notifica(args: argparse.Namespace) -> int:
 
 
 def _comandi(args: argparse.Namespace) -> int:
+    from datetime import UTC, datetime
+
     from agente_casa import comandi, telegram
 
     conf = telegram.configurazione(Path(args.env))
@@ -463,6 +465,16 @@ def _comandi(args: argparse.Namespace) -> int:
                 "il comando è registrato.",
                 file=sys.stderr,
             )
+    # Il messaggio del pulsante dice cosa è stato registrato e perde 👍/👎: la chat resta lo
+    # specchio di data/comandi.jsonl. I link agli annunci restano.
+    ora = datetime.now(UTC)
+    for m in esito.da_modificare(gia):
+        try:
+            client.modifica_messaggio(
+                m.chat_id, m.message_id, m.testo_nuovo(ora), m.entita, m.tastiera
+            )
+        except telegram.ErroreTelegram as e:
+            print(f"::warning::{e}; il comando è registrato.", file=sys.stderr)
     if risposte:
         try:
             client.invia(conf["TELEGRAM_CHAT_ID"], "\n".join(risposte), silenzioso=True)
