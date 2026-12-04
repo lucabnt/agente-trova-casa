@@ -33,9 +33,8 @@ di ogni versione nuova.
 - Lancia `uv run agente-casa punteggio`: se avvisa che le soglie sono irraggiungibili, tarale
   ([guida, passo 6](docs/guida-configurazione.md#tarare-le-soglie)). I tuoi criteri non cambiano da
   soli.
-- Se usi Telegram, attiva la modalità inline del bot: scrivi `/setinline` a @BotFather, scegli il
-  bot e manda un testo qualsiasi (per esempio `comando`). Senza, i messaggi arrivano senza 👍 / 👎
-  e `sync` lo segnala con un avviso ([guida, passo 8](docs/guida-configurazione.md#8-telegram-facoltativo)).
+- Se avevi attivato la modalità inline del bot (`/setinline`), non serve più: puoi spegnerla da
+  @BotFather (`/mybots`, il bot, Bot Settings, Inline Mode, Turn off).
 - Usa il token del bot Telegram in un solo repository: non metterlo in un'altra copia e non lanciare
   `agente-casa comandi` in locale con lo stesso token, perché chi legge i comandi per primo li toglie
   agli altri.
@@ -55,9 +54,12 @@ di ogni versione nuova.
   `#dossier` (📄), `#report` (📊, 📅 settimanale), `#sistema` (⚙️). Negli avvisi il pallino 🟢 / 🟡 / ⚪
   davanti al punteggio segue le nuove soglie `verde` e `giallo`. Suonano solo avvisi e dossier:
   report e messaggi di servizio arrivano in silenzio.
-- **Telegram, 👍 / 👎**: un tocco scrive `/interessa <id>` o `/scarta <id>` nella casella di testo e
-  tu premi Invia. Prima la pressione del pulsante restava su Telegram solo pochi minuti e il giro
-  orario non la trovava più. I pulsanti dei messaggi vecchi si leggono ancora, se arrivano in tempo.
+- **Telegram, risposte**: per un immobile basta rispondere al suo messaggio con 👍, 👎 (e il motivo,
+  se vuoi), un comando senza id come `/visitato`, o un testo qualsiasi, che diventa una nota. Un
+  cambio di stato aggiorna il messaggio come un pulsante.
+- **Telegram, 👍 / 👎**: un tocco copia `/interessa <id>` o `/scarta <id>`, da incollare e inviare.
+  Prima la pressione del pulsante restava su Telegram solo pochi minuti e il giro orario non la
+  trovava più. I pulsanti dei messaggi vecchi si leggono ancora, se arrivano in tempo.
 - **Routine**: guardano anche i report e i dossier sui branch non uniti, così non ripetono le stesse
   novità, e indagano gli immobili sopra `indagine` che non hanno ancora un dossier.
 - **Telegram**: anche i messaggi dei dossier hanno i pulsanti verso gli annunci, e nei report gli
@@ -72,7 +74,7 @@ di ogni versione nuova.
   (la lettura del giro successivo, con l'ultimo `update_id` del commit): se il push fallisce, i
   comandi tornano e non si perdono, senza righe o risposte doppie. Se mancano aggiornamenti tra due
   letture, il riepilogo di `sync` lo segnala con un avviso.
-- **Comandi, pulsanti classici dei messaggi vecchi**: quando il giro li registra, il messaggio
+- **Comandi, pulsanti classici dei messaggi vecchi e risposte**: quando il giro li registra, il messaggio
   riceve in fondo una riga come "👎 Scartato, registrato il 4/12 alle 12:45" e perde 👍 / 👎; i link
   agli annunci restano.
 - **Correzione**: un `TELEGRAM_CHAT_ID` con spazi o a-capo finali (capita copiando il segreto)

@@ -1,8 +1,11 @@
 """Comandi da Telegram: pulsanti 👍/👎 e comandi come ``/scarta <id>`` (D5, D15).
 
-I pulsanti 👍/👎 mettono il comando nella casella di testo (``@nomebot /scarta <id>``) e lo invii
-tu: un messaggio resta in coda su Telegram fino al giro orario, la pressione di un pulsante no.
-Si leggono ancora i pulsanti classici (``callback_data``) dei messaggi mandati prima.
+Per un immobile basta rispondere al suo messaggio: 👍 o 👎 (con il motivo dopo, se vuoi), un
+comando senza id (``/scarta troppo buio``) o un testo qualsiasi, che diventa una nota. I pulsanti
+👍/👎 copiano il comando completo (``/scarta <id>``), da incollare e inviare. Un messaggio resta in
+coda su Telegram fino al giro orario; la pressione di un pulsante classico no, e una ricerca
+inline (``@nomebot …``) aspetta una risposta che il bot non dà. Si leggono ancora i pulsanti
+classici (``callback_data``) e i comandi con ``@nomebot`` davanti dei messaggi mandati prima.
 
 Il codice non scrive mai ``decisioni.yaml`` (regola 5). I comandi vanno in
 ``data/comandi.jsonl`` (solo aggiunte); l'agente, alla routine successiva, li riporta in
@@ -48,10 +51,16 @@ AIUTO = (
     "/davisitare &lt;id&gt; · /contattato &lt;id&gt; · /visitato &lt;id&gt;\n"
     "/nota &lt;id&gt; &lt;testo&gt;\n"
     "L'id è quello in fondo alle notifiche (es. idealista:12345678). "
+    "Rispondendo al messaggio di un immobile l'id non serve: 👍, 👎 [motivo], /visitato… "
+    "o un testo qualsiasi, che diventa una nota. "
     "I comandi si leggono a ogni giro orario e l'agente li riporta in decisioni.yaml."
 )
-# ``@nomebot`` davanti è quello che inseriscono i pulsanti 👍/👎 nella casella di testo.
+# ``@nomebot`` davanti è quello che inserivano i pulsanti 👍/👎 nella casella di testo.
 _RE_COMANDO = re.compile(r"^(?:@\w+\s+)?/(\w+)(?:@\w+)?(?:\s+(\S+))?(?:\s+(.+))?$", re.S)
+# Risposta con un'emoji: 👍 o 👎, con l'eventuale tono della pelle o selettore di variante.
+EMOJI = {"👍": "interessa", "👎": "scarta"}
+_MODIFICATORI = "\ufe0f\U0001f3fb\U0001f3fc\U0001f3fd\U0001f3fe\U0001f3ff"
+_RE_ID = re.compile(r"\b[a-z]+:[\w-]+")
 
 
 @dataclass
@@ -90,6 +99,39 @@ def _solo_link(markup: dict | None) -> list[list[dict]]:
     """Le righe della tastiera senza i pulsanti di comando: i link agli annunci restano."""
     righe = [[b for b in riga if "url" in b] for riga in (markup or {}).get("inline_keyboard", [])]
     return [r for r in righe if r]
+
+
+def _emoji(testo: str) -> tuple[str, str | None] | None:
+    """``("scarta", "troppo buio")`` per ``👎 troppo buio``; ``None`` se non inizia con 👍 o 👎."""
+    for emoji, nome in EMOJI.items():
+        if testo.startswith(emoji):
+            return nome, testo[len(emoji) :].lstrip(_MODIFICATORI).strip() or None
+    return None
+
+
+def id_citato(msg: dict | None, ids: dict[str, str]) -> str | None:
+    """Immobile del messaggio a cui l'utente risponde.
+
+    Prima i pulsanti (copiano ``/scarta <id>``, anche quelli vecchi), poi il testo, dalla fine:
+    negli avvisi l'id è l'ultima riga.
+    """
+    if not msg:
+        return None
+    candidati: list[str] = []
+    for riga in (msg.get("reply_markup") or {}).get("inline_keyboard", []):
+        for b in riga:
+            comando = (b.get("copy_text") or {}).get("text") or b.get(
+                "switch_inline_query_current_chat"
+            )
+            candidati.extend((comando or "").split()[1:2])
+            dati = b.get("callback_data") or ""
+            if dati.startswith("stato:"):
+                candidati.append(dati.split(":", 2)[-1])
+    candidati.extend(reversed(_RE_ID.findall(msg.get("text") or msg.get("caption") or "")))
+    for c in candidati:
+        if immobile := risolvi(c, ids):
+            return immobile
+    return None
 
 
 @dataclass
@@ -168,7 +210,7 @@ class EsitoLettura:
 
 AVVISO_BUCO = (
     "::warning::Telegram: {n} aggiornamenti (da {da} a {a}) persi. Di solito sono pulsanti "
-    "classici dei messaggi vecchi o ricerche inline, che Telegram tiene solo pochi minuti; "
+    "classici o ricerche inline dei messaggi vecchi, che Telegram tiene solo pochi minuti; "
     "altrimenti li ha letti un altro programma con lo stesso token del bot (un'altra copia del "
     "repository, una prova locale): toglilo da lì o rigeneralo da BotFather. Un comando scritto "
     "che non vedi confermato va ridato."
@@ -318,23 +360,33 @@ def interpreta(
             esito.ignorati += 1
             continue
         testo = (msg.get("text") or "").strip()
+        citato = id_citato(msg.get("reply_to_message"), ids)
+        emoji = _emoji(testo)
         m = _RE_COMANDO.match(testo)
-        if not m:
+        if emoji and citato:
+            (nome, resto), immobile = emoji, citato
+        elif m:
+            nome, arg, resto = m.group(1).lower(), m.group(2), (m.group(3) or "").strip() or None
+            if nome in ("aiuto", "help", "start"):
+                esito._risposta(a["update_id"], AIUTO)
+                continue
+            if nome not in COMANDI_STATO and nome != "nota":
+                esito._risposta(a["update_id"], f"Comando /{nome} sconosciuto. Scrivi /aiuto.")
+                continue
+            immobile = risolvi(arg, ids)
+            if immobile is None and citato:
+                # In risposta a un immobile l'id si può omettere: quello che segue è il testo.
+                immobile, resto = citato, " ".join(p for p in (arg, resto) if p) or None
+            if immobile is None:
+                esito._risposta(
+                    a["update_id"],
+                    f"❓ Immobile {arg or '(manca l’id)'} non trovato: /{nome} ignorato.",
+                )
+                continue
+        elif citato and testo:
+            nome, immobile, resto = "nota", citato, testo
+        else:
             esito._risposta(a["update_id"], "Scrivi /aiuto per l'elenco dei comandi.")
-            continue
-        nome, arg, resto = m.group(1).lower(), m.group(2), (m.group(3) or "").strip() or None
-        if nome in ("aiuto", "help", "start"):
-            esito._risposta(a["update_id"], AIUTO)
-            continue
-        if nome not in COMANDI_STATO and nome != "nota":
-            esito._risposta(a["update_id"], f"Comando /{nome} sconosciuto. " + "Scrivi /aiuto.")
-            continue
-        immobile = risolvi(arg, ids)
-        if immobile is None:
-            esito._risposta(
-                a["update_id"],
-                f"❓ Immobile {arg or '(manca l’id)'} non trovato: /{nome} ignorato.",
-            )
             continue
         quando = _data(msg.get("date"))
         if nome == "nota":
@@ -349,6 +401,19 @@ def interpreta(
                 Comando(a["update_id"], quando, "stato", immobile, stato=stato, nota=resto)
             )
             esito._risposta(a["update_id"], f"✅ {immobile} → {stato}")
+            citazione = msg.get("reply_to_message") or {}
+            if citato == immobile and citazione.get("message_id") is not None:
+                esito.modifiche.append(
+                    Modifica(
+                        a["update_id"],
+                        msg["chat"]["id"],
+                        citazione["message_id"],
+                        stato,
+                        citazione.get("text"),
+                        citazione.get("entities") or [],
+                        _solo_link(citazione.get("reply_markup")),
+                    )
+                )
     if esito.ignorati:
         esito.avvisi.append(AVVISO_ALTRE_CHAT.format(n=esito.ignorati))
     return esito

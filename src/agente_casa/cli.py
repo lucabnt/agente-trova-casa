@@ -355,11 +355,6 @@ def _telegram_prova(args: argparse.Namespace) -> int:
             chat_id,
             f"⚙️ <b>Agente Casa</b>: prova riuscita, le notifiche arrivano qui. {telegram.SISTEMA}",
         )
-        if not client.bot().get("supports_inline_queries"):
-            print(
-                "Attiva la modalità inline del bot per i pulsanti 👍 / 👎: scrivi /setinline a "
-                "@BotFather, scegli il bot e manda un testo qualsiasi (per esempio: comando)."
-            )
     except telegram.ErroreTelegram as e:
         print(f"errore: {e}", file=sys.stderr)
         return 1

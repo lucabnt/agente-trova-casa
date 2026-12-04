@@ -181,8 +181,100 @@ def test_messaggio_ha_i_pulsanti_di_comando():
     assert all(len(c) <= 256 for _, c in m.azioni)  # limite di Telegram
 
 
+def risposta(update_id, testo, citato):
+    """Messaggio dell'utente in risposta a un messaggio del bot."""
+    m = messaggio(update_id, testo)
+    m["message"]["reply_to_message"] = citato
+    return m
+
+
+AVVISO = {
+    "message_id": 90,
+    "text": "🏠 Nuovo · 58/100 #avviso\nTrilocale\nidealista:2",
+    "entities": [{"type": "code", "offset": 32, "length": 11}],
+    "reply_markup": {
+        "inline_keyboard": [
+            [
+                {"text": "👍 Interessa", "copy_text": {"text": "/interessa idealista:2"}},
+                {"text": "👎 Scarta", "copy_text": {"text": "/scarta idealista:2"}},
+            ],
+            [{"text": "Apri su idealista", "url": "https://example.org/2"}],
+        ]
+    },
+}
+# Messaggio di un dossier: l'id non è nel testo, solo nei pulsanti.
+DOSSIER = {
+    "message_id": 91,
+    "text": "📄 Dossier · Bilocale #dossier\nIn breve.",
+    "reply_markup": {
+        "inline_keyboard": [
+            [{"text": "👎 Scarta", "copy_text": {"text": "/scarta immobiliare:h-ab12"}}]
+        ]
+    },
+}
+
+
+def test_risposte_a_un_immobile():
+    """Rispondendo al messaggio di un immobile l'id non serve."""
+    esito = comandi.interpreta(
+        [
+            risposta(5, "👎️ troppo buio", AVVISO),
+            risposta(6, "👍🏻", DOSSIER),
+            risposta(7, "/visitato", AVVISO),
+            risposta(8, "/nota bella vista sul lago", DOSSIER),
+            risposta(9, "Chiedere delle spese", AVVISO),
+            risposta(10, "/scarta idealista:1 doppione", AVVISO),  # l'id scritto vince
+            risposta(11, "👎", {"message_id": 92, "text": "Comandi"}),  # nessun immobile
+            messaggio(12, "👍"),  # non è una risposta
+            risposta(13, "/aiuto", AVVISO),
+        ],
+        CHAT,
+        IDS,
+    )
+    righe = [c.riga() for c in esito.comandi]
+    assert [(r["immobile"], r["tipo"], r.get("stato"), r.get("nota")) for r in righe] == [
+        ("idealista:2", "stato", "scartato", "troppo buio"),
+        ("idealista:1", "stato", "interessante", None),
+        ("idealista:2", "stato", "visitato", None),
+        ("idealista:1", "nota", None, "bella vista sul lago"),
+        ("idealista:2", "nota", None, "Chiedere delle spese"),
+        ("idealista:1", "stato", "scartato", "doppione"),
+    ]
+    assert esito.risposte[-3:-1] == ["Scrivi /aiuto per l'elenco dei comandi."] * 2
+    assert esito.risposte[-1] == comandi.AIUTO
+
+
+def test_risposta_aggiorna_il_messaggio_dell_immobile():
+    esito = comandi.interpreta(
+        [risposta(5, "/interessa", AVVISO), risposta(6, "👎", AVVISO), risposta(7, "ok", AVVISO)],
+        CHAT,
+        IDS,
+    )
+    modifiche = esito.da_modificare(set())
+    assert [(m.message_id, m.stato) for m in modifiche] == [(90, "scartato")]
+    m = modifiche[0]
+    assert m.testo == AVVISO["text"] and m.entita == AVVISO["entities"]
+    assert m.tastiera == [AVVISO["reply_markup"]["inline_keyboard"][1]]
+    # Un id scritto diverso da quello del messaggio: il messaggio non si tocca.
+    esito = comandi.interpreta([risposta(5, "/scarta 1", AVVISO)], CHAT, IDS)
+    assert esito.comandi[0].immobile == "idealista:1" and esito.modifiche == []
+
+
+def test_id_citato_dai_pulsanti_vecchi():
+    ids = IDS
+    vecchio = {"inline_keyboard": [[{"text": "👎", "callback_data": "stato:scartato:idealista:2"}]]}
+    inline = {
+        "inline_keyboard": [[{"text": "👎", "switch_inline_query_current_chat": "/scarta 1"}]]
+    }
+    assert comandi.id_citato({"reply_markup": vecchio}, ids) == "idealista:2"
+    assert comandi.id_citato({"reply_markup": inline}, ids) == "idealista:1"
+    assert comandi.id_citato({"text": "✅ idealista:2 → scartato"}, ids) == "idealista:2"
+    assert comandi.id_citato({"text": "niente"}, ids) is None
+    assert comandi.id_citato(None, ids) is None
+
+
 def test_comando_inserito_da_un_pulsante():
-    """Il pulsante mette ``@nomebot /scarta <id>`` nella casella di testo: è un comando."""
+    """I pulsanti di prima mettevano ``@nomebot /scarta <id>`` nella casella: è un comando."""
     esito = comandi.interpreta(
         [
             messaggio(5, "@AgenteCasaBot /scarta idealista:1 troppo buio"),

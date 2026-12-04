@@ -337,17 +337,23 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 ## D15. Comandi da Telegram
 
 - **Pulsanti:** ogni notifica e ogni messaggio di un dossier hanno 👍 Interessa e 👎 Scarta.
-  Dal 4/12/2026 un tocco mette `@nomebot /interessa <id>` o `@nomebot /scarta <id>` nella casella
-  di testo (`switch_inline_query_current_chat`) e l'utente preme Invia: in chat resta il suo
-  messaggio e al giro successivo il bot conferma. **Perché:** la pressione di un pulsante classico
+  Dal 4/12/2026 un tocco copia `/interessa <id>` o `/scarta <id>` (`copy_text`) e l'utente lo
+  incolla e lo invia. Il modo più rapido è **rispondere al messaggio** dell'immobile: 👍, 👎 con
+  il motivo dopo se serve, un comando senza id (`/visitato`, `/scarta troppo buio`) o un testo
+  qualsiasi, che diventa una nota. L'id si prende dai pulsanti del messaggio citato (anche da
+  quelli vecchi) o dal testo, dove negli avvisi è l'ultima riga; un id scritto nel comando vince.
+  Un cambio di stato in risposta aggiorna il messaggio citato come un pulsante classico (sotto).
+  **Perché:** serve un messaggio dell'utente. La pressione di un pulsante classico
   (`callback_query`) Telegram la tiene in coda solo per pochi minuti, mentre un messaggio resta
-  fino alla lettura. In una copia reale (4/12/2026) i pulsanti sparivano dalla coda dopo 2-3
-  minuti e un `/aiuto` c'era ancora dopo 10: con la lettura una volta all'ora i pulsanti non
-  arrivavano mai. Serve la modalità inline del bot (`/setinline` a @BotFather, una volta;
-  `telegram-prova` lo ricorda): se Telegram rifiuta i pulsanti, il messaggio parte senza, con
-  un avviso. Si accetta un tocco in più (Invia). Si leggono ancora i pulsanti classici dei
-  messaggi vecchi, se arrivano in tempo: per loro vale l'ora di lettura (o quella del primo
-  messaggio scritto dopo, se è nella stessa lettura), così conta sempre l'ultima scelta.
+  fino alla lettura: in una copia reale (4/12/2026) i pulsanti sparivano dalla coda dopo 2-3
+  minuti e un `/aiuto` c'era ancora dopo 10, e con la lettura una volta all'ora non arrivavano
+  mai. La prima soluzione, lo stesso giorno, metteva `@nomebot /scarta <id>` nella casella
+  (`switch_inline_query_current_chat`, con la modalità inline del bot): ma il testo che inizia
+  con `@nomebot` è una ricerca inline, Telegram aspetta i risultati dal bot e intanto non
+  mostra Invia, e il bot, letto una volta all'ora, non risponde mai. Si leggono ancora i
+  pulsanti classici e i comandi con `@nomebot` davanti dei messaggi vecchi: per i pulsanti vale
+  l'ora di lettura (o quella del primo messaggio scritto dopo, se è nella stessa lettura), così
+  conta sempre l'ultima scelta.
 - **Comandi:** `/interessa`, `/scarta [motivo]`, `/davisitare`, `/contattato`, `/visitato`,
   `/nota <testo>`, seguiti dall'id dell'immobile (`idealista:123`, `idealista_123`, o solo il
   numero se non è ambiguo; vale anche l'id di un'inserzione unita), più `/aiuto`.
@@ -355,8 +361,8 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   `getUpdates` dall'ultimo `update_id` letto (`data/telegram.json`). Ritardo: un giro, circa
   un'ora se il cron è puntuale (D2). La conferma arriva come messaggio silenzioso; quella sul pulsante, se Telegram la rifiuta
   perché è passato troppo tempo, si salta.
-- **Messaggio del pulsante aggiornato** (4/12/2026, solo per i pulsanti classici dei messaggi
-  vecchi): quando il giro registra un pulsante, il
+- **Messaggio del pulsante aggiornato** (4/12/2026, per i pulsanti classici dei messaggi
+  vecchi e per i cambi di stato in risposta a un messaggio): quando il giro li registra, il
   messaggio originale riceve in fondo una riga come "👎 Scartato, registrato il 4/12 alle 12:45"
   (ora italiana) e perde 👍 / 👎; i link "Apri su" restano. Se sullo stesso messaggio si sono
   premuti entrambi i pulsanti nello stesso giro, la riga dice l'ultimo, cioè quello che vale. Così
