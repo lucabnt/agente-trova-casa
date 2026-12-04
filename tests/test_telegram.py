@@ -80,6 +80,37 @@ def test_invia_con_pulsanti_e_errori_senza_token():
     assert TOKEN not in str(e.value)
 
 
+class PostSenzaInline(PostFinto):
+    """Telegram che rifiuta i pulsanti di comando (bot senza modalità inline)."""
+
+    def __call__(self, url, *, json, timeout):
+        self.chiamate.append((url.rsplit("/", 1)[1], json))
+        tastiera = (json.get("reply_markup") or {}).get("inline_keyboard", [])
+        if any("switch_inline_query_current_chat" in b for r in tastiera for b in r):
+            return Risposta({"ok": False, "description": "Bad Request: BUTTON_TYPE_INVALID"}, 400)
+        return Risposta({"ok": True, "result": {}})
+
+
+def test_invia_pulsanti_di_comando_e_ripiego_senza(capsys):
+    post = PostFinto()
+    client = telegram.ClientTelegram(TOKEN, post)
+    client.invia("42", "ciao", [], azioni=[("👎 Scarta", "/scarta idealista:1")])
+    assert post.chiamate[0][1]["reply_markup"] == {
+        "inline_keyboard": [
+            [{"text": "👎 Scarta", "switch_inline_query_current_chat": "/scarta idealista:1"}]
+        ]
+    }
+
+    post = PostSenzaInline()
+    link = [("Apri", "https://example.org/1")]
+    telegram.ClientTelegram(TOKEN, post).invia("42", "ciao", link, azioni=[("👎", "/scarta 1")])
+    assert len(post.chiamate) == 2
+    assert post.chiamate[1][1]["reply_markup"] == {
+        "inline_keyboard": [[{"text": "Apri", "url": "https://example.org/1"}]]
+    }
+    assert "/setinline" in capsys.readouterr().err
+
+
 def test_chat_recenti():
     aggiornamenti = [
         {"message": {"chat": {"id": 7, "first_name": "A"}}},
@@ -251,8 +282,8 @@ def test_messaggio_file_di_un_dossier_ha_i_link_agli_annunci(tmp_path):
     m = telegram.messaggio_file("dossier/idealista_1.md", "# T", github[1], dati=tmp_path)
     assert m.pulsanti == [("Apri su idealista", url), github]
     assert m.azioni == [
-        ("👍 Interessa", "stato:interessante:idealista:1"),
-        ("👎 Scarta", "stato:scartato:idealista:1"),
+        ("👍 Interessa", "/interessa idealista:1"),
+        ("👎 Scarta", "/scarta idealista:1"),
     ]
     # Scheda assente: resta il link al file.
     m = telegram.messaggio_file("dossier/idealista_9.md", "# T", github[1], dati=tmp_path)
@@ -276,9 +307,9 @@ def test_cli_notifica_file_manda_i_pulsanti_del_dossier(tmp_path, monkeypatch):
     assert main(["notifica-file", "dossier/idealista_1.md"]) == 0
     assert post.chiamate[-1][1]["disable_notification"] is False
     righe = post.chiamate[-1][1]["reply_markup"]["inline_keyboard"]
-    assert [p["callback_data"] for p in righe[0]] == [
-        "stato:interessante:idealista:1",
-        "stato:scartato:idealista:1",
+    assert [p["switch_inline_query_current_chat"] for p in righe[0]] == [
+        "/interessa idealista:1",
+        "/scarta idealista:1",
     ]
 
 
@@ -350,8 +381,15 @@ def test_cli_prova_trova_la_chat(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("requests.post", post)
     assert main(["telegram-prova", "--env", str(env)]) == 0
     assert "TELEGRAM_CHAT_ID=42" in env.read_text(encoding="utf-8")
-    assert post.chiamate[-1][1]["chat_id"] == "42"
-    assert TOKEN not in capsys.readouterr().out
+    assert [m for m, _ in post.chiamate][-2:] == ["sendMessage", "getMe"]
+    assert post.chiamate[-2][1]["chat_id"] == "42"
+    out = capsys.readouterr().out
+    assert TOKEN not in out and "/setinline" in out
+
+    # Con la modalità inline già attiva, niente promemoria.
+    monkeypatch.setattr("requests.post", PostFinto({"getMe": {"supports_inline_queries": True}}))
+    assert main(["telegram-prova", "--env", str(env)]) == 0
+    assert "/setinline" not in capsys.readouterr().out
 
 
 IMMOBILIARE = RADICE / "tests/fixtures/immobiliare"

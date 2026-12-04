@@ -175,10 +175,30 @@ def test_messaggio_ha_i_pulsanti_di_comando():
     riga = {"id": "idealista:1", "esito": "ok", "punteggio": 90, "motivi": []}
     m = telegram.messaggio(riga, None)
     assert m.azioni == [
-        ("👍 Interessa", "stato:interessante:idealista:1"),
-        ("👎 Scarta", "stato:scartato:idealista:1"),
+        ("👍 Interessa", "/interessa idealista:1"),
+        ("👎 Scarta", "/scarta idealista:1"),
     ]
-    assert all(len(d.encode()) <= 64 for _, d in m.azioni)  # limite di Telegram
+    assert all(len(c) <= 256 for _, c in m.azioni)  # limite di Telegram
+
+
+def test_comando_inserito_da_un_pulsante():
+    """Il pulsante mette ``@nomebot /scarta <id>`` nella casella di testo: è un comando."""
+    esito = comandi.interpreta(
+        [
+            messaggio(5, "@AgenteCasaBot /scarta idealista:1 troppo buio"),
+            messaggio(6, "@AgenteCasaBot  /interessa 2"),
+            messaggio(7, "@AgenteCasaBot ciao"),
+        ],
+        CHAT,
+        IDS,
+    )
+    righe = [c.riga() for c in esito.comandi]
+    assert [(r["immobile"], r["stato"], r.get("nota"), r["origine"]) for r in righe] == [
+        ("idealista:1", "scartato", "troppo buio", "comando"),
+        ("idealista:2", "interessante", None, "comando"),
+    ]
+    assert esito.risposte[:2] == ["✅ idealista:1 → scartato", "✅ idealista:2 → interessante"]
+    assert "Scrivi /aiuto" in esito.risposte[2]
 
 
 class PostFinto:

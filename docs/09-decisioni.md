@@ -337,8 +337,17 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 ## D15. Comandi da Telegram
 
 - **Pulsanti:** ogni notifica e ogni messaggio di un dossier hanno 👍 Interessa e 👎 Scarta.
-  Telegram non dice quando si preme un pulsante: vale l'ora di lettura (o quella del primo messaggio
-  scritto dopo, se è nella stessa lettura), così conta sempre l'ultima scelta.
+  Dal 4/12/2026 un tocco mette `@nomebot /interessa <id>` o `@nomebot /scarta <id>` nella casella
+  di testo (`switch_inline_query_current_chat`) e l'utente preme Invia: in chat resta il suo
+  messaggio e al giro successivo il bot conferma. **Perché:** la pressione di un pulsante classico
+  (`callback_query`) Telegram la tiene in coda solo per pochi minuti, mentre un messaggio resta
+  fino alla lettura. In una copia reale (4/12/2026) i pulsanti sparivano dalla coda dopo 2-3
+  minuti e un `/aiuto` c'era ancora dopo 10: con la lettura una volta all'ora i pulsanti non
+  arrivavano mai. Serve la modalità inline del bot (`/setinline` a @BotFather, una volta;
+  `telegram-prova` lo ricorda): se Telegram rifiuta i pulsanti, il messaggio parte senza, con
+  un avviso. Si accetta un tocco in più (Invia). Si leggono ancora i pulsanti classici dei
+  messaggi vecchi, se arrivano in tempo: per loro vale l'ora di lettura (o quella del primo
+  messaggio scritto dopo, se è nella stessa lettura), così conta sempre l'ultima scelta.
 - **Comandi:** `/interessa`, `/scarta [motivo]`, `/davisitare`, `/contattato`, `/visitato`,
   `/nota <testo>`, seguiti dall'id dell'immobile (`idealista:123`, `idealista_123`, o solo il
   numero se non è ambiguo; vale anche l'id di un'inserzione unita), più `/aiuto`.
@@ -346,7 +355,8 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   `getUpdates` dall'ultimo `update_id` letto (`data/telegram.json`). Ritardo: un giro, circa
   un'ora se il cron è puntuale (D2). La conferma arriva come messaggio silenzioso; quella sul pulsante, se Telegram la rifiuta
   perché è passato troppo tempo, si salta.
-- **Messaggio del pulsante aggiornato** (4/12/2026): quando il giro registra un pulsante, il
+- **Messaggio del pulsante aggiornato** (4/12/2026, solo per i pulsanti classici dei messaggi
+  vecchi): quando il giro registra un pulsante, il
   messaggio originale riceve in fondo una riga come "👎 Scartato, registrato il 4/12 alle 12:45"
   (ora italiana) e perde 👍 / 👎; i link "Apri su" restano. Se sullo stesso messaggio si sono
   premuti entrambi i pulsanti nello stesso giro, la riga dice l'ultimo, cioè quello che vale. Così
@@ -361,7 +371,8 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 - **Un solo lettore per token:** Telegram consegna ogni aggiornamento a chi chiama `getUpdates` per
   primo, e chi lo conferma lo toglie agli altri. Il token del bot va usato da un solo repository
   (niente `agente-casa comandi` in locale con lo stesso token). Se tra l'ultimo `update_id` salvato
-  e il primo ricevuto manca qualcosa, `agente-casa comandi` lo segnala con un `::warning::` nel
+  e il primo ricevuto manca qualcosa (aggiornamenti scaduti, come i pulsanti classici e le
+  ricerche inline, oppure letti da un altro programma), `agente-casa comandi` lo segnala con un `::warning::` nel
   riepilogo di Actions (il passo ha `continue-on-error`, quindi non fallisce) e registra quello che
   ha. Un `update_id` più basso dell'ultimo salvato non è un buco: Telegram può ripartire da un
   numero casuale dopo una settimana senza aggiornamenti.

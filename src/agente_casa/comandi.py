@@ -1,5 +1,9 @@
 """Comandi da Telegram: pulsanti 👍/👎 e comandi come ``/scarta <id>`` (D5, D15).
 
+I pulsanti 👍/👎 mettono il comando nella casella di testo (``@nomebot /scarta <id>``) e lo invii
+tu: un messaggio resta in coda su Telegram fino al giro orario, la pressione di un pulsante no.
+Si leggono ancora i pulsanti classici (``callback_data``) dei messaggi mandati prima.
+
 Il codice non scrive mai ``decisioni.yaml`` (regola 5). I comandi vanno in
 ``data/comandi.jsonl`` (solo aggiunte); l'agente, alla routine successiva, li riporta in
 ``decisioni.yaml``, perché ogni comando è una richiesta esplicita dell'utente. Nel frattempo
@@ -46,7 +50,8 @@ AIUTO = (
     "L'id è quello in fondo alle notifiche (es. idealista:12345678). "
     "I comandi si leggono a ogni giro orario e l'agente li riporta in decisioni.yaml."
 )
-_RE_COMANDO = re.compile(r"^/(\w+)(?:@\w+)?(?:\s+(\S+))?(?:\s+(.+))?$", re.S)
+# ``@nomebot`` davanti è quello che inseriscono i pulsanti 👍/👎 nella casella di testo.
+_RE_COMANDO = re.compile(r"^(?:@\w+\s+)?/(\w+)(?:@\w+)?(?:\s+(\S+))?(?:\s+(.+))?$", re.S)
 
 
 @dataclass
@@ -83,10 +88,7 @@ def etichetta_stato(stato: str) -> str:
 
 def _solo_link(markup: dict | None) -> list[list[dict]]:
     """Le righe della tastiera senza i pulsanti di comando: i link agli annunci restano."""
-    righe = [
-        [b for b in riga if "callback_data" not in b]
-        for riga in (markup or {}).get("inline_keyboard", [])
-    ]
+    righe = [[b for b in riga if "url" in b] for riga in (markup or {}).get("inline_keyboard", [])]
     return [r for r in righe if r]
 
 
@@ -165,9 +167,11 @@ class EsitoLettura:
 
 
 AVVISO_BUCO = (
-    "::warning::Telegram: {n} aggiornamenti (da {da} a {a}) letti da un altro programma con lo "
-    "stesso token del bot. Controlla che il token non sia usato altrove (un'altra copia del "
-    "repository, una prova locale) o rigeneralo da BotFather."
+    "::warning::Telegram: {n} aggiornamenti (da {da} a {a}) persi. Di solito sono pulsanti "
+    "classici dei messaggi vecchi o ricerche inline, che Telegram tiene solo pochi minuti; "
+    "altrimenti li ha letti un altro programma con lo stesso token del bot (un'altra copia del "
+    "repository, una prova locale): toglilo da lì o rigeneralo da BotFather. Un comando scritto "
+    "che non vedi confermato va ridato."
 )
 
 AVVISO_ALTRE_CHAT = (
@@ -260,7 +264,7 @@ def interpreta(
     """Trasforma gli aggiornamenti di ``getUpdates`` in comandi e risposte da mandare.
 
     ``ultimo`` è l'ultimo ``update_id`` salvato (``ultimo_update``): serve a segnalare in
-    ``avvisi`` gli aggiornamenti letti da un altro programma.
+    ``avvisi`` gli aggiornamenti persi (scaduti o letti da un altro programma).
     """
     esito = EsitoLettura()
     chat_id = str(chat_id).strip()

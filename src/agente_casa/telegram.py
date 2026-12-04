@@ -22,6 +22,7 @@ import html
 import json
 import os
 import re
+import sys
 from dataclasses import dataclass, field
 from datetime import datetime, time
 from pathlib import Path
@@ -95,7 +96,14 @@ class ClientTelegram:
         silenzioso: bool = False,
         azioni: list[tuple[str, str]] | None = None,
     ) -> None:
-        """``pulsanti``: link, uno per riga; ``azioni``: pulsanti di comando sulla prima riga."""
+        """``pulsanti``: link, uno per riga; ``azioni``: pulsanti di comando sulla prima riga.
+
+        Un pulsante di comando mette il comando nella casella di testo della chat
+        (``switch_inline_query_current_chat``) e lo invii tu: un messaggio resta in coda su
+        Telegram fino al giro successivo, la pressione di un pulsante classico scade dopo pochi
+        minuti (D15). Serve la modalità inline del bot (``/setinline`` a BotFather): se Telegram
+        rifiuta i pulsanti, il messaggio parte senza.
+        """
         dati: dict[str, Any] = {
             "chat_id": chat_id,
             "text": testo,
@@ -105,11 +113,25 @@ class ClientTelegram:
         }
         righe = []
         if azioni:
-            righe.append([{"text": t, "callback_data": d} for t, d in azioni])
+            righe.append([{"text": t, "switch_inline_query_current_chat": c} for t, c in azioni])
         righe.extend([{"text": t, "url": u}] for t, u in pulsanti or [])
         if righe:
             dati["reply_markup"] = {"inline_keyboard": righe}
-        self._chiama("sendMessage", dati)
+        try:
+            self._chiama("sendMessage", dati)
+        except ErroreTelegram as e:
+            if not azioni:
+                raise
+            print(
+                f"::warning::{e}; messaggio mandato senza 👍 / 👎: attiva la modalità inline del "
+                "bot con /setinline a @BotFather.",
+                file=sys.stderr,
+            )
+            self.invia(chat_id, testo, pulsanti, silenzioso)
+
+    def bot(self) -> dict:
+        """Dati del bot (``getMe``): nome utente e ``supports_inline_queries``."""
+        return self._chiama("getMe", {})
 
     def modifica_messaggio(
         self,
@@ -259,10 +281,11 @@ def pulsanti_email(immobile: dict | None, link_email: dict[str, str]) -> list[tu
 
 
 def azioni_stato(id_immobile: str) -> list[tuple[str, str]]:
-    """Pulsanti 👍 / 👎, letti da ``agente-casa comandi`` (D15)."""
+    """Pulsanti 👍 / 👎: mettono ``/interessa <id>`` o ``/scarta <id>`` nella casella di testo,
+    e il comando lo legge ``agente-casa comandi`` al giro successivo (D15)."""
     return [
-        ("👍 Interessa", f"stato:interessante:{id_immobile}"),
-        ("👎 Scarta", f"stato:scartato:{id_immobile}"),
+        ("👍 Interessa", f"/interessa {id_immobile}"),
+        ("👎 Scarta", f"/scarta {id_immobile}"),
     ]
 
 
