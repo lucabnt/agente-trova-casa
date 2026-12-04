@@ -171,6 +171,8 @@ uv run agente-casa punteggio --mostra 30
 - Non scegliere in base al `max` accanto al punteggio: considera favorevoli i dati mancanti.
 - Guarda i punteggi reali e metti `indagine` poco sotto quelli degli immobili che vorresti
   approfondire (l'agente ne indaga al massimo 5 per giro) e `notifica` uguale o più alta.
+- `verde` e `giallo` (facoltative) decidono il pallino degli avvisi su Telegram: 🟢 da `verde`, 🟡
+  da `giallo`, ⚪ sotto. Senza, valgono `notifica` + 10 e `notifica` + 5.
 
 Al giro successivo l'agente indaga anche gli immobili che ora superano `indagine` e non hanno un
 dossier.
@@ -337,6 +339,17 @@ Invia, e puoi aggiungere il motivo prima di inviare. I comandi si leggono a ogni
 conferma con un messaggio silenzioso. L'agente li riporta in `decisioni.yaml`. Il bot
 accetta comandi solo dalla tua chat.
 
+La prima riga di ogni messaggio dice cos'è, e il suo hashtag mostra con un tocco solo i messaggi
+di quel tipo:
+
+| Messaggio | Prima riga | Suono |
+|-----------|-----------|-------|
+| avviso di un immobile | 🏠 Nuovo, 📉 Ribasso, 🔁 Nuovo prezzo o ⚖️ Asta, il pallino 🟢 / 🟡 / ⚪ e il punteggio, `#avviso` | sì (non di notte) |
+| dossier | 📄 Dossier e il titolo, `#dossier` | sì |
+| report | 📊 Report, o 📅 Report settimanale, e il titolo, `#report` | no |
+| servizio (primo giro, altri immobili oltre i 10 per giro, prova) | ⚙️, `#sistema` | no |
+| conferma di un comando | ✅, 👍 o 👎 con l'id | no |
+
 **Link per Immobiliare.it (facoltativo).** Le sue email hanno solo un link di tracciamento personale,
 quindi di norma il pulsante "Apri su" manca. Per averlo aggiungi a `config/criteri.yaml`:
 
@@ -390,6 +403,9 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
 - Portali: solo Immobiliare.it, Idealista, Casa.it e Wikicasa. Di Casa.it si leggono solo gli avvisi
   di nuovi annunci e i riepiloghi giornalieri, di Wikicasa solo i nuovi annunci: gli altri tipi (per
   esempio i ribassi) diventano eventi `errore`, finché non c'è un esempio da cui scrivere il parser.
+- Un'email che il parser non legge si riprova a ogni giro per 7 giorni (`data/email_errori.txt`):
+  una correzione del parser arrivata dopo la recupera solo con un avvio manuale di `sync.yml` con
+  "rileggi tutte le email".
 - Gli annunci di Immobiliare.it non hanno il link: le email contengono solo un link di
   tracciamento personale, che non si conserva (nelle notifiche Telegram è facoltativo,
   passo 8).
@@ -401,4 +417,5 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
   riconosce da solo le email già elaborate.
 - I comandi da Telegram si leggono al giro successivo: circa un'ora al massimo se i giri sono
   regolari, anche molte ore se il cron di GitHub ritarda. Telegram li conserva per 24 ore: oltre
-  si perdono.
+  si perdono. Per questo 👍 / 👎 scrivono un comando da inviare invece di registrare il tocco, che
+  Telegram tiene solo pochi minuti.

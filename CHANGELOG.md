@@ -22,7 +22,7 @@ di ogni versione nuova.
   [config/gmail_filters.yaml](config/gmail_filters.yaml): nel primo tra i mittenti, nel secondo tra
   gli esclusi. Il primo filtro esclude anche l'oggetto "codice di verifica", così i codici di
   accesso restano in Posta in arrivo. Fallo dopo l'aggiornamento: un'email letta senza il
-  parser resta un errore e non viene rielaborata.
+  parser è un errore e si riprova solo finché è tra quelle degli ultimi 7 giorni.
 - Se usi Wikicasa, aggiungi allo stesso modo `noreply@notifiche.wikicasa.it` ai due filtri, dopo
   l'aggiornamento. Per leggere anche gli avvisi già arrivati spunta "Applica il filtro anche alle
   conversazioni corrispondenti".
@@ -33,6 +33,14 @@ di ogni versione nuova.
 - Lancia `uv run agente-casa punteggio`: se avvisa che le soglie sono irraggiungibili, tarale
   ([guida, passo 6](docs/guida-configurazione.md#tarare-le-soglie)). I tuoi criteri non cambiano da
   soli.
+- Se usi Telegram, attiva la modalità inline del bot: scrivi `/setinline` a @BotFather, scegli il
+  bot e manda un testo qualsiasi (per esempio `comando`). Senza, i messaggi arrivano senza 👍 / 👎
+  e `sync` lo segnala con un avviso ([guida, passo 8](docs/guida-configurazione.md#8-telegram-facoltativo)).
+- Usa il token del bot Telegram in un solo repository: non metterlo in un'altra copia e non lanciare
+  `agente-casa comandi` in locale con lo stesso token, perché chi legge i comandi per primo li toglie
+  agli altri.
+- Facoltativo: per i pallini degli avvisi su Telegram aggiungi `verde` e `giallo` sotto `soglie:`
+  dei tuoi criteri; senza, valgono `notifica` + 10 e `notifica` + 5.
 - Facoltativo: per il pulsante "Apri su" degli annunci di Immobiliare.it aggiungi `link_email: true`
   sotto `notifiche:` in `config/criteri.yaml`, dopo aver letto cosa comporta
   ([guida, passo 8](docs/guida-configurazione.md#8-telegram-facoltativo)).
@@ -40,8 +48,16 @@ di ogni versione nuova.
 ### Cosa c'è
 
 - **Soglie**: `agente-casa punteggio` avvisa se nessun immobile delle ricerche arriva a `indagine` o
-  `notifica`. Le soglie di mercato dell'esempio scendono a 30, 40 e 50: con i dati delle email quella
-  di notifica (85) non era raggiungibile.
+  `notifica`. Le soglie di mercato dell'esempio (e quelle predefinite) scendono a 30, 40 e 40, quelle
+  delle aste a 55, 65 e 75: con i dati delle email la notifica a 85 non era raggiungibile.
+- **Telegram, categorie**: la prima riga di ogni messaggio dice cos'è, con un'icona e un hashtag
+  che filtra la chat con un tocco: `#avviso` (🏠 nuovo, 📉 ribasso, 🔁 nuovo prezzo, ⚖️ asta),
+  `#dossier` (📄), `#report` (📊, 📅 settimanale), `#sistema` (⚙️). Negli avvisi il pallino 🟢 / 🟡 / ⚪
+  davanti al punteggio segue le nuove soglie `verde` e `giallo`. Suonano solo avvisi e dossier:
+  report e messaggi di servizio arrivano in silenzio.
+- **Telegram, 👍 / 👎**: un tocco scrive `/interessa <id>` o `/scarta <id>` nella casella di testo e
+  tu premi Invia. Prima la pressione del pulsante restava su Telegram solo pochi minuti e il giro
+  orario non la trovava più. I pulsanti dei messaggi vecchi si leggono ancora, se arrivano in tempo.
 - **Routine**: guardano anche i report e i dossier sui branch non uniti, così non ripetono le stesse
   novità, e indagano gli immobili sopra `indagine` che non hanno ancora un dossier.
 - **Telegram**: anche i messaggi dei dossier hanno i pulsanti verso gli annunci, e nei report gli
@@ -52,6 +68,19 @@ di ogni versione nuova.
   al primo giro della routine con novità; i dossier continuano ad arrivare a ogni giro.
 - **Comandi**: un pulsante vale dal momento in cui si legge, non dall'invio del messaggio: cambiare
   idea su un messaggio vecchio ora funziona.
+- **Comandi, conferma**: il giro conferma a Telegram solo gli aggiornamenti arrivati nel repository
+  (la lettura del giro successivo, con l'ultimo `update_id` del commit): se il push fallisce, i
+  comandi tornano e non si perdono, senza righe o risposte doppie. Se mancano aggiornamenti tra due
+  letture, il riepilogo di `sync` lo segnala con un avviso.
+- **Comandi, pulsanti classici dei messaggi vecchi**: quando il giro li registra, il messaggio
+  riceve in fondo una riga come "👎 Scartato, registrato il 4/12 alle 12:45" e perde 👍 / 👎; i link
+  agli annunci restano.
+- **Correzione**: un `TELEGRAM_CHAT_ID` con spazi o a-capo finali (capita copiando il segreto)
+  faceva ignorare tutti i comandi come se venissero da un'altra chat; ora si ripulisce, e i
+  messaggi ignorati compaiono come avviso nel riepilogo di `sync`.
+- **Email non lette**: un'email che il parser non ha letto va in `data/email_errori.txt` e si
+  riprova a ogni giro, finché è tra quelle degli ultimi 7 giorni; l'evento `errore` si registra una
+  volta sola. Così una correzione del parser recupera anche le email già arrivate.
 - **Ritardi di `sync`**: stime corrette nella documentazione.
 - **Correzioni**: `schemas/` sempre con fine riga LF; un `\n` di troppo in `ci.yml`.
 - **Casa.it**: parser degli avvisi di nuovi annunci e dei riepiloghi giornalieri (aste comprese), con ID
