@@ -22,6 +22,9 @@ Cosa toglie:
 - i nomi delle ricerche salvate, che di solito dicono zona e budget ("Centro 250k"): diventano
   ``Ricerca A``, ``Ricerca B``…;
 - i criteri della ricerca (prezzo massimo…) che Casa.it scrive sotto il nome.
+
+Non toglie la zona (comuni, vie, agenzie, ID degli annunci, descrizioni): per quella serve un file
+di corrispondenze con i luoghi di fantasia, vedi ``luoghi.py`` (``sanifica --luoghi``).
 """
 
 from __future__ import annotations
@@ -34,10 +37,14 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from email.message import EmailMessage, Message
 from email.utils import getaddresses, parseaddr
+from typing import TYPE_CHECKING
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from agente_casa.parsers.wikicasa import HOST_TRACCIAMENTO as HOST_TRACCIAMENTO_WIKICASA
 from agente_casa.parsers.wikicasa import annuncio_del_link
+
+if TYPE_CHECKING:
+    from agente_casa.luoghi import Luoghi
 
 NOME_SEGNAPOSTO = "Nome Cognome"
 EMAIL_SEGNAPOSTO = "utente@example.invalid"
@@ -265,6 +272,14 @@ def nomi_ricerche(msg: Message) -> list[str]:
     return sorted((n for n in nomi if n.strip()), key=len, reverse=True)
 
 
+def descrizioni_annunci(msg: Message) -> list[str]:
+    """Descrizioni degli annunci lette dai parser: le scrivono le agenzie e citano i luoghi."""
+    from agente_casa.parsers import elabora
+
+    esito = elabora(msg, "sanifica")
+    return [a.descrizione.valore for a in esito.annunci if a.descrizione.valore]
+
+
 def sostituisci_ricerche(testo: str, nomi: Iterable[str], ricerche: Ricerche) -> str:
     for nome in nomi:
         # Gli spazi possono diventare a capo (oggetti piegati, HTML spezzato).
@@ -274,12 +289,17 @@ def sostituisci_ricerche(testo: str, nomi: Iterable[str], ricerche: Ricerche) ->
 
 
 def sanifica_messaggio(
-    msg: Message, nomi_extra: Iterable[str] = (), ricerche: Ricerche | None = None
+    msg: Message,
+    nomi_extra: Iterable[str] = (),
+    ricerche: Ricerche | None = None,
+    luoghi: Luoghi | None = None,
 ) -> EmailMessage:
     """Restituisce un nuovo messaggio con la sola parte HTML ripulita e le intestazioni minime.
 
     I nomi delle ricerche salvate (es. "Centro 250k") diventano ``Ricerca A``, ``Ricerca B``…:
     passa lo stesso ``ricerche`` a tutte le email di un lotto per avere segnaposto coerenti.
+    Con ``luoghi`` anche comuni, vie, agenzie, ID e descrizioni diventano di fantasia: passa lo
+    stesso oggetto a tutto il lotto, così lo stesso annuncio ha sempre lo stesso ID.
     """
     html = _parte_html(msg)
     if html is None:
@@ -290,12 +310,16 @@ def sanifica_messaggio(
     ricerche = ricerche if ricerche is not None else Ricerche()
     nomi_r = nomi_ricerche(msg)
     nomi = [*_nomi_dal_messaggio(msg), *nomi_extra]
-    pulito = _spezza_righe_lunghe(sostituisci_ricerche(sanifica_html(html, nomi), nomi_r, ricerche))
+    pulito = sostituisci_ricerche(sanifica_html(html, nomi), nomi_r, ricerche)
+    if luoghi is not None:
+        pulito = luoghi.html(pulito, descrizioni_annunci(msg))
+    pulito = _spezza_righe_lunghe(pulito)
 
     nuovo = EmailMessage(policy=email.policy.default.clone(utf8=True))
     nuovo["From"] = mittente
     oggetto = " ".join(str(msg.get("Subject", "")).split())
-    nuovo["Subject"] = sostituisci_ricerche(sanifica_html(oggetto, nomi), nomi_r, ricerche)
+    oggetto = sostituisci_ricerche(sanifica_html(oggetto, nomi), nomi_r, ricerche)
+    nuovo["Subject"] = luoghi.testo(oggetto) if luoghi is not None else oggetto
     nuovo["Date"] = msg.get("Date", "")
     nuovo.set_content(pulito, subtype="html", charset="utf-8", cte="8bit")
     return nuovo

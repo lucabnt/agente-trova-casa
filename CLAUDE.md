@@ -49,7 +49,8 @@ Ci sono due ruoli, con regole diverse:
 - `src/agente_casa/cli.py`: tutti i comandi `agente-casa`; `sorgenti.py` legge `.mbox`/`.eml`,
   `gmail.py` legge da Gmail.
 - `src/agente_casa/sanifica.py`, `privacy.py`, `campioni.py`: da mbox/eml a esempi ripuliti, controllo
-  dei dati personali e scelta di un campione che copre tutti i casi.
+  dei dati personali e scelta di un campione che copre tutti i casi. `luoghi.py`: luoghi, ID e
+  descrizioni di fantasia (`sanifica --luoghi`, file di corrispondenze fuori dal repository).
 - `src/agente_casa/copertura.py`: report di copertura dei campi per portale (D7 punto 5).
 - `src/agente_casa/doppioni.py`, `consolida.py`, `archivio.py`: da annunci a immobili in `data/`
   (regole sui doppioni, storico prezzi, eventi, indice). Rielaborare le stesse email non cambia nulla;
@@ -78,6 +79,7 @@ uv run pytest
 uv run ruff check . ; uv run ruff format --check .
 uv run agente-casa schemi                                      # rigenera schemas/
 uv run agente-casa sanifica <file.mbox> --uscita tests/fixtures  # esempi ripuliti
+uv run agente-casa sanifica <file.mbox> --scegli --luoghi <fuori/luoghi.yaml>  # zona di fantasia
 uv run agente-casa parse <file.mbox|.eml>
 uv run agente-casa copertura <file.mbox>
 uv run agente-casa consolida <file.mbox> --dati <cartella> --unioni 20   # oppure --gmail

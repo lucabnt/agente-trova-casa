@@ -10,12 +10,44 @@ Le email di avviso contengono nome, indirizzo email, token delle ricerche e link
 
 - Passale dal sanificatore: `uv run agente-casa sanifica <file.mbox|.eml> --uscita <cartella>`.
 - Rileggi il risultato: il sanificatore toglie i dati che conosce, non quelli che non si aspetta.
-- Il sanificatore **non nasconde la zona**: comuni, vie, prezzi e annunci restano. Un esempio dice
-  dove cerchi casa: se non vuoi che si sappia, sostituisci comuni e indirizzi a mano prima di
-  condividerlo, e rigenera l'expected.
+- Il sanificatore da solo **non nasconde la zona**: comuni, vie, agenzie, ID degli annunci e
+  descrizioni dicono dove cerchi casa. Per sostituirli con luoghi di fantasia usa `--luoghi` con
+  un file di corrispondenze (vedi sotto), poi rigenera gli expected.
 - `tests/test_privacy.py` deve restare verde. In locale puoi elencare in `.dati-personali.txt`
   (ignorato da git) nome, cognome e altri dati tuoi, uno per riga: il test li cerca in tutti gli
-  esempi.
+  esempi. Una riga `luoghi: <percorso>` aggiunge i luoghi reali del file di corrispondenze.
+
+### Luoghi di fantasia
+
+Scrivi il file di corrispondenze **fuori dal repository**, per esempio nella tua cartella utente:
+contiene la tua zona e non va mai committato.
+
+```yaml
+chiave: una frase qualsiasi   # facoltativa: con la stessa chiave gli ID di fantasia non cambiano
+luoghi:                       # testo reale: testo di fantasia
+  Comune Vero: Arlo
+  Frazione Vera: Gavessano
+  Via Vera: Via Giovanni Nava
+  Agenzia Vera Srl: Agenzia Alfa Srl
+  Tribunale Vero: Valdora     # anche la città del tribunale delle aste
+  "(XX)": "(VD)"              # la sigla della provincia
+```
+
+```powershell
+uv run agente-casa sanifica <file.mbox> --uscita tests/fixtures --scegli --luoghi <file.yaml>
+uv run pytest tests/test_golden.py --aggiorna-golden
+```
+
+- I testi elencati si sostituiscono a parole intere, anche in MAIUSCOLO, con le entità HTML
+  (`Citt&agrave;`) e nella forma degli URL (`agenzia-vera-srl` nel logo di Idealista).
+- Gli ID degli annunci di Idealista, Casa.it e Wikicasa e i numeri delle foto diventano numeri di
+  fantasia della stessa lunghezza, uguali in tutte le email del lotto. Gli ID provvisori
+  `h-<hash>` di Immobiliare.it si ricalcolano dal titolo nuovo quando rigeneri gli expected.
+- Le descrizioni degli annunci diventano "Descrizione di esempio dell'annuncio.", seguita solo
+  dalle parole dell'asta che i parser leggono (tribunale, procedura con un numero di fantasia,
+  lotto, data). Se una descrizione non si trova nell'HTML il comando lo dice: sostituiscila a mano.
+- Un luogo reale rimasto blocca l'esempio, come un nome. Elenca anche le frazioni, le zone e le
+  vie che compaiono nei titoli: il comando sostituisce solo quello che elenchi.
 
 Per le vulnerabilità vedi [SECURITY.md](SECURITY.md).
 

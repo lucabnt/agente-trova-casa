@@ -33,6 +33,7 @@ def _sanifica(args: argparse.Namespace) -> int:
     import json
 
     from agente_casa.campioni import CASI, candidate, casi_scoperti, scegli
+    from agente_casa.luoghi import ErroreLuoghi, Luoghi
     from agente_casa.parsers import elabora
     from agente_casa.privacy import carica_dati_personali
     from agente_casa.sanifica import Ricerche, sanifica_messaggio
@@ -41,20 +42,29 @@ def _sanifica(args: argparse.Namespace) -> int:
     uscita = Path(args.uscita)
     dati_personali = carica_dati_personali(Path.cwd()) + list(args.nome)
     ricerche = Ricerche()  # stessi segnaposto per tutto il lotto
+    luoghi = None
+    if args.luoghi:
+        try:
+            luoghi = Luoghi.carica(Path(args.luoghi))
+        except ErroreLuoghi as e:
+            print(f"errore: {e}", file=sys.stderr)
+            return 2
+        dati_personali += luoghi.reali()  # un luogo reale rimasto blocca l'esempio
     rifiutati = 0
     if not args.scegli:
         for i, (rif, msg) in enumerate(leggi_email(Path(args.sorgente))):
             esito = elabora(msg, rif)
             portale = esito.portale.value if esito.portale else "sconosciuto"
-            dati = sanifica_messaggio(msg, args.nome, ricerche).as_bytes()
+            dati = sanifica_messaggio(msg, args.nome, ricerche, luoghi).as_bytes()
             nome = f"{i:04d}-{esito.tipo.nome if esito.tipo else 'sconosciuto'}.eml"
             rifiutati += not _scrivi_esempio(dati, uscita / portale / nome, dati_personali)
+        _avvisi_luoghi(luoghi)
         return 1 if rifiutati else 0
 
     scelte = scegli(candidate(Path(args.sorgente)), massimo=args.massimo)
     indice = []
     for c in sorted(scelte, key=lambda c: (c.portale, c.nome_file)):
-        dati = sanifica_messaggio(c.msg, args.nome, ricerche).as_bytes()
+        dati = sanifica_messaggio(c.msg, args.nome, ricerche, luoghi).as_bytes()
         percorso = uscita / c.portale / f"{c.nome_file}.eml"
         if _scrivi_esempio(dati, percorso, dati_personali):
             casi = sorted(k for k in c.casi if k in CASI)
@@ -73,7 +83,19 @@ def _sanifica(args: argparse.Namespace) -> int:
         newline="\n",
     )
     print(f"{len(indice)} esempi; casi non presenti nell'archivio: {', '.join(scoperti) or '-'}")
+    _avvisi_luoghi(luoghi)
     return 1 if rifiutati else 0
+
+
+def _avvisi_luoghi(luoghi) -> None:
+    if luoghi is None:
+        return
+    for avviso in dict.fromkeys(luoghi.avvisi):
+        print(f"ATTENZIONE: {avviso}", file=sys.stderr)
+    print(
+        "Luoghi di fantasia applicati: rigenera gli expected "
+        "(`uv run pytest tests/test_golden.py --aggiorna-golden`) e rileggi gli esempi."
+    )
 
 
 def annunci_json(annunci) -> list[dict]:
@@ -537,6 +559,11 @@ def _parser() -> argparse.ArgumentParser:
         action="append",
         default=[],
         help="nome da togliere ovunque (ripetibile), oltre a quelli trovati nell'email",
+    )
+    p.add_argument(
+        "--luoghi",
+        help="file YAML, fuori dal repository, con i luoghi reali e quelli di fantasia: "
+        "sostituisce comuni, vie, agenzie, ID degli annunci e descrizioni",
     )
     p.set_defaults(func=_sanifica)
 

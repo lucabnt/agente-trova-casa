@@ -7,6 +7,7 @@ from collections.abc import Iterable
 from pathlib import Path
 from urllib.parse import parse_qsl, urlsplit
 
+from agente_casa.luoghi import Luoghi
 from agente_casa.sanifica import (
     CRITERI_SEGNAPOSTO,
     EMAIL_SEGNAPOSTO,
@@ -19,7 +20,10 @@ from agente_casa.sanifica import (
 )
 
 # File locale, non committato, con un dato personale per riga (nome, cognome, indirizzi…).
+# Una riga ``luoghi: <percorso>`` aggiunge i luoghi reali del file di corrispondenze di
+# ``sanifica --luoghi`` (tenuto fuori dal repository): nessun esempio deve contenerli.
 FILE_DATI_PERSONALI = ".dati-personali.txt"
+_RE_RIGA_LUOGHI = re.compile(r"^luoghi:\s*(?P<percorso>.+)$", re.I)
 
 INTESTAZIONI_AMMESSE = {"from", "subject", "date", "mime-version", "content-type",
                         "content-transfer-encoding"}  # fmt: skip
@@ -32,8 +36,17 @@ def carica_dati_personali(radice: Path) -> list[str]:
     percorso = radice / FILE_DATI_PERSONALI
     if not percorso.exists():
         return []
-    righe = percorso.read_text(encoding="utf-8").splitlines()
-    return [r.strip() for r in righe if r.strip() and not r.startswith("#")]
+    dati: list[str] = []
+    for riga in percorso.read_text(encoding="utf-8").splitlines():
+        riga = riga.strip()
+        if not riga or riga.startswith("#"):
+            continue
+        if m := _RE_RIGA_LUOGHI.match(riga):
+            file_luoghi = Path(m.group("percorso").strip().strip("\"'")).expanduser()
+            dati.extend(Luoghi.carica(radice / file_luoghi).reali())
+        else:
+            dati.append(riga)
+    return dati
 
 
 def problemi(testo: str, dati_personali: Iterable[str] = ()) -> list[str]:

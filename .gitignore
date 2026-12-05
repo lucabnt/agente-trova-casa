@@ -24,3 +24,5 @@ __pycache__/
 
 # Dati personali locali usati dal test sulla privacy
 .dati-personali.txt
+# File di corrispondenze dei luoghi (sanifica --luoghi): va tenuto fuori dal repository
+*luoghi*.yaml

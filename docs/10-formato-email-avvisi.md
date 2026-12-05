@@ -6,7 +6,7 @@ Analisi di un archivio reale di **1.906 email** ricevute tra il 28/10/2025 e il 
 
 Le ricerche salvate erano due, in due zone diverse; negli esempi i loro nomi sono sostituiti da `Ricerca A` e `Ricerca B`.
 
-> L'archivio contiene dati personali: nome, indirizzo email, token delle ricerche, identificativi del destinatario e link di tracciamento personali. **Non va committato.** Gli esempi per i test si ricavano con il sanificatore ([doc 9, D4](09-decisioni.md#d4-dati-in-file-separati-per-autore)). Gli esempi qui sotto sono ricostruiti, con indirizzi di fantasia.
+> L'archivio contiene dati personali: nome, indirizzo email, token delle ricerche, identificativi del destinatario e link di tracciamento personali. **Non va committato.** Gli esempi per i test si ricavano con il sanificatore ([doc 9, D4](09-decisioni.md#d4-dati-in-file-separati-per-autore)). Gli esempi qui sotto sono ricostruiti, con indirizzi di fantasia. Negli esempi di test comuni, vie, agenzie, ID degli annunci e descrizioni sono di fantasia: il sanificatore li sostituisce con `--luoghi` e un file di corrispondenze tenuto fuori dal repository ([CONTRIBUTING](../CONTRIBUTING.md#luoghi-di-fantasia)).
 
 ## 10.1 Confronto rapido
 

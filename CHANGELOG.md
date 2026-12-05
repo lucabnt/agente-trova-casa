@@ -66,6 +66,11 @@ di ogni versione nuova.
   riconoscono dai dati in `data/`.
 - **Sanificatore**: di `utm_link` di Idealista resta solo il ruolo del link, senza il codice del
   suggerimento; il controllo della privacy segnala i codici rimasti nei parametri degli URL.
+- **Sanificatore, luoghi di fantasia**: `agente-casa sanifica --luoghi <file>` sostituisce in modo
+  coerente comuni, frazioni, vie, agenzie, ID degli annunci, numeri delle foto e descrizioni con
+  valori di fantasia, letti da un file di corrispondenze tenuto fuori dal repository
+  ([CONTRIBUTING](CONTRIBUTING.md#luoghi-di-fantasia)). Una riga `luoghi: <percorso>` in
+  `.dati-personali.txt` fa cercare a `tests/test_privacy.py` i luoghi reali in tutti gli esempi.
 - **Workflow**: le azioni sono fissate all'hash del commit e Dependabot le aggiorna una volta al
   mese; `ci.yml` e `notify.yml` non tengono le credenziali git dopo il checkout.
 - **Repository pubblico**: `SECURITY.md` (segnalazioni private), `CONTRIBUTING.md`, modelli per le

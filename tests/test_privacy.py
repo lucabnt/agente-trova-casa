@@ -1,7 +1,8 @@
 """Nessun esempio di test e nessun file pubblico per l'agente contiene dati personali (D4, D12).
 
 Oltre agli schemi generici, il test cerca i dati elencati nel file locale `.dati-personali.txt`
-(non committato), se esiste.
+(non committato), se esiste: nome, cognome e, con una riga `luoghi: <percorso>`, i luoghi
+reali del file di corrispondenze di `sanifica --luoghi`.
 """
 
 from pathlib import Path
