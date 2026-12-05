@@ -18,6 +18,21 @@ di ogni versione nuova.
 
 ### Da fare nella tua copia
 
+- **La storia del repository pubblico è stata riscritta** (5/12/2026), prima di renderlo pubblico:
+  negli esempi di test i luoghi, le vie, le agenzie, gli ID degli annunci e le descrizioni reali
+  sono diventati di fantasia. Nella tua copia privata `git pull upstream main` non funziona più
+  come prima: la prima volta allinea così (i tuoi `data/`, `dossier/`, `bozze/`, `report/`,
+  `config/*.yaml` e `decisioni.yaml` non sono nel repository pubblico e restano come sono):
+  ```powershell
+  git fetch upstream
+  git merge upstream/main --allow-unrelated-histories -X theirs -m "Allinea al repository pubblico riscritto"
+  ```
+  Se avevi modificato un workflow nella tua copia (per esempio le righe del cron in `sync.yml`),
+  controlla che la modifica ci sia ancora. Dalla volta dopo `git pull upstream main` torna come
+  prima.
+- Consigliato: rifai `uv run agente-casa gmail-token` e aggiorna il segreto `GOOGLE_REFRESH_TOKEN`.
+  Il nuovo token chiede solo la lettura di Gmail; quello vecchio (`gmail.modify`) continua a
+  funzionare, ma permetterebbe anche di spostare o cestinare email.
 - Se usi Casa.it, aggiungi `noreply@casa.it` ai due filtri Gmail come in
   [config/gmail_filters.yaml](config/gmail_filters.yaml): nel primo tra i mittenti, nel secondo tra
   gli esclusi. Il primo filtro esclude anche l'oggetto "codice di verifica", così i codici di
@@ -45,6 +60,17 @@ di ogni versione nuova.
   ([guida, passo 8](docs/guida-configurazione.md#8-telegram-facoltativo)).
 
 ### Cosa c'è
+
+- **Gmail in sola lettura**: `gmail-token` chiede `gmail.readonly` invece di `gmail.modify`. Le
+  etichette `casa/elaborata` e `casa/errore` non sono più previste: le email già elaborate si
+  riconoscono dai dati in `data/`.
+- **Sanificatore**: di `utm_link` di Idealista resta solo il ruolo del link, senza il codice del
+  suggerimento; il controllo della privacy segnala i codici rimasti nei parametri degli URL.
+- **Workflow**: le azioni sono fissate all'hash del commit e Dependabot le aggiorna una volta al
+  mese; `ci.yml` e `notify.yml` non tengono le credenziali git dopo il checkout.
+- **Repository pubblico**: `SECURITY.md` (segnalazioni private), `CONTRIBUTING.md`, modelli per le
+  issue (con l'avviso di non incollare email vere) e per le pull request, riassunto in inglese nel
+  README. I documenti di progettazione dicono cosa non è stato realizzato.
 
 - **Soglie**: `agente-casa punteggio` avvisa se nessun immobile delle ricerche arriva a `indagine` o
   `notifica`. Le soglie di mercato dell'esempio (e quelle predefinite) scendono a 30, 40 e 40, quelle
