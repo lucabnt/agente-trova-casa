@@ -1,0 +1,33 @@
+name: Problema
+description: Un comando, un workflow o una notifica non fa quello che dovrebbe.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Cosa succede e cosa ti aspettavi
+    validations:
+      required: true
+  - type: textarea
+    id: come
+    attributes:
+      label: Come riprodurlo
+      description: Il comando o il workflow (sync, notify, ci) e i passi.
+  - type: input
+    id: versione
+    attributes:
+      label: Versione
+      description: L'ultima versione nel CHANGELOG della tua copia, o il commit (`git log -1 --format=%h`).
+  - type: textarea
+    id: log
+    attributes:
+      label: Messaggio d'errore
+      description: Solo la parte utile del log. Togli token, indirizzi email e link personali.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Dati personali
+      options:
+        - label: Nella issue non ci sono token, segreti, indirizzi email o dati della mia ricerca.
+          required: true

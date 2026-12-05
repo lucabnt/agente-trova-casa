@@ -3,7 +3,8 @@
 Un agente che segue la ricerca della casa al posto tuo, a partire dalle **email di avviso** dei
 portali immobiliari italiani (oggi Immobiliare.it, Idealista, Casa.it e Wikicasa).
 
-- Legge gli avvisi che arrivano a un Gmail dedicato, **senza scansionare i portali** e senza login.
+- Legge gli avvisi che arrivano a un Gmail dedicato, in **sola lettura**, **senza scansionare i
+  portali** e senza login.
 - Unisce gli annunci dello stesso immobile su portali e agenzie diversi, tiene lo storico dei prezzi
   e segnala nuovi immobili, ribassi, ritorni online e nuovi tentativi d'asta.
 - Applica i **tuoi criteri** (un file YAML) con un punteggio a regole, deterministico e spiegato.
@@ -16,6 +17,14 @@ portali immobiliari italiani (oggi Immobiliare.it, Idealista, Casa.it e Wikicasa
 Tutto gira su **GitHub Actions** e in file versionati: nessun server, nessuna chiave API a
 pagamento. cron-job.org, se lo usi, avvia soltanto il workflow. L'agente non invia mai messaggi ad
 agenzie o ad altri: le bozze le mandi tu.
+
+> **In English.** An agent that follows your house hunt in Italy from the email alerts of
+> Italian property portals (Immobiliare.it, Idealista, Casa.it, Wikicasa). A GitHub Actions
+> workflow reads the alerts from a dedicated Gmail account (read-only), merges duplicate listings
+> across portals, keeps the price history and scores each property with your rules. An AI agent
+> such as Claude Code then writes reports and drafts that you send yourself. Everything runs in a
+> private copy of this repository: this public one contains no personal data. Documentation is
+> in Italian; start from the [setup guide](docs/guida-configurazione.md).
 
 ![Schema architetturale](docs/architettura.svg)
 
@@ -64,6 +73,7 @@ Infine dai la copia privata, e solo quella, al tuo agente come contesto (passo 7
 | `tests/` | test, con email di avviso reali ripulite dal sanificatore |
 | `docs/` | guida, decisioni e documenti di progettazione |
 | `PRIVACY.md` | informativa sulla privacy dell'app OAuth |
+| `SECURITY.md`, `CONTRIBUTING.md` | come segnalare una vulnerabilità e come contribuire |
 
 ## Limiti attuali
 
@@ -85,6 +95,8 @@ Infine dai la copia privata, e solo quella, al tuo agente come contesto (passo 7
 |-----------|-----------|
 | [Guida alla configurazione](docs/guida-configurazione.md) | **da qui si parte** |
 | [Novità](CHANGELOG.md) | le versioni e cosa fare nella tua copia privata quando aggiorni |
+| [Contribuire](CONTRIBUTING.md) | ambiente di sviluppo, esempi ripuliti, parser e pull request |
+| [Sicurezza](SECURITY.md) | segnalazioni private, permessi e cosa fare se un segreto esce |
 | [Registro delle decisioni](docs/09-decisioni.md) | le scelte in vigore: prevale sui documenti 1-8 |
 | [Motore di priorità](docs/05-motore-priorita.md) | criteri e punteggio; il linguaggio in vigore è nella sezione 5.8 |
 | [Struttura delle email di avviso](docs/10-formato-email-avvisi.md) | tipi di email, campi e marcatori di Immobiliare.it, Idealista, Casa.it e Wikicasa |
@@ -107,7 +119,9 @@ uv run ruff check . ; uv run ruff format --check .
 
 Le regole di sviluppo sono in [CLAUDE.md](CLAUDE.md): nessun dato personale nei file committati
 (gli esempi passano da `agente-casa sanifica` e `tests/test_privacy.py` deve restare verde), campi
-strutturati solo dai parser deterministici, nessun invio di messaggi ad altri.
+strutturati solo dai parser deterministici, nessun invio di messaggi ad altri. Per contribuire
+leggi [CONTRIBUTING.md](CONTRIBUTING.md); le vulnerabilità si segnalano in privato
+([SECURITY.md](SECURITY.md)).
 
 ## Licenza
 

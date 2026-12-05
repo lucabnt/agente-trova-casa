@@ -1,0 +1,19 @@
+name: Proposta
+description: Un portale nuovo, un criterio, un miglioramento della guida o dell'agente.
+labels: ["proposta"]
+body:
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Cosa proponi e perché
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Alternative considerate
+  - type: markdown
+    attributes:
+      value: |
+        Prima di proporre un comportamento nuovo, guarda il [registro delle decisioni](https://github.com/lucabnt/agente-trova-casa/blob/main/docs/09-decisioni.md):
+        alcune scelte (niente invii ad agenzie, niente scansione dei portali, niente server) sono volute.

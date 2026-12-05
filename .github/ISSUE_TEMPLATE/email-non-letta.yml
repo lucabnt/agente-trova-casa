@@ -1,0 +1,44 @@
+name: Email di avviso non letta
+description: Un'email di un portale finisce tra gli errori o dà dati sbagliati.
+title: "[email] "
+labels: ["parser"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Non incollare l'email così com'è**: contiene il tuo nome, il tuo indirizzo e i token
+        delle tue ricerche. Ripuliscila prima con
+        `uv run agente-casa sanifica <file.eml> --uscita <cartella>` e rileggi il risultato.
+        Il sanificatore non nasconde la zona: se non vuoi che si sappia dove cerchi, sostituisci
+        a mano comuni e indirizzi.
+  - type: dropdown
+    id: portale
+    attributes:
+      label: Portale
+      options: [Immobiliare.it, Idealista, Casa.it, Wikicasa, Altro]
+    validations:
+      required: true
+  - type: input
+    id: oggetto
+    attributes:
+      label: Oggetto dell'email
+      description: Senza il nome della ricerca, se dice la zona o il budget.
+  - type: textarea
+    id: cosa
+    attributes:
+      label: Cosa succede
+      description: L'evento `errore` in `data/eventi/`, il motivo, o il campo sbagliato e il valore giusto.
+    validations:
+      required: true
+  - type: textarea
+    id: esempio
+    attributes:
+      label: Esempio ripulito
+      description: Allega il file .eml prodotto da `agente-casa sanifica` (puoi trascinarlo qui).
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Dati personali
+      options:
+        - label: Ho controllato che nella issue e negli allegati non ci siano nome, indirizzi email, token o link personali.
+          required: true

@@ -17,6 +17,12 @@ dependencies = [
     "tzdata>=2024.1",  # fusi orari anche su Windows (silenzio notturno)
 ]
 
+[project.urls]
+Homepage = "https://github.com/lucabnt/agente-trova-casa"
+Documentation = "https://github.com/lucabnt/agente-trova-casa/blob/main/docs/guida-configurazione.md"
+Issues = "https://github.com/lucabnt/agente-trova-casa/issues"
+Changelog = "https://github.com/lucabnt/agente-trova-casa/blob/main/CHANGELOG.md"
+
 [project.scripts]
 agente-casa = "agente_casa.cli:main"
 

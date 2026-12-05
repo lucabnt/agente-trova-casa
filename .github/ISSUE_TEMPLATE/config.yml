@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilità di sicurezza
+    url: https://github.com/lucabnt/agente-trova-casa/security/advisories/new
+    about: Segnalala in privato, non con una issue pubblica (vedi SECURITY.md).
+  - name: Guida alla configurazione
+    url: https://github.com/lucabnt/agente-trova-casa/blob/main/docs/guida-configurazione.md
+    about: Passo per passo, con i problemi frequenti in fondo.
