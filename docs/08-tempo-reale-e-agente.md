@@ -1,6 +1,6 @@
 # 8. Tempismo e agente investigatore
 
-> **Superato in parte da [doc 9](09-decisioni.md) (27/11/2026).** Il job orario gira su GitHub Actions e fa solo la selezione rapida a regole (D2). L'agente investigatore è una routine di Claude Code con il piano Pro, 3 volte al giorno più la domenica (D3): il dossier arriva al giro successivo, non insieme alla notifica. Il bot Telegram non ha un server: i pulsanti si leggono al giro successivo (D5). "Invia richiesta" e "Modifica bozza" da Gmail sono sostituiti dalla bozza copiabile da Telegram (D6).
+> **Superato in parte da [doc 9](09-decisioni.md) (27/11/2026).** Il job orario gira su GitHub Actions e fa solo la selezione rapida a regole (D2). L'agente investigatore è una routine di Claude Code con il piano Pro, 3 volte al giorno più la domenica (D3): il dossier arriva al giro successivo, non insieme alla notifica. Il bot Telegram non ha un server: i pulsanti si leggono al giro successivo (D5). "Invia richiesta" e "Modifica bozza" da Gmail sono sostituiti dalla bozza copiabile da Telegram (D6). L'idempotenza non usa l'etichetta `casa/elaborata`: le email già elaborate si riconoscono dai dati in `data/`, e il permesso Gmail è in sola lettura (D6).
 
 Due esigenze cambiano il disegno iniziale:
 

@@ -2,7 +2,7 @@
 
 > **Per configurare l'account segui la [guida alla configurazione](guida-configurazione.md)**: questo documento è la progettazione iniziale.
 >
-> **Superato in parte da [doc 9](09-decisioni.md) (27/11/2026).** L'account dedicato è solo in ingresso (D6): il permesso `gmail.send` non serve; Sheets e Drive servono solo se lo Sheet resta come vista (D4). I segreti stanno nei segreti di GitHub Actions del repository privato (D2). Le etichette `casa/agenzie` e l'uso dell'indirizzo per i contatti escono dall'ambito.
+> **Superato in parte da [doc 9](09-decisioni.md) (27/11/2026).** L'account dedicato è solo in ingresso (D6): il permesso `gmail.send` non serve; Sheets e Drive servono solo se lo Sheet resta come vista (D4). I segreti stanno nei segreti di GitHub Actions del repository privato (D2). Il permesso Gmail è solo `gmail.readonly` (D6): le etichette `casa/elaborata` e `casa/errore` e la tabella dei permessi qui sotto sono del primo disegno. Le etichette `casa/agenzie` e l'uso dell'indirizzo per i contatti escono dall'ambito.
 
 L'obiettivo è un'**identità digitale per i tuoi agenti**, separata dalla tua casella personale. Si usa per la casa e per i progetti futuri.
 

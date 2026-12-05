@@ -46,8 +46,8 @@ repository pubblico non può essere privata, quindi:
 
 1. Crea un nuovo account Gmail, solo per gli avvisi.
 2. Crea le etichette `casa/avvisi` e `casa/sistema` (Impostazioni → Etichette; `casa/avvisi` è
-   un'etichetta `avvisi` dentro `casa`). Puoi creare anche `casa/elaborata` e `casa/errore`:
-   sono previste, ma il workflow per ora non le applica.
+   un'etichetta `avvisi` dentro `casa`). Il workflow legge soltanto: non applica etichette e
+   non sposta email.
 3. Crea i due filtri descritti in [config/gmail_filters.yaml](../config/gmail_filters.yaml)
    (Impostazioni → Filtri e indirizzi bloccati → Crea un nuovo filtro):
    - **avvisi:** nel campo **Contiene le parole** (non in "Da")
@@ -102,8 +102,9 @@ Idealista gli avvisi immediati). Il ritardo dell'agente dipende soprattutto da q
    ```powershell
    uv run agente-casa gmail-token --client <file json scaricato>
    ```
-   Si apre il browser: accedi con l'**account dedicato** e accetta. Le credenziali finiscono in
-   `.env`, ignorato da git; il comando non le stampa.
+   Si apre il browser: accedi con l'**account dedicato** e accetta. Il permesso chiesto è solo di
+   lettura (`gmail.readonly`): il programma non può inviare, spostare o cancellare email. Le
+   credenziali finiscono in `.env`, ignorato da git; il comando non le stampa.
 7. Prova la lettura, che fa solo richieste GET:
    ```powershell
    uv run agente-casa gmail-prova --massimo 20
@@ -412,8 +413,8 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
   `da_verificare` e pesano sul punteggio `massimo`.
 - Aste: offerta minima e termine per le offerte mancano quasi sempre nelle email.
 - Nessuna distanza dal lavoro: le email non hanno le coordinate.
-- Le etichette `casa/elaborata` e `casa/errore` non vengono ancora applicate: il workflow
-  riconosce da solo le email già elaborate.
+- Il workflow legge Gmail in sola lettura (`gmail.readonly`) e non applica etichette: riconosce
+  da solo le email già elaborate.
 - I comandi da Telegram si leggono al giro successivo: circa un'ora al massimo se i giri sono
   regolari, anche molte ore se il cron di GitHub ritarda. Telegram li conserva per 24 ore: oltre
   si perdono. Per questo 👍 / 👎 copiano un comando da inviare invece di registrare il tocco, che

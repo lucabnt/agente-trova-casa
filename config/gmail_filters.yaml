@@ -5,10 +5,6 @@
 etichette:
   - nome: casa/avvisi
     uso: avvisi dei portali con parser, da elaborare
-  - nome: casa/elaborata
-    uso: già letta dalla pipeline (la applicherà sync.yml; gmail-prova non la tocca)
-  - nome: casa/errore
-    uso: parsing fallito o campi chiave mancanti, da controllare (D7 punto 4)
   - nome: casa/sistema
     uso: altre email dei portali (registrazione, conferme, newsletter) e portali senza parser
 

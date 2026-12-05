@@ -1,5 +1,7 @@
 # 4. Ricerche multi-piattaforma
 
+> **Progettazione iniziale, non ancora realizzata.** Il generatore dei link per i portali non c'è: le ricerche si creano a mano su ogni portale e `config/ricerche.yaml` le elenca soltanto (passo 3 della [guida](guida-configurazione.md)). Le email non lette dal parser non ricevono l'etichetta `casa/errore`: restano in `data/email_errori.txt` (doc 9, D7).
+
 Il problema: oggi la stessa ricerca va ricreata a mano su 5 portali, ognuno con filtri e nomi delle zone diversi. Quando cambi idea (budget, zone), la devi rifare dappertutto.
 
 La soluzione: **una sola definizione della ricerca** (`config/ricerche.yaml`), da cui si generano le ricerche per ogni portale.

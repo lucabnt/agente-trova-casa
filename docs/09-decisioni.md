@@ -136,14 +136,14 @@ L'account dedicato riceve gli avvisi e basta: **non si usa per contattare le age
 **Conseguenze:**
 - RF-25 cambia: niente invio da Gmail.
 - RF-29 (riassunto delle risposte delle agenzie) esce dall'ambito. Lo stato si aggiorna con un comando Telegram o in `decisioni.yaml`.
-- Il permesso OAuth `gmail.send` non serve più: bastano `gmail.modify` (etichette) oppure `gmail.readonly` più le etichette applicate dai filtri. Oggi `gmail-token` chiede `gmail.modify`, per poter applicare in futuro `casa/elaborata` e `casa/errore`, ma il codice fa solo richieste GET.
+- Il permesso OAuth `gmail.send` non serve più. Dalla 0.2.0 `gmail-token` chiede solo `gmail.readonly` (prima `gmail.modify`): il codice fa solo richieste GET e le email già elaborate si riconoscono dai dati in `data/`, quindi le etichette `casa/elaborata` e `casa/errore` non servono. Chi ottenesse il token non può spostare, etichettare né cestinare email. I token vecchi con `gmail.modify` continuano a funzionare, perché il rinnovo non chiede un permesso preciso.
 
 ## D7. Estrazione: parser deterministici e test su esempi reali
 
 1. Un parser per portale, basato sui marcatori stabili del template (vedi [doc 10](10-formato-email-avvisi.md)).
 2. Normalizzatori comuni per i formati italiani (prezzi, m², locali, piano), con test unitari.
 3. Test "golden": ogni esempio ripulito in `tests/fixtures/<portale>/` ha il suo `*.expected.json`. La CI blocca qualsiasi modifica che rompe un portale.
-4. Niente LLM nei workflow. Un'email che il parser non gestisce diventa un evento `errore` in `data/eventi/`, con portale e motivo; l'email non conta come elaborata (resta in `data/email_errori.txt`) e si riprova a ogni giro senza un nuovo evento, così la correzione del parser la recupera se arriva entro 7 giorni dall'email, e dopo serve un avvio manuale di `sync.yml` con "rileggi tutte le email"; la routine lo segnala nel riepilogo e può proporre la correzione con una PR e un nuovo esempio di test. L'etichetta `casa/errore` in Gmail è prevista ma non ancora applicata.
+4. Niente LLM nei workflow. Un'email che il parser non gestisce diventa un evento `errore` in `data/eventi/`, con portale e motivo; l'email non conta come elaborata (resta in `data/email_errori.txt`) e si riprova a ogni giro senza un nuovo evento, così la correzione del parser la recupera se arriva entro 7 giorni dall'email, e dopo serve un avvio manuale di `sync.yml` con "rileggi tutte le email"; la routine lo segnala nel riepilogo e può proporre la correzione con una PR e un nuovo esempio di test. In Gmail non si applicano etichette: il permesso è in sola lettura (D6).
 5. Sorveglianza: il report settimanale mostra la copertura di ogni campo per portale, per scoprire i cambi di formato che non fanno fallire il parser. Idealista l'ha già fatto, a giugno 2026.
 
 ## D8. Arricchimento dalla pagina dell'annuncio

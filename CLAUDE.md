@@ -91,7 +91,7 @@ uv run agente-casa comandi --dati <cartella> --prova           # comandi da Tele
 uv run agente-casa notifica-file dossier/<file>.md             # riassunto su Telegram (lo usa notify.yml)
 ```
 
-Gmail (`src/agente_casa/gmail.py`): solo richieste GET, nessun invio e nessuna modifica alle
-etichette (anche `sync.yml` per ora legge soltanto). Le credenziali stanno in `.env` (ignorato da
+Gmail (`src/agente_casa/gmail.py`): permesso `gmail.readonly`, solo richieste GET, nessun invio e
+nessuna modifica alle etichette. Le credenziali stanno in `.env` (ignorato da
 git) e, per `sync.yml`, nei segreti della copia privata; etichette e filtri sono documentati in
 `config/gmail_filters.yaml`.

@@ -7,8 +7,8 @@ del repository. Non c'è un servizio centrale: nessun dato arriva agli autori de
 
 Con il tuo consenso, dato una volta con `agente-casa gmail-token`, il programma legge le email di
 avviso dei portali immobiliari nell'etichetta `casa/avvisi` dell'account Gmail che scegli. Il
-permesso richiesto è `gmail.modify`, pensato per spostare in futuro le email già elaborate; oggi
-il codice fa solo richieste di lettura e non invia, cancella o modifica email.
+permesso richiesto è `gmail.readonly`: il programma può solo leggere, e non può inviare, spostare,
+etichettare o cancellare email.
 
 ## Dove finiscono i dati
 
@@ -30,4 +30,8 @@ cancellare la tua copia del repository.
 
 ## Contatti
 
-Per domande apri una issue sul repository pubblico del progetto.
+Per domande generali apri una issue sul repository pubblico del progetto, senza dati personali.
+Per una questione che riguarda i tuoi dati, o un dato personale finito dove non deve, scrivi in
+privato con la segnalazione privata di GitHub
+([Security → Report a vulnerability](https://github.com/lucabnt/agente-trova-casa/security/advisories/new)),
+come spiegato in [SECURITY.md](SECURITY.md).

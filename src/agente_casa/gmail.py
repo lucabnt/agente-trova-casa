@@ -1,8 +1,9 @@
 """Lettura degli avvisi da Gmail (fase 0): autorizzazione locale e lettura per etichetta.
 
 Il modulo fa solo richieste GET: non invia email (regola 4), non cambia etichette e non cancella.
-Il permesso chiesto è ``gmail.modify`` perché il workflow orario dovrà poi applicare
-``casa/elaborata`` (D2, D6); in questa fase non viene usato per scrivere.
+Il permesso chiesto è ``gmail.readonly``: chi ottenesse il token non potrebbe spostare, etichettare
+o cestinare email. I token creati prima della 0.2.0 con ``gmail.modify`` funzionano ancora, perché
+il rinnovo non chiede un permesso preciso: conviene comunque rifarli (CHANGELOG).
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ from collections.abc import Iterator
 from email.message import EmailMessage
 from pathlib import Path
 
-PERMESSI = ["https://www.googleapis.com/auth/gmail.modify"]
+PERMESSI = ["https://www.googleapis.com/auth/gmail.readonly"]
 API = "https://gmail.googleapis.com/gmail/v1/users/me"
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 VARIABILI = ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN")
@@ -104,7 +105,9 @@ def sessione(conf: dict[str, str]):
         token_uri=TOKEN_URI,
         client_id=conf["GOOGLE_CLIENT_ID"],
         client_secret=conf["GOOGLE_CLIENT_SECRET"],
-        scopes=PERMESSI,
+        # Nessun permesso nel rinnovo: vale quello concesso al consenso, così un token vecchio
+        # (gmail.modify) non si rompe passando a gmail.readonly.
+        scopes=None,
     )
     return AuthorizedSession(cred)
 
