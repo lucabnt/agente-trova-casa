@@ -337,14 +337,13 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
 ## D15. Comandi da Telegram
 
 - **Pulsanti:** ogni notifica e ogni messaggio di un dossier hanno 👍 Interessa e 👎 Scarta.
-  Dal 5/12/2026 un pulsante è un link `https://t.me/<nomebot>?text=/scarta <id>`: un tocco
-  riapre la chat del bot con il comando già scritto nella casella e l'utente preme Invia. Il nome
-  del bot si chiede con `getMe`; se il bot non ne ha uno, il pulsante copia il comando
-  (`copy_text`), da incollare e inviare, come dal 4/12/2026. Il modo più rapido è **rispondere al messaggio** dell'immobile: 👍, 👎 con
+  Dal 4/12/2026 un tocco copia `/interessa <id>` o `/scarta <id>` (`copy_text`) e l'utente lo
+  incolla e lo invia. Il modo più rapido è **rispondere al messaggio** dell'immobile: 👍, 👎 con
   il motivo dopo se serve, un comando senza id (`/visitato`, `/scarta troppo buio`) o un testo
   qualsiasi, che diventa una nota. L'id si prende dai pulsanti del messaggio citato (anche da
   quelli vecchi) o dal testo, dove negli avvisi è l'ultima riga; un id scritto nel comando vince.
   Un cambio di stato in risposta aggiorna il messaggio citato come un pulsante classico (sotto).
+  Dal 5/12/2026 avvisi e dossier con 👍 / 👎 lo ricordano nell'ultima riga, in corsivo.
   **Perché:** serve un messaggio dell'utente. La pressione di un pulsante classico
   (`callback_query`) Telegram la tiene in coda solo per pochi minuti, mentre un messaggio resta
   fino alla lettura: in una copia reale (4/12/2026) i pulsanti sparivano dalla coda dopo 2-3
@@ -352,10 +351,12 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   mai. La prima soluzione, lo stesso giorno, metteva `@nomebot /scarta <id>` nella casella
   (`switch_inline_query_current_chat`, con la modalità inline del bot): ma il testo che inizia
   con `@nomebot` è una ricerca inline, Telegram aspetta i risultati dal bot e intanto non
-  mostra Invia, e il bot, letto una volta all'ora, non risponde mai. Il parametro `text` dei
-  link `t.me/<nome>` (documentato da Telegram per i nomi utente pubblici) scrive invece il testo
-  nella casella senza inviarlo, e un testo che inizia con `/` non è una ricerca inline. Si
-  leggono ancora i pulsanti dei messaggi vecchi (classici, che copiano e con `@nomebot` davanti): per i pulsanti vale
+  mostra Invia, e il bot, letto una volta all'ora, non risponde mai. Il 5/12/2026 si è provato
+  un link `https://t.me/<nomebot>?text=/scarta <id>`, che scrive il testo nella casella senza
+  inviarlo: funziona su Telegram Desktop, ma Telegram per Android ignora il testo quando il link
+  porta alla chat già aperta, cioè proprio quella del bot. Il pulsante che copia funziona
+  ovunque; dal telefono la risposta al messaggio resta più rapida. Si leggono ancora i pulsanti
+  dei messaggi vecchi (classici, link con `?text=` e comandi con `@nomebot` davanti): per i pulsanti vale
   l'ora di lettura (o quella del primo messaggio scritto dopo, se è nella stessa lettura), così
   conta sempre l'ultima scelta.
 - **Comandi:** `/interessa`, `/scarta [motivo]`, `/davisitare`, `/contattato`, `/visitato`,

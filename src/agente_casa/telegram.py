@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, time
 from pathlib import Path
 from typing import Any, Protocol
-from urllib.parse import parse_qs, quote, urlsplit
+from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
 from agente_casa.gmail import leggi_env
@@ -49,14 +49,9 @@ class Post(Protocol):
     def __call__(self, url: str, *, json: dict, timeout: float) -> Any: ...
 
 
-def link_comando(nome_bot: str, comando: str) -> str:
-    """Link che apre la chat del bot con ``comando`` già scritto nella casella, da inviare."""
-    return f"https://t.me/{nome_bot}?text={quote(comando, safe='')}"
-
-
 def comando_del_pulsante(pulsante: dict) -> str | None:
-    """Il comando di un pulsante 👍/👎, di qualunque tipo: link con ``?text=`` (attuali),
-    ``copy_text`` o ricerca inline (messaggi vecchi). ``None`` per un link a un annuncio."""
+    """Il comando di un pulsante 👍/👎, di qualunque tipo: ``copy_text`` (attuali), link
+    ``t.me/<bot>?text=`` o ricerca inline (messaggi vecchi). ``None`` per un link a un annuncio."""
     if copia := (pulsante.get("copy_text") or {}).get("text"):
         return copia
     if inline := pulsante.get("switch_inline_query_current_chat"):
@@ -89,7 +84,6 @@ class ClientTelegram:
             post = requests.post
         self._token = token
         self._post = post
-        self._nome_bot: str | None = None
 
     def _chiama(self, metodo: str, dati: dict) -> Any:
         r = self._post(f"{API}/bot{self._token}/{metodo}", json=dati, timeout=30)
@@ -117,12 +111,11 @@ class ClientTelegram:
     ) -> None:
         """``pulsanti``: link, uno per riga; ``azioni``: pulsanti di comando sulla prima riga.
 
-        Un pulsante di comando è un link ``t.me/<bot>?text=<comando>``: riapre la chat con il
-        comando già scritto nella casella e l'utente preme Invia. Un messaggio resta in coda su
-        Telegram fino al giro successivo; la pressione di un pulsante classico scade dopo pochi
-        minuti e una ricerca inline (``@nomebot …``) aspetta una risposta che il bot, letto una
-        volta all'ora, non dà (D15). Se il bot non ha un nome utente, il pulsante copia il
-        comando (``copy_text``).
+        Un pulsante di comando copia il comando (``copy_text``): lo incolli nella chat e lo
+        invii. Un messaggio resta in coda su Telegram fino al giro successivo; la pressione di un
+        pulsante classico scade dopo pochi minuti, una ricerca inline (``@nomebot …``) aspetta
+        una risposta che il bot, letto una volta all'ora, non dà, e un link
+        ``t.me/<bot>?text=`` su Android non scrive il testo nella chat già aperta (D15).
         """
         dati: dict[str, Any] = {
             "chat_id": chat_id,
@@ -133,25 +126,11 @@ class ClientTelegram:
         }
         righe = []
         if azioni:
-            nome = self.nome_bot()
-            righe.append(
-                [
-                    {"text": t, "url": link_comando(nome, c)}
-                    if nome
-                    else {"text": t, "copy_text": {"text": c}}
-                    for t, c in azioni
-                ]
-            )
+            righe.append([{"text": t, "copy_text": {"text": c}} for t, c in azioni])
         righe.extend([{"text": t, "url": u}] for t, u in pulsanti or [])
         if righe:
             dati["reply_markup"] = {"inline_keyboard": righe}
         self._chiama("sendMessage", dati)
-
-    def nome_bot(self) -> str:
-        """Nome utente del bot (``getMe``), chiesto una volta sola."""
-        if self._nome_bot is None:
-            self._nome_bot = self._chiama("getMe", {}).get("username") or ""
-        return self._nome_bot
 
     def modifica_messaggio(
         self,
@@ -300,6 +279,14 @@ def pulsanti_email(immobile: dict | None, link_email: dict[str, str]) -> list[tu
     ]
 
 
+# In coda ai messaggi con 👍 / 👎: il modo più rapido, soprattutto dal telefono. Senza ":"
+# dopo una parola, perché ``comandi.id_citato`` non lo scambi per un id.
+SUGGERIMENTO_RISPOSTA = (
+    "<i>↩️ Rispondi a questo messaggio con 👍 o 👎 (e il motivo), /visitato o un testo, "
+    "che diventa una nota.</i>"
+)
+
+
 def azioni_stato(id_immobile: str) -> list[tuple[str, str]]:
     """Pulsanti 👍 / 👎: copiano ``/interessa <id>`` o ``/scarta <id>``, da incollare e inviare;
     il comando lo legge ``agente-casa comandi`` al giro successivo (D15)."""
@@ -358,6 +345,7 @@ def messaggio(
     if riga["esito"] == "da_verificare":
         righe.append("<i>Un requisito obbligatorio non si può ancora controllare.</i>")
     righe.append(f"<code>{e(riga['id'])}</code>")
+    righe.append(SUGGERIMENTO_RISPOSTA)
 
     pulsanti = (pulsanti_annunci(immobile) + pulsanti_email(immobile, link_email or {}))[:3]
     return Messaggio("\n".join(righe), pulsanti, azioni_stato(riga["id"]))
@@ -511,6 +499,7 @@ def messaggio_file(
         pulsanti = pulsanti_annunci(immobile)
         if immobile:
             azioni = azioni_stato(immobile["id"])
+            testo_html += "\n\n" + SUGGERIMENTO_RISPOSTA
     if link:
         pulsanti.append(("Apri su GitHub", link))
     return Messaggio(testo_html, pulsanti, azioni, silenzioso=not dossier)

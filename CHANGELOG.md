@@ -57,8 +57,8 @@ di ogni versione nuova.
 - **Telegram, risposte**: per un immobile basta rispondere al suo messaggio con 👍, 👎 (e il motivo,
   se vuoi), un comando senza id come `/visitato`, o un testo qualsiasi, che diventa una nota. Un
   cambio di stato aggiorna il messaggio come un pulsante.
-- **Telegram, 👍 / 👎**: un tocco scrive `/interessa <id>` o `/scarta <id>` nella casella di testo
-  e resta da premere Invia (se il bot non ha un nome utente, il comando si copia e si incolla).
+- **Telegram, 👍 / 👎**: un tocco copia `/interessa <id>` o `/scarta <id>`, da incollare e inviare.
+  Avvisi e dossier ricordano nell'ultima riga che si può rispondere al messaggio con 👍 o 👎.
   Prima la pressione del pulsante restava su Telegram solo pochi minuti e il giro orario non la
   trovava più. I pulsanti dei messaggi vecchi si leggono ancora, se arrivano in tempo.
 - **Routine**: guardano anche i report e i dossier sui branch non uniti, così non ripetono le stesse

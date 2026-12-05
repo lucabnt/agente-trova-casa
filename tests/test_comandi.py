@@ -195,20 +195,14 @@ AVVISO = {
     "reply_markup": {
         "inline_keyboard": [
             [
-                {
-                    "text": "👍 Interessa",
-                    "url": "https://t.me/casa_bot?text=%2Finteressa%20idealista%3A2",
-                },
-                {
-                    "text": "👎 Scarta",
-                    "url": "https://t.me/casa_bot?text=%2Fscarta%20idealista%3A2",
-                },
+                {"text": "👍 Interessa", "copy_text": {"text": "/interessa idealista:2"}},
+                {"text": "👎 Scarta", "copy_text": {"text": "/scarta idealista:2"}},
             ],
             [{"text": "Apri su idealista", "url": "https://example.org/2"}],
         ]
     },
 }
-# Messaggio di un dossier: l'id non è nel testo, solo nei pulsanti (che copiano, come prima).
+# Messaggio di un dossier: l'id non è nel testo, solo nei pulsanti.
 DOSSIER = {
     "message_id": 91,
     "text": "📄 Dossier · Bilocale #dossier\nIn breve.",
@@ -274,6 +268,10 @@ def test_id_citato_dai_pulsanti_vecchi():
     }
     assert comandi.id_citato({"reply_markup": vecchio}, ids) == "idealista:2"
     assert comandi.id_citato({"reply_markup": inline}, ids) == "idealista:1"
+    url = "https://t.me/b?text=%2Fscarta%20idealista%3A2"
+    link = {"inline_keyboard": [[{"text": "👎", "url": url}]]}
+    assert comandi.id_citato({"reply_markup": link}, ids) == "idealista:2"
+    assert comandi._solo_link(link) == []
     assert comandi.id_citato({"text": "✅ idealista:2 → scartato"}, ids) == "idealista:2"
     assert comandi.id_citato({"text": "niente"}, ids) is None
     assert comandi.id_citato(None, ids) is None

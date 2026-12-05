@@ -2,11 +2,12 @@
 
 Per un immobile basta rispondere al suo messaggio: 👍 o 👎 (con il motivo dopo, se vuoi), un
 comando senza id (``/scarta troppo buio``) o un testo qualsiasi, che diventa una nota. I pulsanti
-👍/👎 sono link ``t.me/<bot>?text=/scarta <id>`` che scrivono il comando nella casella: resta da
-premere Invia. Un messaggio resta in coda su Telegram fino al giro orario; la pressione di un
-pulsante classico no, e una ricerca inline (``@nomebot …``) aspetta una risposta che il bot non
-dà. Si leggono ancora i pulsanti dei messaggi mandati prima: classici (``callback_data``), che
-copiano il comando (``copy_text``) e i comandi con ``@nomebot`` davanti.
+👍/👎 copiano il comando completo (``/scarta <id>``), da incollare e inviare, e i messaggi lo
+ricordano in coda. Un messaggio resta in coda su Telegram fino al giro orario; la pressione di un
+pulsante classico no, una ricerca inline (``@nomebot …``) aspetta una risposta che il bot non dà,
+e un link ``t.me/<bot>?text=`` su Android non scrive il testo nella chat già aperta. Si leggono
+ancora i pulsanti dei messaggi mandati prima: classici (``callback_data``), link con ``?text=`` e
+comandi con ``@nomebot`` davanti.
 
 Il codice non scrive mai ``decisioni.yaml`` (regola 5). I comandi vanno in
 ``data/comandi.jsonl`` (solo aggiunte); l'agente, alla routine successiva, li riporta in
