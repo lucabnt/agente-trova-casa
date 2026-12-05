@@ -1,0 +1,20 @@
+# Aggiornamenti delle azioni dei workflow (fissate all'hash del commit) e delle dipendenze Python.
+# Nella tua copia privata puoi chiudere queste pull request: gli aggiornamenti arrivano dal
+# repository pubblico (passo 9 della guida).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      azioni:
+        patterns: ["*"]
+
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      dipendenze:
+        patterns: ["*"]
