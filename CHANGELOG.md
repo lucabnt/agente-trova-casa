@@ -56,10 +56,10 @@ di ogni versione nuova.
   report e messaggi di servizio arrivano in silenzio.
 - **Telegram, risposte**: per un immobile basta rispondere al suo messaggio con 👍, 👎 (e il motivo,
   se vuoi), un comando senza id come `/visitato`, o un testo qualsiasi, che diventa una nota. Un
-  cambio di stato aggiorna il messaggio come un pulsante.
-- **Telegram, 👍 / 👎**: un tocco copia `/interessa <id>` o `/scarta <id>`, da incollare e inviare.
-  Avvisi e dossier ricordano nell'ultima riga che si può rispondere al messaggio con 👍 o 👎.
-  Prima la pressione del pulsante restava su Telegram solo pochi minuti e il giro orario non la
+  cambio di stato aggiorna il messaggio come un pulsante. Avvisi e dossier lo ricordano
+  nell'ultima riga, in corsivo.
+- **Telegram, 👍 / 👎**: un tocco copia `/interessa <id>` o `/scarta <id>`, da incollare e inviare
+  (un link che lo scrive nella casella non va su Telegram per Android, D15). Prima la pressione del pulsante restava su Telegram solo pochi minuti e il giro orario non la
   trovava più. I pulsanti dei messaggi vecchi si leggono ancora, se arrivano in tempo.
 - **Routine**: guardano anche i report e i dossier sui branch non uniti, così non ripetono le stesse
   novità, e indagano gli immobili sopra `indagine` che non hanno ancora un dossier.

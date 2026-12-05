@@ -118,7 +118,7 @@ def id_citato(msg: dict | None, ids: dict[str, str]) -> str | None:
     """Immobile del messaggio a cui l'utente risponde.
 
     Prima i pulsanti (``/scarta <id>``, anche quelli vecchi), poi il testo, dalla fine:
-    negli avvisi l'id è l'ultima riga.
+    negli avvisi l'id è la riga sopra l'invito a rispondere, che non ne contiene.
     """
     if not msg:
         return None

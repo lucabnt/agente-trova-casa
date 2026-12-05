@@ -333,9 +333,9 @@ messaggi dei dossier hanno i pulsanti 👍 Interessa e 👎 Scarta e, per Ideali
 `/interessa <id>`, `/davisitare <id>`, `/contattato <id>`, `/visitato <id>`, `/nota <id> <testo>` e
 `/aiuto`. Il modo più rapido è **rispondere al messaggio** dell'immobile (sul telefono, scorrilo
 verso sinistra): 👍, 👎 seguito dal motivo se vuoi, `/visitato` o un altro comando senza id, o un
-testo qualsiasi, che diventa una nota: l'ultima riga di ogni avviso lo ricorda. Un tocco su
-👍 o 👎 copia il comando completo (`/scarta <id>`): incollalo nella chat e invialo. I comandi si leggono a ogni giro e il bot
-conferma con un messaggio silenzioso. L'agente li riporta in `decisioni.yaml`. Il bot
+testo qualsiasi, che diventa una nota: l'ultima riga di ogni avviso e di ogni dossier lo ricorda.
+Un tocco su 👍 o 👎 copia il comando completo (`/scarta <id>`): incollalo nella chat e invialo. I
+comandi si leggono a ogni giro e il bot conferma con un messaggio silenzioso. L'agente li riporta in `decisioni.yaml`. Il bot
 accetta comandi solo dalla tua chat.
 
 La prima riga di ogni messaggio dice cos'è, e il suo hashtag mostra con un tocco solo i messaggi

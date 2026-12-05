@@ -312,6 +312,8 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   primo giro, "altri N immobili" e prova del bot. Le conferme dei comandi cominciano con lo
   stato (✅, 👍, 👎). Suonano solo avvisi e dossier; report, conferme e messaggi di servizio
   arrivano sempre senza suono.
+- **Ultima riga:** avvisi e dossier con 👍 / 👎 finiscono con l'invito, in corsivo, a rispondere
+  al messaggio con 👍, 👎, un comando o una nota (D15).
 - **Da `notify.yml`:** al push di un dossier nuovo o aggiornato, o di un report nuovo, titolo e
   ultima sezione "In breve" (di qualsiasi livello) con il link al file su GitHub e, per i dossier,
   i pulsanti 👍 / 👎 (D15) e quelli verso gli annunci online con un link (senza "In breve", l'inizio del file, tagliato a 900 caratteri).
@@ -341,9 +343,11 @@ Precisa D5. Le notifiche si attivano con due segreti della copia privata, `TELEG
   incolla e lo invia. Il modo più rapido è **rispondere al messaggio** dell'immobile: 👍, 👎 con
   il motivo dopo se serve, un comando senza id (`/visitato`, `/scarta troppo buio`) o un testo
   qualsiasi, che diventa una nota. L'id si prende dai pulsanti del messaggio citato (anche da
-  quelli vecchi) o dal testo, dove negli avvisi è l'ultima riga; un id scritto nel comando vince.
+  quelli vecchi) o dal testo, dove negli avvisi è la riga in `codice` sopra l'invito a
+  rispondere; un id scritto nel comando vince.
   Un cambio di stato in risposta aggiorna il messaggio citato come un pulsante classico (sotto).
-  Dal 5/12/2026 avvisi e dossier con 👍 / 👎 lo ricordano nell'ultima riga, in corsivo.
+  Dal 5/12/2026 avvisi e dossier con 👍 / 👎 lo ricordano nell'ultima riga, in corsivo
+  ("↩️ Rispondi a questo messaggio con 👍 o 👎…"), che non contiene id.
   **Perché:** serve un messaggio dell'utente. La pressione di un pulsante classico
   (`callback_query`) Telegram la tiene in coda solo per pochi minuti, mentre un messaggio resta
   fino alla lettura: in una copia reale (4/12/2026) i pulsanti sparivano dalla coda dopo 2-3
