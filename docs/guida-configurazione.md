@@ -333,8 +333,9 @@ messaggi dei dossier hanno i pulsanti 👍 Interessa e 👎 Scarta e, per Ideali
 `/interessa <id>`, `/davisitare <id>`, `/contattato <id>`, `/visitato <id>`, `/nota <id> <testo>` e
 `/aiuto`. Il modo più rapido è **rispondere al messaggio** dell'immobile (sul telefono, scorrilo
 verso sinistra): 👍, 👎 seguito dal motivo se vuoi, `/visitato` o un altro comando senza id, o un
-testo qualsiasi, che diventa una nota. Un tocco su 👍 o 👎 copia il comando completo
-(`/scarta <id>`): incollalo nella chat e invialo. I comandi si leggono a ogni giro e il bot
+testo qualsiasi, che diventa una nota. Un tocco su 👍 o 👎 scrive il comando completo
+(`/scarta <id>`) nella casella di testo: premi Invia (Telegram può chiederti prima di aprire il
+link). I comandi si leggono a ogni giro e il bot
 conferma con un messaggio silenzioso. L'agente li riporta in `decisioni.yaml`. Il bot
 accetta comandi solo dalla tua chat.
 
@@ -416,5 +417,5 @@ Non ci sono conflitti con i tuoi file, perché il repository pubblico non contie
   riconosce da solo le email già elaborate.
 - I comandi da Telegram si leggono al giro successivo: circa un'ora al massimo se i giri sono
   regolari, anche molte ore se il cron di GitHub ritarda. Telegram li conserva per 24 ore: oltre
-  si perdono. Per questo 👍 / 👎 copiano un comando da inviare invece di registrare il tocco, che
+  si perdono. Per questo 👍 / 👎 scrivono un comando da inviare invece di registrare il tocco, che
   Telegram tiene solo pochi minuti.

@@ -80,19 +80,33 @@ def test_invia_con_pulsanti_e_errori_senza_token():
     assert TOKEN not in str(e.value)
 
 
-def test_invia_pulsanti_che_copiano_il_comando():
-    """Niente ricerca inline: con il bot letto una volta all'ora resterebbe in attesa e
-    Telegram non lascerebbe inviare il messaggio."""
-    post = PostFinto()
+def test_invia_pulsanti_che_scrivono_il_comando():
+    """Un link t.me/<bot>?text= mette il comando nella casella e resta solo Invia. Niente ricerca
+    inline: con il bot letto una volta all'ora resterebbe in attesa e Telegram non lascerebbe
+    inviare il messaggio."""
+    post = PostFinto({"getMe": {"username": "casa_bot"}})
     client = telegram.ClientTelegram(TOKEN, post)
     link = [("Apri", "https://example.org/1")]
     client.invia("42", "ciao", link, azioni=[("👎 Scarta", "/scarta idealista:1")])
-    assert len(post.chiamate) == 1
-    assert post.chiamate[0][1]["reply_markup"] == {
+    client.invia("42", "ciao", azioni=[("👍 Interessa", "/interessa idealista:1")])
+    assert [m for m, _ in post.chiamate] == ["getMe", "sendMessage", "sendMessage"]
+    url = "https://t.me/casa_bot?text=%2Fscarta%20idealista%3A1"
+    assert post.chiamate[1][1]["reply_markup"] == {
         "inline_keyboard": [
-            [{"text": "👎 Scarta", "copy_text": {"text": "/scarta idealista:1"}}],
+            [{"text": "👎 Scarta", "url": url}],
             [{"text": "Apri", "url": "https://example.org/1"}],
         ]
+    }
+    assert telegram.comando_del_pulsante({"url": url}) == "/scarta idealista:1"
+    assert telegram.comando_del_pulsante({"url": "https://example.org/1?text=x"}) is None
+
+
+def test_invia_pulsanti_che_copiano_senza_nome_del_bot():
+    post = PostFinto({"getMe": {}})
+    client = telegram.ClientTelegram(TOKEN, post)
+    client.invia("42", "ciao", azioni=[("👎 Scarta", "/scarta idealista:1")])
+    assert post.chiamate[-1][1]["reply_markup"] == {
+        "inline_keyboard": [[{"text": "👎 Scarta", "copy_text": {"text": "/scarta idealista:1"}}]]
     }
 
 
@@ -287,12 +301,12 @@ def test_cli_notifica_file_manda_i_pulsanti_del_dossier(tmp_path, monkeypatch):
     Path("data/immobili/idealista_1.json").write_text(json.dumps(scheda), encoding="utf-8")
     Path("dossier").mkdir()
     Path("dossier/idealista_1.md").write_text("# T\n\n## In breve\nOk.", encoding="utf-8")
-    post = PostFinto({"sendMessage": {}})
+    post = PostFinto({"sendMessage": {}, "getMe": {"username": "casa_bot"}})
     monkeypatch.setattr("requests.post", post)
     assert main(["notifica-file", "dossier/idealista_1.md"]) == 0
     assert post.chiamate[-1][1]["disable_notification"] is False
     righe = post.chiamate[-1][1]["reply_markup"]["inline_keyboard"]
-    assert [p["copy_text"]["text"] for p in righe[0]] == [
+    assert [telegram.comando_del_pulsante(p) for p in righe[0]] == [
         "/interessa idealista:1",
         "/scarta idealista:1",
     ]

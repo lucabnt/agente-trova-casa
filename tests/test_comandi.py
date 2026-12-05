@@ -195,14 +195,20 @@ AVVISO = {
     "reply_markup": {
         "inline_keyboard": [
             [
-                {"text": "👍 Interessa", "copy_text": {"text": "/interessa idealista:2"}},
-                {"text": "👎 Scarta", "copy_text": {"text": "/scarta idealista:2"}},
+                {
+                    "text": "👍 Interessa",
+                    "url": "https://t.me/casa_bot?text=%2Finteressa%20idealista%3A2",
+                },
+                {
+                    "text": "👎 Scarta",
+                    "url": "https://t.me/casa_bot?text=%2Fscarta%20idealista%3A2",
+                },
             ],
             [{"text": "Apri su idealista", "url": "https://example.org/2"}],
         ]
     },
 }
-# Messaggio di un dossier: l'id non è nel testo, solo nei pulsanti.
+# Messaggio di un dossier: l'id non è nel testo, solo nei pulsanti (che copiano, come prima).
 DOSSIER = {
     "message_id": 91,
     "text": "📄 Dossier · Bilocale #dossier\nIn breve.",

@@ -2,10 +2,11 @@
 
 Per un immobile basta rispondere al suo messaggio: 👍 o 👎 (con il motivo dopo, se vuoi), un
 comando senza id (``/scarta troppo buio``) o un testo qualsiasi, che diventa una nota. I pulsanti
-👍/👎 copiano il comando completo (``/scarta <id>``), da incollare e inviare. Un messaggio resta in
-coda su Telegram fino al giro orario; la pressione di un pulsante classico no, e una ricerca
-inline (``@nomebot …``) aspetta una risposta che il bot non dà. Si leggono ancora i pulsanti
-classici (``callback_data``) e i comandi con ``@nomebot`` davanti dei messaggi mandati prima.
+👍/👎 sono link ``t.me/<bot>?text=/scarta <id>`` che scrivono il comando nella casella: resta da
+premere Invia. Un messaggio resta in coda su Telegram fino al giro orario; la pressione di un
+pulsante classico no, e una ricerca inline (``@nomebot …``) aspetta una risposta che il bot non
+dà. Si leggono ancora i pulsanti dei messaggi mandati prima: classici (``callback_data``), che
+copiano il comando (``copy_text``) e i comandi con ``@nomebot`` davanti.
 
 Il codice non scrive mai ``decisioni.yaml`` (regola 5). I comandi vanno in
 ``data/comandi.jsonl`` (solo aggiunte); l'agente, alla routine successiva, li riporta in
@@ -27,7 +28,7 @@ from typing import Any
 
 import yaml
 
-from agente_casa.telegram import FUSO
+from agente_casa.telegram import FUSO, comando_del_pulsante
 
 FILE_COMANDI = "comandi.jsonl"
 FILE_STATO = "telegram.json"
@@ -97,7 +98,10 @@ def etichetta_stato(stato: str) -> str:
 
 def _solo_link(markup: dict | None) -> list[list[dict]]:
     """Le righe della tastiera senza i pulsanti di comando: i link agli annunci restano."""
-    righe = [[b for b in riga if "url" in b] for riga in (markup or {}).get("inline_keyboard", [])]
+    righe = [
+        [b for b in riga if "url" in b and not comando_del_pulsante(b)]
+        for riga in (markup or {}).get("inline_keyboard", [])
+    ]
     return [r for r in righe if r]
 
 
@@ -112,7 +116,7 @@ def _emoji(testo: str) -> tuple[str, str | None] | None:
 def id_citato(msg: dict | None, ids: dict[str, str]) -> str | None:
     """Immobile del messaggio a cui l'utente risponde.
 
-    Prima i pulsanti (copiano ``/scarta <id>``, anche quelli vecchi), poi il testo, dalla fine:
+    Prima i pulsanti (``/scarta <id>``, anche quelli vecchi), poi il testo, dalla fine:
     negli avvisi l'id è l'ultima riga.
     """
     if not msg:
@@ -120,9 +124,7 @@ def id_citato(msg: dict | None, ids: dict[str, str]) -> str | None:
     candidati: list[str] = []
     for riga in (msg.get("reply_markup") or {}).get("inline_keyboard", []):
         for b in riga:
-            comando = (b.get("copy_text") or {}).get("text") or b.get(
-                "switch_inline_query_current_chat"
-            )
+            comando = comando_del_pulsante(b)
             candidati.extend((comando or "").split()[1:2])
             dati = b.get("callback_data") or ""
             if dati.startswith("stato:"):
