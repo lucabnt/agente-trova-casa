@@ -61,9 +61,11 @@ def problemi(testo: str, dati_personali: Iterable[str] = ()) -> list[str]:
         if host in HOST_TRACCIAMENTO and not parti.path.startswith("/redatto/"):
             trovati.append(f"link di tracciamento di {host}")
         consentiti = PARAMETRI_CONSENTITI.get(host, set())
-        for chiave, _ in parse_qsl(parti.query, keep_blank_values=True):
+        for chiave, valore in parse_qsl(parti.query, keep_blank_values=True):
             if chiave not in consentiti:
                 trovati.append(f"parametro {chiave} in un URL di {host}")
+            elif "|" in valore or re.search(r"[0-9a-f]{24,}", valore, re.I):
+                trovati.append(f"codice nel parametro {chiave} di un URL di {host}")
     if re.search(r"recipient|notification_id|token=|savedSearchAlertId", testo, re.I):
         trovati.append(
             "identificativo personale (recipient / notification_id / token / savedSearchAlertId)"

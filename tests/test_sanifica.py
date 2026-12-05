@@ -76,6 +76,18 @@ def test_conserva_cio_che_serve_al_parser():
     assert "id.pro.it.offices/ca/84/13/gescom.gif" in testo
 
 
+def test_utm_link_senza_codice_del_suggerimento():
+    sporco = (
+        '<a href="https://www.idealista.it/immobile/123/?utm_campaign=favorites_activation_'
+        'withSugg_sale&amp;utm_link=propertyRecommendedLink%7C3f2a9c0b1d4e4f5a8b6c7d8e9f0a1b2c">'
+        "Trilocale</a>"
+    )
+    assert problemi(sporco) == ["codice nel parametro utm_link di un URL di www.idealista.it"]
+    pulito = sanifica_html(sporco)
+    assert 'utm_link=propertyRecommendedLink"' in pulito
+    assert problemi(pulito) == []
+
+
 def test_link_di_tracciamento_numerati():
     testo = _pulito()
     assert testo.count("https://clicks.immobiliare.it/redatto/link-1") == 2

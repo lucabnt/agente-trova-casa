@@ -11,7 +11,8 @@ Cosa toglie:
 - i parametri degli URL: si tengono solo ``utm_campaign`` e ``utm_link`` di Idealista e
   ``utm_campaign`` e ``utm_content`` di Casa.it, che sono costanti del template e servono per
   classificare l'email e il ruolo dei link (Casa.it ha anche un link di accesso automatico
-  all'account);
+  all'account); di ``utm_link`` resta solo il ruolo, senza il codice che Idealista aggiunge
+  dopo ``|`` nei suggerimenti;
 - i segmenti lunghi dei percorsi (token), tranne sugli host delle immagini degli annunci;
 - i link di tracciamento di Immobiliare.it, sostituiti da segnaposto numerati: lo stesso link
   originale dà lo stesso segnaposto, così si conserva il raggruppamento per annuncio;
@@ -101,6 +102,11 @@ class _Contesto:
         return self.tracciamento[url]
 
 
+def _valore_pulito(chiave: str, valore: str) -> str:
+    """``utm_link=propertyRecommendedLink|<codice>``: il codice identifica il suggerimento."""
+    return valore.split("|", 1)[0] if chiave == "utm_link" else valore
+
+
 def _pulisci_url(url: str, ctx: _Contesto) -> str:
     finale = ""
     m = re.search(r"[.,;:]+$", url)
@@ -118,7 +124,9 @@ def _pulisci_url(url: str, ctx: _Contesto) -> str:
     if host in HOST_PIXEL:
         return f"https://{host}/redatto.gif" + finale
     consentiti = PARAMETRI_CONSENTITI.get(host, set())
-    query = urlencode([(k, v) for k, v in parse_qsl(parti.query) if k in consentiti])
+    query = urlencode(
+        [(k, _valore_pulito(k, v)) for k, v in parse_qsl(parti.query) if k in consentiti]
+    )
     percorso = parti.path
     if host not in HOST_PERCORSO_INTEGRO:
         percorso = _RE_TOKEN.sub("redatto", percorso)
