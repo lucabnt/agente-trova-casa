@@ -16,6 +16,7 @@ from agente_casa.model import Categoria, Evento, Fonte, Inserzionista
 from agente_casa.parsers import elabora
 from agente_casa.parsers.base import Esito, data_ricezione, html_del_messaggio
 from agente_casa.parsers.idealista import formato_caratteristiche
+from agente_casa.parsers.wikicasa import annunci_in_free_real_estate
 from agente_casa.sorgenti import leggi_email
 
 # Casi richiesti, con una descrizione per il report.
@@ -40,6 +41,8 @@ CASI: dict[str, str] = {
     "wikicasa:piu_annunci": "più annunci nella stessa email",
     "wikicasa:solo_comune": "un annuncio senza indirizzo",
     "wikicasa:titolo_troncato": "comune troncato nel testo, intero nella foto",
+    "wikicasa:free_real_estate": "annuncio della ricerca nella sezione FREE REAL ESTATE",
+    "wikicasa:simili": 'annunci "che soddisfano in parte la tua ricerca" (suggerimenti)',
     "idealista:nuovo": "un annuncio nuovo (express)",
     "idealista:piu_annunci": "più annunci nella stessa email",
     "idealista:ribasso": "un ribasso (express)",
@@ -150,8 +153,14 @@ def casi_email(esito: Esito, msg: Message) -> set[str]:
                 casi.add("idealista:ascensore")
             if a.mq.grezzo and ",00 m²" in a.mq.grezzo:
                 casi.add("idealista:mq_decimali")
-    if p == "wikicasa" and annunci and "...</strong>" in html_del_messaggio(msg):
-        casi.add("wikicasa:titolo_troncato")
+    if p == "wikicasa" and annunci:
+        html = html_del_messaggio(msg)
+        if "...</strong>" in html:
+            casi.add("wikicasa:titolo_troncato")
+        if annunci_in_free_real_estate(html):
+            casi.add("wikicasa:free_real_estate")
+        if Fonte.SUGGERIMENTO in fonti:
+            casi.add("wikicasa:simili")
     if p == "idealista" and annunci:
         html = msg.get_body(("html",))
         testo = html.get_content() if html is not None else ""

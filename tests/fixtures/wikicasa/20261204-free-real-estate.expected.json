@@ -1,0 +1,113 @@
+{
+  "portale": "wikicasa",
+  "tipo": "nuovi_annunci",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Casa indipendente - Via Guglielmo Marconi 16, Padernello Valfiorita",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente - Via Guglielmo Marconi 16, Padernello Valfiorita"
+      },
+      "tipologia": {
+        "valore": "casa indipendente",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente - Via Guglielmo Marconi 16, Padernello Valfiorita"
+      },
+      "indirizzo": {
+        "valore": "Via Guglielmo Marconi 16",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente - Via Guglielmo Marconi 16, Padernello Valfiorita"
+      },
+      "comune": {
+        "valore": "Padernello Valfiorita",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Casa indipendente - Via Guglielmo Marconi 16, Padernello Valfiorita"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 179000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 179.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 194,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "194 m2 | 4 locali | 2 Bagni"
+      },
+      "locali": {
+        "valore": 4,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "194 m2 | 4 locali | 2 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "194 m2 | 4 locali | 2 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:12362297",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/12362297/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-04T15:10:13+01:00"
+    }
+  ]
+}

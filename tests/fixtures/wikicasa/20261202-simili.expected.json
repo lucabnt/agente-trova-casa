@@ -1,0 +1,425 @@
+{
+  "portale": "wikicasa",
+  "tipo": "nuovi_annunci",
+  "errore": null,
+  "annunci": [
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Via Arlo, Ervasco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Arlo, Ervasco"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Arlo, Ervasco"
+      },
+      "indirizzo": {
+        "valore": "Via Arlo",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Arlo, Ervasco"
+      },
+      "comune": {
+        "valore": "Ervasco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Arlo, Ervasco"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 125000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 125.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 65,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "65 m2"
+      },
+      "locali": {
+        "stato": "da_verificare"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "stato": "da_verificare"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:79994580",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/79994580/",
+      "evento": "nuovo",
+      "fonte": "ricerca",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-02T11:00:08+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Via Eugenio Montale 1, Ervasco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Eugenio Montale 1, Ervasco"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Eugenio Montale 1, Ervasco"
+      },
+      "indirizzo": {
+        "valore": "Via Eugenio Montale 1",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Eugenio Montale 1, Ervasco"
+      },
+      "comune": {
+        "valore": "Ervasco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Eugenio Montale 1, Ervasco"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 129000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 129.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 80,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "80 m2 | 2 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "80 m2 | 2 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "80 m2 | 2 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:78040881",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/78040881/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-02T11:00:08+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Via Valnera 1, Ervasco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Valnera 1, Ervasco"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Valnera 1, Ervasco"
+      },
+      "indirizzo": {
+        "valore": "Via Valnera 1",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Valnera 1, Ervasco"
+      },
+      "comune": {
+        "valore": "Ervasco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Valnera 1, Ervasco"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 123000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 123.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 60,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "60 m2 | 1 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "60 m2 | 1 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "60 m2 | 1 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:59291741",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/59291741/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-02T11:00:08+01:00"
+    },
+    {
+      "categoria": "mercato",
+      "titolo": {
+        "valore": "Appartamento - Via Valnera 1, Ervasco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Valnera 1, Ervasco"
+      },
+      "tipologia": {
+        "valore": "appartamento",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Valnera 1, Ervasco"
+      },
+      "indirizzo": {
+        "valore": "Via Valnera 1",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Valnera 1, Ervasco"
+      },
+      "comune": {
+        "valore": "Ervasco",
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "Appartamento - Via Valnera 1, Ervasco"
+      },
+      "zona": {
+        "stato": "da_verificare"
+      },
+      "prezzo": {
+        "valore": 148000,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "€ 148.000"
+      },
+      "prezzo_precedente": {
+        "stato": "da_verificare"
+      },
+      "variazione_prezzo_pct": {
+        "stato": "da_verificare"
+      },
+      "prezzo_mq": {
+        "stato": "da_verificare"
+      },
+      "mq": {
+        "valore": 73,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "73 m2 | 2 locali | 1 Bagni"
+      },
+      "locali": {
+        "valore": 2,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "73 m2 | 2 locali | 1 Bagni"
+      },
+      "camere": {
+        "stato": "da_verificare"
+      },
+      "bagni": {
+        "valore": 1,
+        "provenienza": "email",
+        "stato": "ok",
+        "grezzo": "73 m2 | 2 locali | 1 Bagni"
+      },
+      "piano": {
+        "stato": "da_verificare"
+      },
+      "ascensore": {
+        "stato": "da_verificare"
+      },
+      "box": {
+        "stato": "da_verificare"
+      },
+      "descrizione": {
+        "stato": "da_verificare"
+      },
+      "numero_foto": {
+        "stato": "da_verificare"
+      },
+      "visita_virtuale": {
+        "stato": "da_verificare"
+      },
+      "inserzionista": {
+        "stato": "da_verificare"
+      },
+      "agenzia": {
+        "stato": "da_verificare"
+      },
+      "classe_energetica": {
+        "stato": "da_verificare"
+      },
+      "spese_condominiali_mese": {
+        "stato": "da_verificare"
+      },
+      "id": "wikicasa:83033274",
+      "portale": "wikicasa",
+      "id_provvisorio": false,
+      "url": "https://www.wikicasa.it/83033274/",
+      "evento": "nuovo",
+      "fonte": "suggerimento",
+      "segnali_asta": [],
+      "tipo_email": "nuovi_annunci",
+      "ricerca": "Ricerca A",
+      "ricevuto_il": "2026-12-02T11:00:08+01:00"
+    }
+  ]
+}

@@ -116,8 +116,13 @@ di ogni versione nuova.
   e link all'annuncio. I codici di
   accesso senza password si ignorano; gli altri tipi di email del portale sono eventi `errore`
   finché non ci sono esempi.
-- **Wikicasa**: parser degli avvisi di nuovi annunci, con ID e link all'annuncio. Le sezioni di annunci
-  simili e gli altri tipi di email sono eventi `errore` finché non ci sono esempi.
+- **Wikicasa**: parser degli avvisi di nuovi annunci, con ID e link all'annuncio. Gli annunci che
+  "soddisfano in parte la tua ricerca" (sezione dei simili, quando ce ne sono pochi) entrano come
+  suggerimenti; quelli nel nuovo blocco del template di dicembre 2026 sono della ricerca. Gli altri
+  tipi di email sono eventi `errore` finché non ci sono esempi: le email di Wikicasa rimaste in
+  `data/email_errori.txt` si recuperano da sole al giro successivo.
+- **Idealista**: l'avviso di nuovo accesso all'account si ignora, invece di restare un errore
+  riprovato a ogni giro.
 - **Privacy**: il sanificatore toglie i link di tracciamento di Wikicasa, che contengono l'indirizzo
   email del destinatario.
 - **Privacy**: il sanificatore toglie anche i criteri della ricerca (prezzo massimo…) dalle email di

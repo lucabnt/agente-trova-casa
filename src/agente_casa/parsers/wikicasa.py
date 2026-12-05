@@ -5,8 +5,12 @@ I link passano dal tracciamento di Mailgun, che contiene in chiaro (zlib + base6
 aprirli e non si salvano mai. La card è il più piccolo elemento che contiene tutti i link dello
 stesso ID.
 
-Finora c'è un solo tipo di email (nuovi annunci di una ricerca). Le sezioni "simili" del template,
-vuote negli esempi, e le card con più di un prezzo (un ribasso?) sono errori, non tentativi.
+Finora c'è un solo tipo di email (nuovi annunci di una ricerca). I commenti del template dividono
+l'email in sezioni: gli annunci prima dei commenti e nella sezione ``FREE REAL ESTATE`` sono della
+ricerca; quelli in ``SIMILAR RE WIKICASA`` ("Pochi annunci? Ecco altri N annunci che soddisfano in
+parte la tua ricerca") sono suggerimenti. Un annuncio in un'altra sezione ``SIMILAR RE``, una
+sezione dei simili senza quella frase e una card con più di un prezzo (un ribasso?) sono errori,
+non tentativi.
 """
 
 from __future__ import annotations
@@ -39,7 +43,13 @@ _RE_TRACCIATO = re.compile(
 )
 _RE_ANNUNCIO = re.compile(r"^https?://www\.wikicasa\.it/(?P<id>[0-9]+)/?(?:[?#]|$)", re.IGNORECASE)
 _RE_INTESTAZIONE = re.compile(r"^\d+\s+nuov[oi]\s+annunc(?:io|i)\s+per:$", re.IGNORECASE)
-_RE_ALTRA_SEZIONE = re.compile(r"^\s*(?:FREE REAL ESTATE|SIMILAR RE)\b")
+_RE_SEZIONE_RICERCA = re.compile(r"^\s*FREE REAL ESTATE\b")
+_RE_SEZIONE_SIMILI = re.compile(r"^\s*SIMILAR RE WIKICASA\b")
+_RE_ALTRA_SEZIONE = re.compile(r"^\s*SIMILAR RE\b")
+_RE_FRASE_SIMILI = re.compile(
+    r"\baltri\s+(?P<quanti>\d+)\s+annunc(?:io|i)\s+che\s+soddisfan[oa]\s+in\s+parte\b",
+    re.IGNORECASE,
+)
 _RE_ALL_ASTA = re.compile(r"\ball'asta\b", re.IGNORECASE)
 _RE_ETICHETTA_ASTA = re.compile(r"^asta\b", re.IGNORECASE)
 _CAMPAGNA_NUOVI = "Nuovi Immobili"
@@ -93,13 +103,54 @@ def _ricerca(zuppa: Tag) -> str | None:
     return None
 
 
-def _controlla_sezioni(zuppa: Tag) -> None:
-    for commento in zuppa.find_all(string=lambda t: isinstance(t, Comment)):
-        if not _RE_ALTRA_SEZIONE.match(commento):
-            continue
-        for a in commento.find_all_next("a", href=True):
-            if id_ := _id(a["href"]):
+def _sezioni(zuppa: Tag) -> dict[str, Fonte]:
+    """La fonte di ogni annuncio, dalla sezione del template in cui sta, nell'ordine dell'email.
+
+    Se un annuncio è sia nella ricerca sia tra i simili, vale la ricerca.
+    """
+    fonti: dict[str, Fonte] = {}
+    simili: set[str] = set()
+    sezione: Fonte | None = Fonte.RICERCA
+    for el in zuppa.descendants:
+        if isinstance(el, Comment):
+            if _RE_SEZIONE_RICERCA.match(el):
+                sezione = Fonte.RICERCA
+            elif _RE_SEZIONE_SIMILI.match(el):
+                sezione = Fonte.SUGGERIMENTO
+            elif _RE_ALTRA_SEZIONE.match(el):
+                sezione = None
+        elif isinstance(el, Tag) and el.name == "a" and el.has_attr("href"):
+            if not (id_ := _id(el["href"])):
+                continue
+            if sezione is None:
                 raise ErroreParser(f"sezione non ancora vista (immobile {id_})")
+            if sezione is Fonte.SUGGERIMENTO:
+                simili.add(id_)
+            if fonti.get(id_) is not Fonte.RICERCA:
+                fonti[id_] = sezione
+    if simili:
+        m = _RE_FRASE_SIMILI.search(n.pulisci_testo(zuppa.get_text(" ")))
+        if m is None:
+            raise ErroreParser("sezione dei simili senza la frase 'altri N annunci'")
+        if int(m.group("quanti")) != len(simili):
+            raise ErroreParser(
+                f"sezione dei simili con {len(simili)} annunci invece di {m.group('quanti')}"
+            )
+    return fonti
+
+
+def annunci_in_free_real_estate(html: str) -> bool:
+    """Se l'email ha annunci nella sezione ``FREE REAL ESTATE`` (per la scelta degli esempi)."""
+    sezione = False
+    for el in BeautifulSoup(html, "lxml").descendants:
+        if isinstance(el, Comment):
+            if _RE_SEZIONE_RICERCA.match(el):
+                sezione = True
+            elif _RE_ALTRA_SEZIONE.match(el):
+                sezione = False
+        elif sezione and isinstance(el, Tag) and el.name == "a" and _id(el.get("href", "")):
+            return True
+    return False
 
 
 def _card(id_: str, links: list[tuple[str, Tag]]) -> Tag:
@@ -174,15 +225,17 @@ class _Wikicasa:
 
     def estrai(self, msg: Message, tipo: TipoEmail) -> list[AnnuncioGrezzo]:
         zuppa = BeautifulSoup(html_del_messaggio(msg), "lxml")
-        _controlla_sezioni(zuppa)
+        fonti = _sezioni(zuppa)
         ricevuto = data_ricezione(msg)
         links = _links(zuppa)
         return [
-            self._annuncio(id_, _card(id_, links), tipo, ricevuto)
-            for id_ in dict.fromkeys(i for i, _ in links)
+            self._annuncio(id_, _card(id_, links), tipo, fonte, ricevuto)
+            for id_, fonte in fonti.items()
         ]
 
-    def _annuncio(self, id_: str, card: Tag, tipo: TipoEmail, ricevuto: datetime) -> AnnuncioGrezzo:
+    def _annuncio(
+        self, id_: str, card: Tag, tipo: TipoEmail, fonte: Fonte, ricevuto: datetime
+    ) -> AnnuncioGrezzo:
         forma = _titolo(id_, card)
         parti = scomponi_titolo(forma)
         titolo = forma.replace(" - ,", " -", 1)
@@ -214,7 +267,7 @@ class _Wikicasa:
             id_provvisorio=False,
             url=f"https://www.wikicasa.it/{id_}/",
             evento=Evento.NUOVO,
-            fonte=Fonte.RICERCA,
+            fonte=fonte,
             tipo_email=tipo.nome,
             ricerca=tipo.ricerca,
             ricevuto_il=ricevuto,

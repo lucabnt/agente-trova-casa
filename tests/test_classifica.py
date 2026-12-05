@@ -101,6 +101,14 @@ def test_suggerimenti_danno_zero_annunci_senza_errore():
     assert esito.errore is None
 
 
+def test_avviso_di_nuovo_accesso_idealista_e_ignorato():
+    # Stesso mittente degli avvisi, nessun annuncio: non è un errore da riprovare.
+    link = "https://www.idealista.it/it/?utm_campaign=phishingLoginNewDevice&amp;utm_medium=email"
+    esito = elabora(_msg(IDE, "Nuovo accesso", f'<p>Nuovo dispositivo</p><a href="{link}">a</a>'))
+    assert esito.ignorata
+    assert (esito.tipo.nome, esito.errore, esito.annunci) == ("servizio", None, [])
+
+
 def test_tipo_sconosciuto_e_un_errore():
     esito = elabora(_idealista("nuovaCampagna_x"))
     assert esito.errore and "nuovaCampagna_x" in esito.errore

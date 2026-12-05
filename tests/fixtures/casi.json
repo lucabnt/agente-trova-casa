@@ -358,6 +358,24 @@
         "wikicasa:solo_comune",
         "wikicasa:titolo_troncato"
       ]
+    },
+    {
+      "file": "wikicasa/20261202-simili.eml",
+      "tipo": "nuovi_annunci",
+      "casi": [
+        "wikicasa:free_real_estate",
+        "wikicasa:piu_annunci",
+        "wikicasa:simili"
+      ]
+    },
+    {
+      "file": "wikicasa/20261204-free-real-estate.eml",
+      "tipo": "nuovi_annunci",
+      "casi": [
+        "wikicasa:free_real_estate",
+        "wikicasa:nuovo",
+        "wikicasa:titolo_troncato"
+      ]
     }
   ],
   "casi_non_presenti_nell_archivio": [

@@ -6,11 +6,17 @@ from email.message import EmailMessage
 from urllib.parse import urlencode
 
 import pytest
+from bs4 import BeautifulSoup
 
 from agente_casa.consolida import Consolidatore, StatoDati
 from agente_casa.model import Categoria, Fonte
 from agente_casa.parsers import elabora
-from agente_casa.parsers.wikicasa import annuncio_del_link, destinazione, scomponi_titolo
+from agente_casa.parsers.wikicasa import (
+    _sezioni,
+    annuncio_del_link,
+    destinazione,
+    scomponi_titolo,
+)
 from agente_casa.privacy import problemi
 from agente_casa.sanifica import sanifica_messaggio
 
@@ -113,13 +119,68 @@ def test_due_prezzi_sono_un_errore():
     assert esito.errore == "card con più prezzi (immobile 1)"
 
 
-@pytest.mark.parametrize("sezione", [" SIMILAR RE !", "  FREE REAL ESTATE !"])
-def test_sezioni_non_ancora_viste(sezione):
-    esito = elabora(_msg(_card(1), coda=f"<!--{sezione}--><table>{_card(2)}</table>"))
+FRASE_SIMILI = (
+    "<p>Pochi annunci? Ecco <b>altri {} annunci che soddisfano in parte la tua ricerca</b></p>"
+)
+
+
+def test_sezione_simili_non_ancora_vista():
+    esito = elabora(_msg(_card(1), coda=f"<!-- SIMILAR RE !--><table>{_card(2)}</table>"))
     assert esito.annunci == []
     assert esito.errore == "sezione non ancora vista (immobile 2)"
-    vuota = elabora(_msg(_card(1), coda=f"<!--{sezione}--><p>Fine</p>"))
+    vuota = elabora(_msg(_card(1), coda="<!-- SIMILAR RE !--><p>Fine</p>"))
     assert [a.id for a in vuota.annunci] == ["wikicasa:1"]
+
+
+def test_annuncio_nella_sezione_free_real_estate_e_della_ricerca():
+    # Dal 2/12/2026 l'annuncio della ricerca può stare dentro questa sezione.
+    esito = elabora(
+        _msg(coda=f"<!--  FREE REAL ESTATE !--><table>{_card(1)}</table><!-- SIMILAR RE !-->")
+    )
+    assert esito.errore is None
+    (a,) = esito.annunci
+    assert (a.id, a.fonte, a.ricerca) == ("wikicasa:1", Fonte.RICERCA, "Centro 250k")
+
+
+def test_simili_di_wikicasa_sono_suggerimenti():
+    simili = (
+        f"<!-- SIMILAR RE WIKICASA !-->{FRASE_SIMILI.format(2)}<table>{_card(2)}{_card(3)}</table>"
+    )
+    esito = elabora(
+        _msg(
+            coda=f"<!-- FREE REAL ESTATE !--><table>{_card(1)}</table>"
+            f"<!-- SIMILAR RE !-->{simili}<!-- SIMILAR RE !--><p>Fine</p>"
+        )
+    )
+    assert esito.errore is None
+    assert [(a.id, a.fonte) for a in esito.annunci] == [
+        ("wikicasa:1", Fonte.RICERCA),
+        ("wikicasa:2", Fonte.SUGGERIMENTO),
+        ("wikicasa:3", Fonte.SUGGERIMENTO),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("frase", "errore"),
+    [
+        ("<p>Altri annunci</p>", "sezione dei simili senza la frase 'altri N annunci'"),
+        (FRASE_SIMILI.format(3), "sezione dei simili con 1 annunci invece di 3"),
+    ],
+)
+def test_simili_senza_conferma_sono_un_errore(frase, errore):
+    coda = f"<!-- SIMILAR RE WIKICASA !-->{frase}<table>{_card(2)}</table>"
+    esito = elabora(_msg(_card(1), coda=coda))
+    assert esito.annunci == []
+    assert esito.errore == errore
+
+
+def test_simili_gia_tra_i_risultati_restano_della_ricerca():
+    # Un ID in due card dello stesso messaggio non si delimita: basta controllare la fonte.
+    html = (
+        f"<table>{_card(1)}</table><!-- SIMILAR RE WIKICASA !-->{FRASE_SIMILI.format(1)}"
+        f"<table>{_card(1)}</table>"
+    )
+    assert _sezioni(BeautifulSoup(html, "lxml")) == {"1": Fonte.RICERCA}
 
 
 @pytest.mark.parametrize(

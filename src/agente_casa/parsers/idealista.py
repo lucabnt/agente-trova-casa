@@ -25,6 +25,7 @@ from agente_casa import normalizza as n
 from agente_casa.model import AnnuncioGrezzo, Evento, Fonte, Inserzionista, Portale
 from agente_casa.parsers.base import (
     SCONOSCIUTO,
+    SERVIZIO,
     ErroreParser,
     TipoEmail,
     data_ricezione,
@@ -88,6 +89,9 @@ REGOLE = (
     _Regola("favorites_addPhoto_", "preferito_nuove_foto", True, Evento.NUOVE_FOTO),
 )
 REGOLE_PER_NOME = {r.nome: r for r in REGOLE}
+
+# Email di servizio dello stesso mittente, senza annunci: si ignorano (prefissi di utm_campaign).
+CAMPAGNE_SERVIZIO = {"phishingLogin": "avviso di nuovo accesso"}
 
 
 def campagna(html: str) -> str | None:
@@ -289,6 +293,9 @@ class _Idealista:
         camp = campagna(html)
         if camp is None:
             return TipoEmail(self.portale, SCONOSCIUTO, False, dettaglio="nessun utm_campaign")
+        for prefisso, dettaglio in CAMPAGNE_SERVIZIO.items():
+            if camp.startswith(prefisso):
+                return TipoEmail(self.portale, SERVIZIO, False, dettaglio=dettaglio)
         for regola in REGOLE:
             if camp.startswith(regola.prefisso):
                 m = _RE_RICERCA_OGGETTO.search(oggetto(msg))

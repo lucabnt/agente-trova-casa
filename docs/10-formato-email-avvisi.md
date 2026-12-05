@@ -125,6 +125,7 @@ La parte `text/plain` contiene gli stessi dati, con entità HTML non convertite 
 | `Uno dei tuoi preferiti è nuovamente attivo` | 5 | `favorites_activation_*` | annuncio tornato online | ✅ |
 | `Variazione prezzi fra i tuoi preferiti` | 6 | `favorites_priceChange_*` | variazione di prezzo | ✅ |
 | `Il tuo preferito ha N nuova foto / nuove foto e planimetrie` | 18 | `favorites_addPhoto_*` | nuove foto o planimetria | ⚠️ solo come evento |
+| `Nuovo accesso` | 1 | `phishingLoginNewDevice` | avviso di sicurezza, nessun annuncio | ❌ tipo `servizio`, ignorata senza errore |
 
 Valori di `<inserzionista>`: `professional` (agenzia) e `particular` (privato).
 
@@ -324,16 +325,17 @@ parametri tranne `utm_campaign` e `utm_content`; l'email originale non va mai co
 
 ## 10.8 Wikicasa
 
-Ricavato da **due avvisi** di due ricerche (1/12/2026, 10 annunci l'uno): da rivedere quando ne arrivano
-altri.
+Ricavato da **sei avvisi** di due ricerche (1-4/12/2026): due da 10 annunci alle 7:00 e quattro da
+1-2 annunci durante il giorno, tre dei quali con gli annunci nel blocco `FREE REAL ESTATE` (vedi
+sotto).
 
 | Aspetto | Wikicasa |
 |---------|----------|
 | Mittente | `noreply@notifiche.wikicasa.it` (inviate con Mailgun) |
 | MIME | `multipart/related` con solo `text/html` |
 | Template | tabelle, con copie dei pulsanti nei commenti per Outlook; commenti di sezione `FREE REAL ESTATE` e `SIMILAR RE` |
-| Oggetto | `10 annunci appena caricati ⚡️` (senza il nome della ricerca) |
-| Cadenza | un'email per ricerca, alle 7:00; lo stesso annuncio può essere in entrambe |
+| Oggetto | `10 annunci appena caricati ⚡️`, `Annuncio appena caricato ⚡️` (senza il nome della ricerca) |
+| Cadenza | un'email per ricerca alle 7:00 il primo giorno, poi email da 1-2 annunci durante il giorno; lo stesso annuncio può essere in entrambe le ricerche |
 | Tipo di email | `utm_campaign=Nuovi Immobili` nella destinazione dei link e `N nuovi annunci per:` in cima (tipo `nuovi_annunci`) |
 | ID dell'annuncio | ✅ nella destinazione del link, `https://www.wikicasa.it/<id>/` |
 | Nome della ricerca | nel paragrafo dopo `N nuovi annunci per:` |
@@ -354,9 +356,23 @@ La card è il più piccolo elemento che contiene tutti i link dello stesso ID:
 Mancano: zona, piano, ascensore, descrizione, agenzia o privato, numero di foto, classe energetica,
 spese.
 
-**Non ancora visti:** ribassi, aste (si riconoscono comunque `all'asta`, `Asta` e `da €`) e annunci
-nelle sezioni `FREE REAL ESTATE` e `SIMILAR RE`, vuote negli esempi. Un annuncio in quelle sezioni,
-una card con due prezzi o un'altra `utm_campaign` sono errori, senza provare a leggerli.
+**Sezioni del template.** I commenti HTML dividono l'email; contano solo quelli dopo i quali ci sono
+card:
+
+| Commento | Contenuto | Fonte |
+|----------|-----------|-------|
+| prima dei commenti | gli annunci della ricerca (primi due avvisi) | `ricerca` |
+| `FREE REAL ESTATE !` | dal 2/12/2026 gli annunci della ricerca stanno qui; prima era vuota | `ricerca` |
+| `SIMILAR RE WIKICASA !` | dopo "Pochi annunci? Ecco altri N annunci che soddisfano in parte la tua ricerca": annunci fuori da qualche filtro, anche già visti in altre email | `suggerimento` (D16) |
+| `SIMILAR RE !` | apre e chiude il blocco dei simili; vuoto negli esempi | errore |
+
+La frase "altri N annunci" deve esserci e N deve essere il numero di annunci dei simili, altrimenti
+l'email è un errore. Se un annuncio è sia tra i risultati sia tra i simili vale la ricerca. Negli
+avvisi del nuovo blocco l'annuncio della ricerca a volte non ha locali e bagni.
+
+**Non ancora visti:** ribassi e aste (si riconoscono comunque `all'asta`, `Asta` e `da €`). Un
+annuncio in una sezione `SIMILAR RE` diversa da quella dei simili di Wikicasa, una card con due
+prezzi o un'altra `utm_campaign` sono errori, senza provare a leggerli.
 
 **Dati personali:** oltre all'indirizzo email nei link, i due link "Disattiva Mail Alert" contengono un
 token. Il sanificatore trasforma i link agli annunci in link diretti con il solo `utm_campaign` e
