@@ -103,6 +103,41 @@ def test_accesso_negato():
         list(gmail.ClientGmail(SessioneFinta(ESEMPI, status_code=403)).leggi())
 
 
+class SessioneIntermittente(SessioneFinta):
+    """Fallisce le prime richieste (timeout, poi 503) e poi risponde normalmente."""
+
+    def __init__(self, esempi, guasti):
+        super().__init__(esempi, pagina=500)
+        self.guasti = list(guasti)
+
+    def get(self, url, params=None, timeout=None):
+        if self.guasti:
+            guasto = self.guasti.pop(0)
+            if isinstance(guasto, Exception):
+                raise guasto
+            return Risposta({}, guasto)
+        return super().get(url, params, timeout)
+
+
+def test_riprova_dopo_timeout_e_503(monkeypatch):
+    import requests
+
+    attese = []
+    monkeypatch.setattr(gmail, "_attendi", attese.append)
+    sessione = SessioneIntermittente(ESEMPI, [requests.ReadTimeout("lento"), 503])
+    assert len(list(gmail.ClientGmail(sessione).leggi())) == 3
+    assert attese == list(gmail.ATTESE[:2])
+
+
+def test_timeout_persistente_rilancia(monkeypatch):
+    import requests
+
+    monkeypatch.setattr(gmail, "_attendi", lambda _: None)
+    guasti = [requests.ReadTimeout("lento")] * (len(gmail.ATTESE) + 1)
+    with pytest.raises(requests.ReadTimeout):
+        list(gmail.ClientGmail(SessioneIntermittente(ESEMPI, guasti)).leggi())
+
+
 def test_env_aggiorna_e_conserva(tmp_path):
     env = tmp_path / ".env"
     env.write_text("# commento\nALTRO=1\nGOOGLE_CLIENT_ID=vecchio\n", encoding="utf-8")

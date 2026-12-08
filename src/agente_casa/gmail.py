@@ -12,6 +12,7 @@ import base64
 import email
 import email.policy
 import os
+import time
 from collections.abc import Iterator
 from email.message import EmailMessage
 from pathlib import Path
@@ -21,6 +22,10 @@ API = "https://gmail.googleapis.com/gmail/v1/users/me"
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 VARIABILI = ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN")
 ETICHETTA_AVVISI = "casa/avvisi"
+# Secondi di attesa prima di ogni nuovo tentativo (timeout, errori di rete, 429 e 5xx).
+ATTESE = (5, 15, 45)
+DA_RIPROVARE = {429, 500, 502, 503, 504}
+_attendi = time.sleep
 
 
 class ErroreGmail(Exception):
@@ -122,7 +127,20 @@ class ClientGmail:
         self._s = sessione
 
     def _get(self, percorso: str, **parametri) -> dict:
-        r = self._s.get(f"{API}{percorso}", params=parametri, timeout=30)
+        import requests
+
+        # Gmail a volte non risponde o risponde 429/5xx: si riprova con attese crescenti, così un
+        # intoppo di rete non fa fallire tutto il giro orario.
+        for attesa in (*ATTESE, None):
+            try:
+                r = self._s.get(f"{API}{percorso}", params=parametri, timeout=30)
+            except (requests.Timeout, requests.ConnectionError):
+                if attesa is None:
+                    raise
+            else:
+                if r.status_code not in DA_RIPROVARE or attesa is None:
+                    break
+            _attendi(attesa)
         if r.status_code in (401, 403):
             raise ErroreGmail(
                 f"accesso negato da Gmail ({r.status_code}): controlla che la Gmail API sia "
