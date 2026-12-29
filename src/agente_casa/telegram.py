@@ -22,6 +22,7 @@ import html
 import json
 import os
 import re
+import time as orologio
 from dataclasses import dataclass, field
 from datetime import datetime, time
 from pathlib import Path
@@ -36,6 +37,11 @@ VARIABILI = ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
 FUSO = ZoneInfo("Europe/Rome")
 MASSIMO_PER_GIRO = 10
 FILE_REGISTRO = "notifiche.jsonl"
+# Secondi di attesa prima di ogni nuovo tentativo (timeout, errori di rete, 429 e 5xx).
+ATTESE = (5, 15, 45)
+ATTESA_MASSIMA = 60  # tetto al retry_after che Telegram chiede con un 429
+DA_RIPROVARE = {429, 500, 502, 503, 504}
+_attendi = orologio.sleep
 
 # Hashtag delle categorie: toccandone uno, Telegram mostra solo i messaggi di quella categoria.
 AVVISO, DOSSIER, REPORT, SISTEMA = "#avviso", "#dossier", "#report", "#sistema"
@@ -85,12 +91,33 @@ class ClientTelegram:
         self._token = token
         self._post = post
 
-    def _chiama(self, metodo: str, dati: dict) -> Any:
-        r = self._post(f"{API}/bot{self._token}/{metodo}", json=dati, timeout=30)
-        try:
-            corpo = r.json()
-        except ValueError:
-            corpo = {}
+    def _chiama(self, metodo: str, dati: dict, attese: tuple[int, ...] = ATTESE) -> Any:
+        """Chiama l'API e riprova dopo errori di rete, 429 e 5xx, con attese crescenti.
+
+        Se la rete cade dopo l'invio ma prima della risposta, il nuovo tentativo può mandare un
+        messaggio doppio: è raro, e meglio di una notifica persa.
+        """
+        import requests
+
+        for attesa in (*attese, None):
+            try:
+                r = self._post(f"{API}/bot{self._token}/{metodo}", json=dati, timeout=30)
+            except requests.RequestException as e:
+                if attesa is None:
+                    # Solo il tipo, e senza l'errore originale: l'URL che cita contiene il token.
+                    raise ErroreTelegram(
+                        f"Telegram {metodo}: errore di rete ({type(e).__name__})"
+                    ) from None
+                _attendi(attesa)
+                continue
+            try:
+                corpo = r.json()
+            except ValueError:
+                corpo = {}
+            if r.status_code not in DA_RIPROVARE or attesa is None:
+                break
+            richiesta = (corpo.get("parameters") or {}).get("retry_after") or 0
+            _attendi(min(max(attesa, richiesta), ATTESA_MASSIMA))
         if r.status_code != 200 or not corpo.get("ok"):
             # Il token non compare mai nei messaggi d'errore.
             descrizione = corpo.get("description") or f"HTTP {r.status_code}"
@@ -168,9 +195,12 @@ class ClientTelegram:
         return self._chiama("getUpdates", dati)
 
     def rispondi_pulsante(self, id_query: str, testo: str) -> bool:
-        """Conferma un pulsante premuto. Dopo un po' Telegram la rifiuta: non è un errore."""
+        """Conferma un pulsante premuto. Dopo un po' Telegram la rifiuta: non è un errore.
+
+        Un solo tentativo: la conferma scade in fretta e non è essenziale."""
+        dati = {"callback_query_id": id_query, "text": testo}
         try:
-            self._chiama("answerCallbackQuery", {"callback_query_id": id_query, "text": testo})
+            self._chiama("answerCallbackQuery", dati, attese=())
             return True
         except ErroreTelegram:
             return False

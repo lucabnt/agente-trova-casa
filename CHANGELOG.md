@@ -16,6 +16,11 @@ di ogni versione nuova.
 
 ## [Non ancora rilasciato]
 
+### Corretto
+
+- Le chiamate a Telegram si riprovano fino a 3 volte dopo errori di rete, timeout, 429 e 5xx: una
+  connessione interrotta non fa più fallire subito `notify.yml` o le notifiche di `sync.yml`.
+
 ## [0.2.0] - 2026-12-05
 
 ### Da fare nella tua copia

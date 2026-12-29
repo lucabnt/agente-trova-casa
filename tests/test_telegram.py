@@ -1,10 +1,12 @@
 """Notifiche Telegram con un finto ``post``: nessuna rete (D14)."""
 
 import json
+import traceback
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+import requests
 import yaml
 
 from agente_casa import comandi, link_email, telegram
@@ -78,6 +80,57 @@ def test_invia_con_pulsanti_e_errori_senza_token():
     with pytest.raises(telegram.ErroreTelegram, match="token del bot") as e:
         rotto.invia("42", "ciao")
     assert TOKEN not in str(e.value)
+
+
+class PostIntermittente(PostFinto):
+    """Fallisce le prime chiamate (eccezione o risposta d'errore) e poi risponde normalmente."""
+
+    def __init__(self, guasti):
+        super().__init__()
+        self.guasti = list(guasti)
+        self.tentativi = 0
+
+    def __call__(self, url, *, json, timeout):
+        self.tentativi += 1
+        if self.guasti:
+            guasto = self.guasti.pop(0)
+            if isinstance(guasto, Exception):
+                raise guasto
+            return guasto
+        return super().__call__(url, json=json, timeout=timeout)
+
+
+def test_riprova_dopo_errori_di_rete_429_e_5xx(monkeypatch):
+    attese = []
+    monkeypatch.setattr(telegram, "_attendi", attese.append)
+    troppe = Risposta({"ok": False, "parameters": {"retry_after": 20}}, 429)
+    post = PostIntermittente(
+        [requests.ConnectionError("Connection reset by peer"), troppe, Risposta({}, 502)]
+    )
+    telegram.ClientTelegram(TOKEN, post).invia("42", "ciao")
+    assert post.testi() == ["ciao"]
+    assert attese == [5, 20, 45]
+
+
+def test_rete_assente_errore_senza_token(monkeypatch):
+    monkeypatch.setattr(telegram, "_attendi", lambda _: None)
+    guasto = requests.ConnectionError(f"Max retries exceeded with url: /bot{TOKEN}/sendMessage")
+    post = PostIntermittente([guasto] * 10)
+    with pytest.raises(telegram.ErroreTelegram, match="errore di rete") as e:
+        telegram.ClientTelegram(TOKEN, post).invia("42", "ciao")
+    assert post.tentativi == len(telegram.ATTESE) + 1
+    assert TOKEN not in "".join(traceback.format_exception(e.value))
+
+
+def test_errori_definitivi_e_conferme_non_si_riprovano(monkeypatch):
+    attese = []
+    monkeypatch.setattr(telegram, "_attendi", attese.append)
+    post = PostIntermittente([Risposta({"ok": False, "description": "Bad Request"}, 400)])
+    with pytest.raises(telegram.ErroreTelegram, match="Bad Request"):
+        telegram.ClientTelegram(TOKEN, post).invia("42", "ciao")
+    post = PostIntermittente([requests.ReadTimeout("lento")])
+    assert telegram.ClientTelegram(TOKEN, post).rispondi_pulsante("q", "ok") is False
+    assert attese == []
 
 
 def test_invia_pulsanti_che_copiano_il_comando():
