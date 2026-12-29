@@ -98,9 +98,29 @@ def test_etichetta_mancante():
         list(gmail.ClientGmail(SessioneFinta(ESEMPI)).leggi("casa/altro"))
 
 
-def test_accesso_negato():
-    with pytest.raises(gmail.ErroreGmail, match="403"):
-        list(gmail.ClientGmail(SessioneFinta(ESEMPI, status_code=403)).leggi())
+@pytest.mark.parametrize(
+    ("corpo", "motivo"),
+    [
+        ({"error": {"errors": [{"reason": "accessNotConfigured"}]}}, "accessNotConfigured"),
+        ({}, "non indicato"),
+    ],
+)
+def test_accesso_negato_persistente(monkeypatch, corpo, motivo):
+    attese = []
+    monkeypatch.setattr(gmail, "_attendi", attese.append)
+    sessione = SessioneFinta(ESEMPI)
+    monkeypatch.setattr(sessione, "get", lambda *a, **k: Risposta(corpo, 403))
+    with pytest.raises(gmail.ErroreGmail, match=f"403, motivo: {motivo}"):
+        list(gmail.ClientGmail(sessione).leggi())
+    assert attese == list(gmail.ATTESE)
+
+
+def test_riprova_dopo_403_temporaneo(monkeypatch):
+    attese = []
+    monkeypatch.setattr(gmail, "_attendi", attese.append)
+    sessione = SessioneIntermittente(ESEMPI, [403])
+    assert len(list(gmail.ClientGmail(sessione).leggi())) == 3
+    assert attese == [gmail.ATTESE[0]]
 
 
 class SessioneIntermittente(SessioneFinta):

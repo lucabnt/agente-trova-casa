@@ -20,6 +20,8 @@ di ogni versione nuova.
 
 - Le chiamate a Telegram si riprovano fino a 3 volte dopo errori di rete, timeout, 429 e 5xx: una
   connessione interrotta non fa più fallire subito `notify.yml` o le notifiche di `sync.yml`.
+- Anche i 403 di Gmail si riprovano fino a 3 volte (possono essere limiti di frequenza temporanei) e
+  il messaggio di errore riporta il motivo indicato da Google.
 
 ## [0.2.0] - 2026-12-05
 
